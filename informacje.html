@@ -27,9 +27,16 @@ a.install-btn{background:#fa1e4e;color:#fff;text-decoration:none;padding:8px 12p
 .logout-btn:hover{color:#fff}
 main{max-width:1100px;margin:35px auto;padding:0 20px}
 h2{font-size:14px;letter-spacing:2px;margin-bottom:18px;color:#fff;text-transform:uppercase;border-left:3px solid #fa1e4e;padding-left:10px}
-.info-box{background:#12121a;border:1px solid #262636;padding:22px}
+.info-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:20px}
+.info-box{background:#12121a;border:1px solid #262636;border-left:3px solid #fa1e4e;padding:22px;transition:.2s}
+.info-box:hover{border-color:#fa1e4e;box-shadow:0 6px 20px rgba(250,30,78,.22)}
 .info-box h3{color:#fff;font-size:18px;margin-bottom:10px}
-.info-box p{color:#c4c4d4;font-size:14px;line-height:1.6}
+.info-box p{color:#c4c4d4;font-size:14px;line-height:1.6;margin-bottom:10px}
+.info-box p:last-child{margin-bottom:0}
+.info-list{list-style:none;margin-top:8px}
+.info-list li{color:#c4c4d4;font-size:13px;line-height:1.6;padding:4px 0;border-bottom:1px solid rgba(43,43,61,.6)}
+.info-list li:last-child{border-bottom:none}
+.info-list strong{color:#fff}
 button.steam-btn{background:#fa1e4e;color:#fff;text-decoration:none;border:none;padding:9px 16px;font-weight:bold;text-transform:uppercase;font-size:12px;cursor:pointer}
 button.steam-btn:hover{background:#ff3864}
 .modal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(5,5,10,.88);z-index:999;justify-content:center;align-items:center;padding:20px}
@@ -75,9 +82,36 @@ button.steam-btn:hover{background:#ff3864}
 
 <main>
 <h2>Informacje o projekcie STEM</h2>
+<div class="info-grid">
 <div class="info-box">
 <h3>STEM – GX Edition</h3>
-<p>Katalog gier połączony z aplikacją Steam, kontami użytkowników oraz tablicą ogłoszeń dostępną w zakładce <strong>OGŁOSZENIA</strong>.</p>
+<p>Katalog gier inspirowany estetyką GX, łączący przeglądanie tytułów, szybkie uruchamianie kart w kliencie Steam, konta graczy oraz tablicę ogłoszeń.</p>
+<ul class="info-list">
+<li><strong>Katalog (SKLEP):</strong> wyszukiwanie po nazwie, gatunku i tagach</li>
+<li><strong>Ogłoszenia (#ogloszenia):</strong> wpisy z kategoriami i grafikami</li>
+<li><strong>Społeczność:</strong> oficjalny serwer Discord STEM</li>
+</ul>
+</div>
+
+<div class="info-box">
+<h3>Konta i profile</h3>
+<p>Logowanie oraz rejestracja działają w oparciu o Supabase Auth, a zdjęcia profilowe są przechowywane w chmurze.</p>
+<ul class="info-list">
+<li><strong>Avatar:</strong> własne zdjęcie profilowe (do 2 MB)</li>
+<li><strong>Profil Steam:</strong> opcjonalny link lub SteamID64</li>
+<li><strong>Bezpieczeństwo:</strong> dostęp chroniony hasłem</li>
+</ul>
+</div>
+
+<div class="info-box">
+<h3>Zasady i status</h3>
+<p>Projekt jest stale rozwijany — nowe funkcje, poprawki interfejsu oraz komunikaty o zmianach pojawiają się w sekcji ogłoszeń.</p>
+<ul class="info-list">
+<li><strong>Źródło danych gier:</strong> zewnętrzne linki i protokół <code>steam://</code></li>
+<li><strong>Publikacje:</strong> wyłącznie dla autoryzowanych wydawców</li>
+<li><strong>Wersja:</strong> wydanie rozwojowe GX Edition</li>
+</ul>
+</div>
 </div>
 </main>
 
