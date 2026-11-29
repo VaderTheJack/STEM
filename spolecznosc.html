@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+\<!DOCTYPE html>
 <html lang="pl">
 <head>
 <meta charset="UTF-8">
@@ -202,4 +202,342 @@ function otworzNoweOgloszenie() {
 }
 
 function zamknijNoweOgloszenie() {
-    document.getElementById("addAnnModal").style
+    document.getElementById("addAnnModal").style.display = "none";
+}
+
+async function sprawdzUprawnieniaOgloszen() {
+    maUprawnieniaOgloszen = false;
+    if (!sb || !aktualnyUser) {
+        aktualizujWidokUprawnien();
+        return;
+    }
+    try {
+        const { data, error } = await sb
+            .from("announcement_publishers")
+            .select("user_id")
+            .eq("user_id", aktualnyUser.id)
+            .maybeSingle();
+        if (!error && data) maUprawnieniaOgloszen = true;
+    } catch (e) {
+        console.error("Błąd sprawdzania uprawnień:", e);
+    }
+    aktualizujWidokUprawnien();
+}
+
+function podgladGrafikiOgloszenia(e) {
+    const file = e.target.files && e.target.files[0];
+    const imgEl = document.getElementById("annImagePreview");
+    if (!file) {
+        imgEl.src = "";
+        imgEl.style.display = "none";
+        return;
+    }
+    const reader = new FileReader();
+    reader.onload = function(ev) {
+        imgEl.src = ev.target.result;
+        imgEl.style.display = "block";
+    };
+    reader.readAsDataURL(file);
+}
+
+async function przeslijGrafikeOgloszenia(file, userId) {
+    if (!file) return null;
+    if (!file.type.startsWith("image/")) throw new Error("Wybierz poprawny plik graficzny.");
+    if (file.size > 4 * 1024 * 1024) throw new Error("Grafika może mieć maksymalnie 4 MB.");
+    const parts = file.name.split(".");
+    const ext = (parts.length > 1 ? parts.pop() : "png").toLowerCase().replace(/[^a-z0-9]/g, "") || "png";
+    const filePath = userId + "/" + Date.now() + "-" + Math.random().toString(36).slice(2, 8) + "." + ext;
+
+    const { error: uploadError } = await sb.storage
+        .from("announcements")
+        .upload(filePath, file, { upsert: false, contentType: file.type });
+
+    if (uploadError) throw new Error("Nie udało się przesłać grafiki: " + uploadError.message);
+    const { data } = sb.storage.from("announcements").getPublicUrl(filePath);
+    return data.publicUrl;
+}
+
+async function pobierzOgloszenia() {
+    const listEl = document.getElementById("announcementsList");
+    if (!sb) {
+        listEl.innerHTML = '<div class="board-notice">Brak połączenia z bazą ogłoszeń.</div>';
+        return;
+    }
+    listEl.innerHTML = '<div class="board-notice">Ładowanie ogłoszeń...</div>';
+    const { data, error } = await sb
+        .from("announcements")
+        .select("*")
+        .order("created_at", { ascending: false });
+
+    if (error) {
+        listEl.innerHTML = '<div class="board-notice">Nie udało się pobrać ogłoszeń: ' + escapeHtml(error.message) + '</div>';
+        return;
+    }
+
+    if (!data || data.length === 0) {
+        listEl.innerHTML = '<div class="board-notice">Brak opublikowanych ogłoszeń.</div>';
+        return;
+    }
+
+    listEl.innerHTML = data.map(function(item) {
+        const dataPublikacji = new Date(item.created_at).toLocaleString("pl-PL");
+        const avatar = item.author_avatar ? escapeHtml(item.author_avatar) : "STEM.png";
+        const nick = escapeHtml(item.author_nick || "Redakcja STEM");
+        const tag = escapeHtml(item.tag || "OGŁOSZENIE");
+        const title = escapeHtml(item.title);
+        const content = escapeHtml(item.content);
+        const imageHtml = item.image_url
+            ? '<img src="' + escapeHtml(item.image_url) + '" alt="' + title + '" class="announcement-img">'
+            : "";
+        const canDelete = aktualnyUser && aktualnyUser.id === item.author_id && maUprawnieniaOgloszen;
+        const delBtn = canDelete
+            ? '<button class="del-btn" onclick="usunOgloszenie(' + Number(item.id) + ')">Usuń</button>'
+            : "";
+
+        return (
+            '<article class="announcement-card">' +
+                '<div class="announcement-top">' +
+                    '<div class="announcement-author">' +
+                        '<img src="' + avatar + '" alt="' + nick + '">' +
+                        '<div>' +
+                            '<div style="color:#fff;font-weight:700;font-size:13px">' + nick + '</div>' +
+                            '<div class="announcement-meta">' + escapeHtml(dataPublikacji) + '</div>' +
+                        '</div>' +
+                    '</div>' +
+                    '<div style="display:flex;align-items:center;gap:8px">' +
+                        '<span class="tag-pill" style="margin:0">' + tag + '</span>' +
+                        delBtn +
+                    '</div>' +
+                '</div>' +
+                '<h3 class="announcement-title">' + title + '</h3>' +
+                imageHtml +
+                '<p class="announcement-body">' + content + '</p>' +
+            '</article>'
+        );
+    }).join("");
+}
+
+async function dodajOgloszenie() {
+    if (!sb || !aktualnyUser || !maUprawnieniaOgloszen) return alert("Brak uprawnień.");
+    const title = document.getElementById("annTitle").value.trim();
+    const tag = (document.getElementById("annTag").value.trim() || "OGŁOSZENIE").toUpperCase();
+    const content = document.getElementById("annContent").value.trim();
+    const imageFile = document.getElementById("annImage").files && document.getElementById("annImage").files[0];
+
+    if (!title || !content) return alert("Wpisz tytuł oraz treść ogłoszenia!");
+
+    const btn = document.getElementById("btnPublishAnn");
+    btn.disabled = true;
+    btn.innerText = "Publikowanie...";
+
+    try {
+        const imageUrl = imageFile ? await przeslijGrafikeOgloszenia(imageFile, aktualnyUser.id) : null;
+        const meta = aktualnyUser.user_metadata || {};
+        const { error } = await sb.from("announcements").insert({
+            title: title,
+            tag: tag,
+            content: content,
+            image_url: imageUrl,
+            author_id: aktualnyUser.id,
+            author_nick: meta.nick || aktualnyUser.email,
+            author_avatar: meta.avatar_url || "STEM.png"
+        });
+        if (error) throw new Error(error.message);
+
+        document.getElementById("annTitle").value = "";
+        document.getElementById("annTag").value = "";
+        document.getElementById("annContent").value = "";
+        document.getElementById("annImage").value = "";
+        const prev = document.getElementById("annImagePreview");
+        prev.src = "";
+        prev.style.display = "none";
+        zamknijNoweOgloszenie();
+        await pobierzOgloszenia();
+    } catch (err) {
+        alert("Błąd publikacji: " + err.message);
+    } finally {
+        btn.disabled = false;
+        btn.innerText = "Opublikuj";
+    }
+}
+
+async function usunOgloszenie(id) {
+    if (!sb || !aktualnyUser) return;
+    if (!confirm("Na pewno usunąć to ogłoszenie?")) return;
+    const { error } = await sb.from("announcements").delete().eq("id", id).eq("author_id", aktualnyUser.id);
+    if (error) return alert("Nie udało się usunąć: " + error.message);
+    await pobierzOgloszenia();
+}
+
+function przelaczTryb(nowyTryb) {
+    trybAuth = nowyTryb;
+    const isReg = nowyTryb === "register";
+    document.getElementById("tabLogin").classList.toggle("active", !isReg);
+    document.getElementById("tabRegister").classList.toggle("active", isReg);
+    document.getElementById("registerFields").style.display = isReg ? "block" : "none";
+    document.getElementById("authTitle").innerText = isReg ? "Załóż konto STEM" : "Zaloguj do STEM";
+    document.getElementById("btnAuthSubmit").innerText = isReg ? "Utwórz konto" : "Zaloguj się";
+}
+
+function zbudujUrlSteam(s) {
+    if (!s) return "";
+    if (s.indexOf("http") === 0) return s;
+    if (s.length === 17 && !isNaN(s)) return "https://steamcommunity.com/profiles/" + s;
+    return "https://steamcommunity.com/id/" + encodeURIComponent(s);
+}
+
+async function przeslijAvatarDoStorage(file, userId) {
+    if (!file) return null;
+    if (!file.type.startsWith("image/")) throw new Error("Wybierz poprawny plik graficzny.");
+    if (file.size > 2 * 1024 * 1024) throw new Error("Avatar może mieć maksymalnie 2 MB.");
+    const parts = file.name.split(".");
+    const ext = (parts.length > 1 ? parts.pop() : "png").toLowerCase().replace(/[^a-z0-9]/g, "") || "png";
+    const filePath = userId + "/avatar." + ext;
+
+    const { error: uploadError } = await sb.storage
+        .from("avatars")
+        .upload(filePath, file, { upsert: true, contentType: file.type });
+
+    if (uploadError) throw new Error("Nie udało się przesłać zdjęcia: " + uploadError.message);
+    const { data } = sb.storage.from("avatars").getPublicUrl(filePath);
+    return data.publicUrl + "?t=" + Date.now();
+}
+
+async function wyslijAuth() {
+    if (!sb) return alert("Brak połączenia z Supabase.");
+    const em = document.getElementById("inEmail").value.trim();
+    const pw = document.getElementById("inPass").value;
+    if (!em || !pw || pw.length < 6) return alert("Podaj poprawny e-mail i hasło (min. 6 znaków).");
+
+    if (trybAuth === "register") {
+        const nick = document.getElementById("inNick").value.trim();
+        const steamUrl = zbudujUrlSteam(document.getElementById("inSteam").value.trim());
+        const avatarFile = document.getElementById("inAvatarReg").files[0];
+
+        const { data, error } = await sb.auth.signUp({
+            email: em,
+            password: pw,
+            options: { data: { nick: nick, steam_url: steamUrl, avatar_url: "" } }
+        });
+        if (error) return alert("Błąd rejestracji: " + error.message);
+
+        if (avatarFile && data && data.user && data.session) {
+            try {
+                const avatarUrl = await przeslijAvatarDoStorage(avatarFile, data.user.id);
+                if (avatarUrl) await sb.auth.updateUser({ data: { avatar_url: avatarUrl } });
+            } catch (avErr) {
+                alert("Konto utworzono, ale avatar nie został wysłany: " + avErr.message);
+            }
+        }
+        zamknijLogin();
+        await sprawdzSesje();
+    } else {
+        const { error } = await sb.auth.signInWithPassword({ email: em, password: pw });
+        if (error) return alert("Nieprawidłowy e-mail lub hasło.");
+        zamknijLogin();
+        await sprawdzSesje();
+    }
+}
+
+function otworzProfil() {
+    if (!aktualnyUser) return;
+    const meta = aktualnyUser.user_metadata || {};
+    document.getElementById("profilePreviewImg").src = meta.avatar_url || "STEM.png";
+    document.getElementById("profileNickDisplay").innerText = meta.nick || aktualnyUser.email;
+    document.getElementById("profileEmailDisplay").innerText = aktualnyUser.email;
+    document.getElementById("inAvatarUpdate").value = "";
+    document.getElementById("profileModal").style.display = "flex";
+}
+
+function zamknijProfil() { document.getElementById("profileModal").style.display = "none"; }
+
+function podgladNowegoAvatara(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(ev) { document.getElementById("profilePreviewImg").src = ev.target.result; };
+    reader.readAsDataURL(file);
+}
+
+async function zapiszNowyAvatar() {
+    if (!sb || !aktualnyUser) return;
+    const file = document.getElementById("inAvatarUpdate").files[0];
+    if (!file) return alert("Wybierz plik ze zdjęciem!");
+    const btn = document.getElementById("btnSaveAvatar");
+    btn.disabled = true;
+    btn.innerText = "Przesyłanie...";
+    try {
+        const avatarUrl = await przeslijAvatarDoStorage(file, aktualnyUser.id);
+        const { error } = await sb.auth.updateUser({ data: { avatar_url: avatarUrl } });
+        if (error) throw new Error(error.message);
+        await sprawdzSesje();
+        zamknijProfil();
+    } catch (err) {
+        alert(err.message);
+    } finally {
+        btn.disabled = false;
+        btn.innerText = "Zapisz zdjęcie profilowe";
+    }
+}
+
+async function wyloguj() {
+    if (sb) await sb.auth.signOut();
+    aktualnyUser = null;
+    maUprawnieniaOgloszen = false;
+    await sprawdzSesje();
+}
+
+async function sprawdzSesje() {
+    if (!sb) return;
+    try {
+        const { data: { user } } = await sb.auth.getUser();
+        aktualnyUser = user || null;
+        if (user) {
+            const meta = user.user_metadata || {};
+            const nick = meta.nick || user.email;
+            const steamUrl = meta.steam_url || "";
+            const avatarUrl = meta.avatar_url || "STEM.png";
+            document.getElementById("btnOpenLogin").style.display = "none";
+            document.getElementById("userBadge").style.display = "flex";
+            document.getElementById("userAvatarImg").src = avatarUrl;
+            const linkEl = document.getElementById("userNickLink");
+            const textEl = document.getElementById("userNickText");
+            if (steamUrl) {
+                linkEl.style.display = "inline";
+                textEl.style.display = "none";
+                linkEl.innerText = nick;
+                linkEl.href = steamUrl;
+            } else {
+                linkEl.style.display = "none";
+                textEl.style.display = "inline";
+                textEl.innerText = nick;
+            }
+        } else {
+            document.getElementById("btnOpenLogin").style.display = "inline-block";
+            document.getElementById("userBadge").style.display = "none";
+        }
+        await sprawdzUprawnieniaOgloszen();
+        await pobierzOgloszenia();
+    } catch (err) {
+        console.error("Błąd sprawdzania sesji:", err);
+    }
+}
+
+function otworzLogin() { document.getElementById("loginModal").style.display = "flex"; }
+function zamknijLogin() { document.getElementById("loginModal").style.display = "none"; }
+function zamknijTlo(e) {
+    if (e.target.id === "loginModal") zamknijLogin();
+    if (e.target.id === "profileModal") zamknijProfil();
+    if (e.target.id === "addAnnModal") zamknijNoweOgloszenie();
+}
+document.addEventListener("keydown", function(e) {
+    if (e.key === "Escape") { zamknijLogin(); zamknijProfil(); zamknijNoweOgloszenie(); }
+});
+
+if (sb) {
+    sb.auth.onAuthStateChange(function() { sprawdzSesje(); });
+}
+sprawdzSesje();
+</script>
+</body>
+</html>
