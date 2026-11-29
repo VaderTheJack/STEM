@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>STEM - GX Edition</title>
+<title>STEM - Pomoc</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:"Segoe UI",Arial,sans-serif}
 body{background:radial-gradient(circle at top center,#1b1024 0%,#09090d 75%);color:#e4e4eb;min-height:100vh}
@@ -26,69 +26,38 @@ a.install-btn{background:#fa1e4e;color:#fff;text-decoration:none;padding:8px 12p
 .logout-btn{background:transparent;border:none;color:#9e9eb3;font-size:11px;text-transform:uppercase;cursor:pointer;font-weight:bold;flex-shrink:0}
 .logout-btn:hover{color:#fff}
 main{max-width:1100px;margin:35px auto;padding:0 20px}
-.search-bar{background:#14141d;border:1px solid #2b2b3d;border-left:4px solid #fa1e4e;padding:10px 14px;margin-bottom:30px;display:flex;gap:10px}
-.search-bar input{width:100%;background:transparent;border:none;color:#fff;font-size:15px;outline:none}
-.clear-btn{background:transparent;color:#9e9eb3;border:1px solid #2b2b3d;padding:6px 14px;font-weight:bold;font-size:11px;cursor:pointer}
 h2{font-size:14px;letter-spacing:2px;margin-bottom:18px;color:#fff;text-transform:uppercase;border-left:3px solid #fa1e4e;padding-left:10px}
-.games-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:20px}
-.game-card{background:#12121a;border:1px solid #262636;display:flex;flex-direction:column;justify-content:space-between;transition:.2s}
-.game-card:hover{transform:translateY(-4px);border-color:#fa1e4e;box-shadow:0 6px 20px rgba(250,30,78,.35)}
-.game-card img{width:100%;height:150px;object-fit:cover;border-bottom:1px solid #262636;cursor:pointer}
-.card-body{padding:16px;display:flex;flex-direction:column;justify-content:space-between;flex-grow:1}
-.card-body h4{color:#fff;margin-bottom:6px;font-size:17px}
-.genre-tag{color:#6c6c85;font-size:12px;margin-bottom:14px;text-transform:uppercase}
-.steam-warning{background:rgba(250,30,78,.1);border-left:2px solid #fa1e4e;color:#ffb3c4;font-size:11px;padding:6px 8px;margin-bottom:12px}
-.price-action{display:flex;justify-content:space-between;align-items:center}
-.price-tag{color:#fa1e4e;font-weight:bold;font-size:15px}
-a.steam-btn,button.steam-btn{background:#fa1e4e;color:#fff;text-decoration:none;border:none;padding:9px 16px;font-weight:bold;text-transform:uppercase;font-size:12px;cursor:pointer}
-a.steam-btn:hover,button.steam-btn:hover{background:#ff3864}
-.no-results{display:none;background:#12121a;border:1px solid #fa1e4e;padding:25px;text-align:center;margin-top:20px}
+.help-box{background:#12121a;border:1px solid #262636;padding:22px}
+.help-box h3{color:#fff;font-size:18px;margin-bottom:10px}
+.help-box p{color:#c4c4d4;font-size:14px;line-height:1.6;margin-bottom:10px}
+.help-box p:last-child{margin-bottom:0}
+button.steam-btn{background:#fa1e4e;color:#fff;text-decoration:none;border:none;padding:9px 16px;font-weight:bold;text-transform:uppercase;font-size:12px;cursor:pointer}
+button.steam-btn:hover{background:#ff3864}
 .modal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(5,5,10,.88);z-index:999;justify-content:center;align-items:center;padding:20px}
-.modal-box{background:#12121a;border:1px solid #fa1e4e;max-width:650px;width:100%;box-shadow:0 0 35px rgba(250,30,78,.5);position:relative;overflow:hidden}
+.modal-box{background:#12121a;border:1px solid #fa1e4e;max-width:430px;width:100%;box-shadow:0 0 35px rgba(250,30,78,.5);position:relative;overflow:hidden}
 .close-btn{position:absolute;top:12px;right:12px;background:#0d0d12;color:#fff;border:1px solid #fa1e4e;width:34px;height:34px;font-size:18px;font-weight:bold;cursor:pointer;z-index:10}
-.modal-box img.game-hero{width:100%;max-height:310px;object-fit:cover;display:block;border-bottom:2px solid #fa1e4e}
 .modal-body{padding:24px}
-.modal-body h3{color:#fff;font-size:23px;margin-bottom:12px}
-.tags-wrap{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
-.tag-pill{background:rgba(250,30,78,.16);border:1px solid rgba(250,30,78,.45);color:#ff85a1;font-size:11px;font-weight:bold;padding:4px 10px;text-transform:uppercase}
-.modal-desc{color:#c4c4d4;font-size:14px;line-height:1.6;margin-bottom:20px}
+.modal-body h3{color:#fff;font-size:21px;margin-bottom:12px}
 .auth-tabs{display:flex;gap:8px;margin-bottom:16px}
 .auth-tab{flex:1;background:#09090d;color:#9e9eb3;border:1px solid #2b2b3d;padding:8px;font-size:12px;font-weight:800;text-transform:uppercase;cursor:pointer}
 .auth-tab.active{background:rgba(250,30,78,.18);color:#fff;border-color:#fa1e4e}
 .login-input{width:100%;background:#09090d;border:1px solid #2b2b3d;color:#fff;padding:11px 14px;margin-bottom:12px;font-size:14px;outline:none}
 .login-input:focus{border-color:#fa1e4e}
-textarea.login-input{min-height:105px;resize:vertical}
 .file-label{display:block;color:#9e9eb3;font-size:12px;margin-bottom:6px}
 .avatar-preview-box{display:flex;align-items:center;gap:14px;margin-bottom:14px;background:#09090d;padding:12px;border:1px solid #2b2b3d}
 .avatar-preview-box img{width:64px;height:64px;border-radius:50%;object-fit:cover;border:2px solid #fa1e4e}
-.board-notice{background:#14141d;border:1px solid #2b2b3d;border-left:3px solid #9e9eb3;padding:14px 16px;margin-bottom:24px;color:#c4c4d4;font-size:13px;line-height:1.5}
-.announcements-list{display:flex;flex-direction:column;gap:16px}
-.announcement-card{background:#12121a;border:1px solid #262636;padding:20px;transition:.2s}
-.announcement-card:hover{border-color:#fa1e4e}
-.announcement-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
-.announcement-author{display:flex;align-items:center;gap:10px}
-.announcement-author img{width:32px;height:32px;border-radius:50%;object-fit:cover;border:1px solid #fa1e4e;background:#09090d}
-.announcement-meta{color:#9e9eb3;font-size:12px}
-.announcement-title{color:#fff;font-size:19px;margin-bottom:10px}
-.announcement-body{color:#d2d2e0;font-size:14px;line-height:1.6;white-space:pre-line}
-.announcement-img{width:100%;max-height:420px;object-fit:cover;border-radius:2px;border:1px solid #2b2b3d;margin-bottom:14px;display:block}
-.ann-preview{max-height:200px;max-width:100%;object-fit:cover;border:1px solid #2b2b3d;border-radius:2px;margin-bottom:12px;display:none}
-.del-btn{background:transparent;border:1px solid #3a3a52;color:#b8b8cc;padding:5px 10px;font-size:11px;font-weight:700;text-transform:uppercase;cursor:pointer}
-.del-btn:hover{border-color:#fa1e4e;color:#ff85a1}
-.fab-add-btn{display:none;position:fixed;right:26px;bottom:26px;width:58px;height:58px;border-radius:50%;background:#fa1e4e;color:#fff;border:2px solid #ff7090;font-size:32px;line-height:1;font-weight:400;cursor:pointer;z-index:500;box-shadow:0 6px 24px rgba(250,30,78,.55);transition:.2s;align-items:center;justify-content:center}
-.fab-add-btn:hover{transform:scale(1.08);background:#ff3864}
 </style>
 </head>
 <body>
 <header>
 <div class="nav-left">
-<a href="index.html" class="logo" onclick="przelaczSekcje('store', event)"><img src="STEM.png" alt="STEM"><span class="logo-text">STEM</span></a>
+<a href="index.html" class="logo"><img src="STEM.png" alt="STEM"><span class="logo-text">STEM</span></a>
 <nav>
-<a id="navStore" href="index.html" class="active" onclick="przelaczSekcje('store', event)">SKLEP</a>
-<a id="navAnnouncements" href="#ogloszenia" onclick="przelaczSekcje('announcements', event)">OGŁOSZENIA</a>
+<a href="index.html">SKLEP</a>
+<a href="index.html#ogloszenia">OGŁOSZENIA</a>
 <a href="spolecznosc.html">SPOŁECZNOŚĆ</a>
 <a href="informacje.html">INFORMACJE</a>
-<a href="pomoc.html">POMOC</a>
+<a href="pomoc.html" class="active">POMOC</a>
 </nav>
 </div>
 <div class="header-right">
@@ -104,72 +73,22 @@ textarea.login-input{min-height:105px;resize:vertical}
 <a href="https://store.steampowered.com/about/" target="_blank" class="install-btn">⬇ Pobierz Steam</a>
 </div>
 </header>
+
 <main>
-<div id="storeSection">
-<div class="search-bar">
-<input type="text" id="searchBox" oninput="szukajGry()" placeholder="Szukaj gry po nazwie lub tagach...">
-<button class="clear-btn" onclick="wyczysc()">Wyczyść</button>
-</div>
-<h2>Katalog gier STEM (kliknij grafikę, aby zobaczyć opis i tagi)</h2>
-<div class="games-grid" id="listaGier"></div>
-<div id="brakWynikow" class="no-results">
-<p style="margin-bottom:15px;">Nie znaleziono tej gry na liście powyżej.</p>
-<a id="linkSteamSzukaj" href="https://store.steampowered.com/search/" target="_blank" class="steam-btn">Szukaj bezpośrednio na Steam</a>
-</div>
-</div>
-
-<div id="announcementsSection" style="display:none">
-<h2>Portal ogłoszeniowy STEM</h2>
-
-<div id="noPermissionBox" class="board-notice" style="display:none">
-Przeglądasz tablicę ogłoszeń. Publikować nowe wpisy mogą wyłącznie konta posiadające uprawnienia nadane w bazie Supabase.
-</div>
-
-<div id="announcementsList" class="announcements-list"></div>
+<h2>Pomoc i wsparcie STEM</h2>
+<div class="help-box">
+<h3>Najczęstsze pytania</h3>
+<p><strong>Przyciski „Kup na Steam” nie działają:</strong> upewnij się, że masz zainstalowanego i uruchomionego klienta Steam na komputerze.</p>
+<p><strong>Avatar lub konto:</strong> kliknij swój nick lub [Profil], aby zmienić zdjęcie profilowe. Ogłoszenia znajdziesz w zakładce <strong>OGŁOSZENIA</strong>.</p>
 </div>
 </main>
 
-<button id="btnFabAddAnn" class="fab-add-btn" onclick="otworzNoweOgloszenie()" title="Dodaj ogłoszenie">+</button>
-
-<div id="addAnnModal" class="modal" onclick="zamknijTlo(event)">
-<div class="modal-box" style="max-width:480px">
-<button class="close-btn" onclick="zamknijNoweOgloszenie()">✕</button>
-<div class="modal-body">
-<h3 style="margin-bottom:14px">Nowe ogłoszenie</h3>
-<input type="text" id="annTitle" class="login-input" placeholder="Tytuł ogłoszenia..." maxlength="120">
-<input type="text" id="annTag" class="login-input" placeholder="Kategoria / tag (np. AKTUALIZACJA, EVENT)" maxlength="30">
-<textarea id="annContent" class="login-input" placeholder="Treść ogłoszenia..." maxlength="3000"></textarea>
-<label for="annImage" class="file-label">Grafika (opcjonalnie, max 4 MB):</label>
-<input type="file" id="annImage" class="login-input" accept="image/*" onchange="podgladGrafikiOgloszenia(event)">
-<img id="annImagePreview" class="ann-preview" src="" alt="Podgląd grafiki ogłoszenia">
-<button id="btnPublishAnn" class="steam-btn" style="width:100%;padding:12px" onclick="dodajOgloszenie()">Opublikuj</button>
-</div>
-</div>
-</div>
-
-<div id="gameModal" class="modal" onclick="zamknijTlo(event)">
-<div class="modal-box">
-<button class="close-btn" onclick="zamknijModal()">✕</button>
-<img id="mImg" class="game-hero" src="" alt="">
-<div class="modal-body">
-<h3 id="mTitle"></h3>
-<div id="mTags" class="tags-wrap"></div>
-<p id="mDesc" class="modal-desc"></p>
-<div class="steam-warning">⚠ Kliknięcie otworzy aplikację Steam. Jeśli jej nie posiadasz, link nie zadziała.</div>
-<div class="price-action">
-<span id="mPrice" class="price-tag" style="font-size:18px"></span>
-<a id="mLink" href="#" class="steam-btn">Kup na Steam</a>
-</div>
-</div>
-</div>
-</div>
-
 <div id="loginModal" class="modal" onclick="zamknijTlo(event)">
-<div class="modal-box" style="max-width:430px">
+<div class="modal-box">
 <button class="close-btn" onclick="zamknijLogin()">✕</button>
 <div class="modal-body">
 <h3 id="authTitle" style="margin-bottom:8px">Zaloguj do STEM</h3>
-<p style="color:#9e9eb3;font-size:13px;margin-bottom:16px;line-height:1.4">Konto chronione hasłem przez Supabase. Nikt nie zaloguje się na Twój e-mail bez hasła.</p>
+<p style="color:#9e9eb3;font-size:13px;margin-bottom:16px;line-height:1.4">Konto chronione hasłem przez Supabase.</p>
 <div class="auth-tabs">
 <button type="button" id="tabLogin" class="auth-tab active" onclick="przelaczTryb('login')">Zaloguj się</button>
 <button type="button" id="tabRegister" class="auth-tab" onclick="przelaczTryb('register')">Załóż konto</button>
@@ -188,10 +107,10 @@ Przeglądasz tablicę ogłoszeń. Publikować nowe wpisy mogą wyłącznie konta
 </div>
 
 <div id="profileModal" class="modal" onclick="zamknijTlo(event)">
-<div class="modal-box" style="max-width:430px">
+<div class="modal-box">
 <button class="close-btn" onclick="zamknijProfil()">✕</button>
 <div class="modal-body">
-<h3 style="margin-bottom:14px">Twój profil STEM</h3>
+<h3>Twój profil STEM</h3>
 <div class="avatar-preview-box">
 <img id="profilePreviewImg" src="STEM.png" alt="Podgląd avatara">
 <div>
@@ -206,7 +125,6 @@ Przeglądasz tablicę ogłoszeń. Publikować nowe wpisy mogą wyłącznie konta
 </div>
 </div>
 
-<script src="gry.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script>
 const SUPABASE_URL = "https://sfgfcthtrvftygmcltai.supabase.co";
@@ -222,236 +140,6 @@ try {
 
 let trybAuth = "login";
 let aktualnyUser = null;
-let maUprawnieniaOgloszen = false;
-
-function escapeHtml(str) {
-    return String(str || "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#39;");
-}
-
-function przelaczSekcje(sekcja, ev) {
-    if (ev) ev.preventDefault();
-    const isAnn = sekcja === "announcements";
-    document.getElementById("storeSection").style.display = isAnn ? "none" : "block";
-    document.getElementById("announcementsSection").style.display = isAnn ? "block" : "none";
-    document.getElementById("navStore").classList.toggle("active", !isAnn);
-    document.getElementById("navAnnouncements").classList.toggle("active", isAnn);
-    if (isAnn) {
-        pobierzOgloszenia();
-    }
-    aktualizujWidokUprawnien();
-}
-
-function aktualizujWidokUprawnien() {
-    const isAnnVisible = document.getElementById("announcementsSection").style.display !== "none";
-    const fabBtn = document.getElementById("btnFabAddAnn");
-    const infoBox = document.getElementById("noPermissionBox");
-    const canPublish = Boolean(aktualnyUser && maUprawnieniaOgloszen);
-
-    fabBtn.style.display = (isAnnVisible && canPublish) ? "flex" : "none";
-    if (!canPublish) {
-        zamknijNoweOgloszenie();
-    }
-
-    if (isAnnVisible && !canPublish) {
-        infoBox.style.display = "block";
-        infoBox.innerText = aktualnyUser
-            ? "Twoje konto nie posiada uprawnień do dodawania ogłoszeń."
-            : "Przeglądasz tablicę ogłoszeń. Dodawać ogłoszenia mogą tylko konta z uprawnieniami.";
-    } else {
-        infoBox.style.display = "none";
-    }
-}
-
-function otworzNoweOgloszenie() {
-    if (!aktualnyUser || !maUprawnieniaOgloszen) return;
-    document.getElementById("addAnnModal").style.display = "flex";
-}
-
-function zamknijNoweOgloszenie() {
-    document.getElementById("addAnnModal").style.display = "none";
-}
-
-async function sprawdzUprawnieniaOgloszen() {
-    maUprawnieniaOgloszen = false;
-    if (!sb || !aktualnyUser) {
-        aktualizujWidokUprawnien();
-        return;
-    }
-    try {
-        const { data, error } = await sb
-            .from("announcement_publishers")
-            .select("user_id")
-            .eq("user_id", aktualnyUser.id)
-            .maybeSingle();
-        if (!error && data) {
-            maUprawnieniaOgloszen = true;
-        }
-    } catch (e) {
-        console.error("Błąd sprawdzania uprawnień:", e);
-    }
-    aktualizujWidokUprawnien();
-}
-
-function podgladGrafikiOgloszenia(e) {
-    const file = e.target.files && e.target.files[0];
-    const imgEl = document.getElementById("annImagePreview");
-    if (!file) {
-        imgEl.src = "";
-        imgEl.style.display = "none";
-        return;
-    }
-    const reader = new FileReader();
-    reader.onload = function(ev) {
-        imgEl.src = ev.target.result;
-        imgEl.style.display = "block";
-    };
-    reader.readAsDataURL(file);
-}
-
-async function przeslijGrafikeOgloszenia(file, userId) {
-    if (!file) return null;
-    if (!file.type.startsWith("image/")) {
-        throw new Error("Wybierz poprawny plik graficzny (JPG, PNG, WEBP, GIF).");
-    }
-    if (file.size > 4 * 1024 * 1024) {
-        throw new Error("Grafika ogłoszenia może mieć maksymalnie 4 MB.");
-    }
-    const parts = file.name.split(".");
-    const ext = (parts.length > 1 ? parts.pop() : "png").toLowerCase().replace(/[^a-z0-9]/g, "") || "png";
-    const filePath = userId + "/" + Date.now() + "-" + Math.random().toString(36).slice(2, 8) + "." + ext;
-
-    const { error: uploadError } = await sb.storage
-        .from("announcements")
-        .upload(filePath, file, { upsert: false, contentType: file.type });
-
-    if (uploadError) {
-        throw new Error("Nie udało się przesłać grafiki: " + uploadError.message);
-    }
-
-    const { data } = sb.storage.from("announcements").getPublicUrl(filePath);
-    return data.publicUrl;
-}
-
-async function pobierzOgloszenia() {
-    const listEl = document.getElementById("announcementsList");
-    if (!sb) {
-        listEl.innerHTML = '<div class="board-notice">Brak połączenia z bazą ogłoszeń.</div>';
-        return;
-    }
-    listEl.innerHTML = '<div class="board-notice">Ładowanie ogłoszeń...</div>';
-    const { data, error } = await sb
-        .from("announcements")
-        .select("*")
-        .order("created_at", { ascending: false });
-
-    if (error) {
-        listEl.innerHTML = '<div class="board-notice">Nie udało się pobrać ogłoszeń: ' + escapeHtml(error.message) + '</div>';
-        return;
-    }
-
-    if (!data || data.length === 0) {
-        listEl.innerHTML = '<div class="board-notice">Brak opublikowanych ogłoszeń.</div>';
-        return;
-    }
-
-    listEl.innerHTML = data.map(function(item) {
-        const dataPublikacji = new Date(item.created_at).toLocaleString("pl-PL");
-        const avatar = item.author_avatar ? escapeHtml(item.author_avatar) : "STEM.png";
-        const nick = escapeHtml(item.author_nick || "Redakcja STEM");
-        const tag = escapeHtml(item.tag || "OGŁOSZENIE");
-        const title = escapeHtml(item.title);
-        const content = escapeHtml(item.content);
-        const imageHtml = item.image_url
-            ? '<img src="' + escapeHtml(item.image_url) + '" alt="' + title + '" class="announcement-img">'
-            : "";
-        const canDelete = aktualnyUser && aktualnyUser.id === item.author_id && maUprawnieniaOgloszen;
-        const delBtn = canDelete
-            ? '<button class="del-btn" onclick="usunOgloszenie(' + Number(item.id) + ')">Usuń</button>'
-            : "";
-
-        return (
-            '<article class="announcement-card">' +
-                '<div class="announcement-top">' +
-                    '<div class="announcement-author">' +
-                        '<img src="' + avatar + '" alt="' + nick + '">' +
-                        '<div>' +
-                            '<div style="color:#fff;font-weight:700;font-size:13px">' + nick + '</div>' +
-                            '<div class="announcement-meta">' + escapeHtml(dataPublikacji) + '</div>' +
-                        '</div>' +
-                    '</div>' +
-                    '<div style="display:flex;align-items:center;gap:8px">' +
-                        '<span class="tag-pill" style="margin:0">' + tag + '</span>' +
-                        delBtn +
-                    '</div>' +
-                '</div>' +
-                '<h3 class="announcement-title">' + title + '</h3>' +
-                imageHtml +
-                '<p class="announcement-body">' + content + '</p>' +
-            '</article>'
-        );
-    }).join("");
-}
-
-async function dodajOgloszenie() {
-    if (!sb || !aktualnyUser || !maUprawnieniaOgloszen) {
-        return alert("Brak uprawnień do publikowania ogłoszeń.");
-    }
-    const title = document.getElementById("annTitle").value.trim();
-    const tag = (document.getElementById("annTag").value.trim() || "OGŁOSZENIE").toUpperCase();
-    const content = document.getElementById("annContent").value.trim();
-    const imageFile = document.getElementById("annImage").files && document.getElementById("annImage").files[0];
-
-    if (!title || !content) {
-        return alert("Wpisz tytuł oraz treść ogłoszenia!");
-    }
-
-    const btn = document.getElementById("btnPublishAnn");
-    btn.disabled = true;
-    btn.innerText = "Publikowanie...";
-
-    try {
-        const imageUrl = imageFile ? await przeslijGrafikeOgloszenia(imageFile, aktualnyUser.id) : null;
-        const meta = aktualnyUser.user_metadata || {};
-        const { error } = await sb.from("announcements").insert({
-            title: title,
-            tag: tag,
-            content: content,
-            image_url: imageUrl,
-            author_id: aktualnyUser.id,
-            author_nick: meta.nick || aktualnyUser.email,
-            author_avatar: meta.avatar_url || "STEM.png"
-        });
-        if (error) throw new Error(error.message);
-
-        document.getElementById("annTitle").value = "";
-        document.getElementById("annTag").value = "";
-        document.getElementById("annContent").value = "";
-        document.getElementById("annImage").value = "";
-        const prev = document.getElementById("annImagePreview");
-        prev.src = "";
-        prev.style.display = "none";
-        zamknijNoweOgloszenie();
-        await pobierzOgloszenia();
-    } catch (err) {
-        alert("Błąd publikacji: " + err.message);
-    } finally {
-        btn.disabled = false;
-        btn.innerText = "Opublikuj";
-    }
-}
-
-async function usunOgloszenie(id) {
-    if (!sb || !aktualnyUser) return;
-    if (!confirm("Na pewno usunąć to ogłoszenie?")) return;
-    const { error } = await sb.from("announcements").delete().eq("id", id).eq("author_id", aktualnyUser.id);
-    if (error) return alert("Nie udało się usunąć ogłoszenia: " + error.message);
-    await pobierzOgloszenia();
-}
 
 function przelaczTryb(nowyTryb) {
     trybAuth = nowyTryb;
@@ -472,12 +160,8 @@ function zbudujUrlSteam(s) {
 
 async function przeslijAvatarDoStorage(file, userId) {
     if (!file) return null;
-    if (!file.type.startsWith("image/")) {
-        throw new Error("Wybierz poprawny plik graficzny (JPG, PNG, WEBP).");
-    }
-    if (file.size > 2 * 1024 * 1024) {
-        throw new Error("Zdjęcie profilowe może mieć maksymalnie 2 MB.");
-    }
+    if (!file.type.startsWith("image/")) throw new Error("Wybierz poprawny plik graficzny.");
+    if (file.size > 2 * 1024 * 1024) throw new Error("Avatar może mieć maksymalnie 2 MB.");
     const parts = file.name.split(".");
     const ext = (parts.length > 1 ? parts.pop() : "png").toLowerCase().replace(/[^a-z0-9]/g, "") || "png";
     const filePath = userId + "/avatar." + ext;
@@ -486,24 +170,16 @@ async function przeslijAvatarDoStorage(file, userId) {
         .from("avatars")
         .upload(filePath, file, { upsert: true, contentType: file.type });
 
-    if (uploadError) {
-        throw new Error("Nie udało się przesłać zdjęcia: " + uploadError.message);
-    }
-
+    if (uploadError) throw new Error("Nie udało się przesłać zdjęcia: " + uploadError.message);
     const { data } = sb.storage.from("avatars").getPublicUrl(filePath);
     return data.publicUrl + "?t=" + Date.now();
 }
 
 async function wyslijAuth() {
-    if (!sb) return alert("Brak połączenia z usługą logowania (sprawdź połączenie lub wyłącz VPN).");
+    if (!sb) return alert("Brak połączenia z Supabase.");
     const em = document.getElementById("inEmail").value.trim();
     const pw = document.getElementById("inPass").value;
-    if (!em || em.indexOf("@") < 1 || em.indexOf(".", em.indexOf("@")) < 0) {
-        return alert("Wpisz poprawny adres e-mail!");
-    }
-    if (!pw || pw.length < 6) {
-        return alert("Hasło musi mieć co najmniej 6 znaków!");
-    }
+    if (!em || !pw || pw.length < 6) return alert("Podaj poprawny e-mail i hasło (min. 6 znaków).");
 
     if (trybAuth === "register") {
         const nick = document.getElementById("inNick").value.trim();
@@ -513,34 +189,22 @@ async function wyslijAuth() {
         const { data, error } = await sb.auth.signUp({
             email: em,
             password: pw,
-            options: {
-                data: { nick: nick, steam_url: steamUrl, avatar_url: "" }
-            }
+            options: { data: { nick: nick, steam_url: steamUrl, avatar_url: "" } }
         });
         if (error) return alert("Błąd rejestracji: " + error.message);
 
         if (avatarFile && data && data.user && data.session) {
             try {
                 const avatarUrl = await przeslijAvatarDoStorage(avatarFile, data.user.id);
-                if (avatarUrl) {
-                    await sb.auth.updateUser({ data: { avatar_url: avatarUrl } });
-                }
+                if (avatarUrl) await sb.auth.updateUser({ data: { avatar_url: avatarUrl } });
             } catch (avErr) {
-                alert("Konto utworzono, ale zdjęcie nie zostało wysłane: " + avErr.message);
+                alert("Konto utworzono, ale avatar nie został wysłany: " + avErr.message);
             }
-        } else if (avatarFile && !data.session) {
-            alert("Konto zostało utworzone! Po potwierdzeniu e-maila zaloguj się i kliknij [Profil], aby dodać zdjęcie profilowe.");
-        } else {
-            alert("Konto zostało utworzone! Jeśli w Supabase włączone jest potwierdzenie e-maila, kliknij link wysłany na skrzynkę.");
         }
-
         zamknijLogin();
         await sprawdzSesje();
     } else {
-        const { error } = await sb.auth.signInWithPassword({
-            email: em,
-            password: pw
-        });
+        const { error } = await sb.auth.signInWithPassword({ email: em, password: pw });
         if (error) return alert("Nieprawidłowy e-mail lub hasło.");
         zamknijLogin();
         await sprawdzSesje();
@@ -557,39 +221,29 @@ function otworzProfil() {
     document.getElementById("profileModal").style.display = "flex";
 }
 
-function zamknijProfil() {
-    document.getElementById("profileModal").style.display = "none";
-}
+function zamknijProfil() { document.getElementById("profileModal").style.display = "none"; }
 
 function podgladNowegoAvatara(e) {
     const file = e.target.files[0];
     if (!file) return;
     const reader = new FileReader();
-    reader.onload = function(ev) {
-        document.getElementById("profilePreviewImg").src = ev.target.result;
-    };
+    reader.onload = function(ev) { document.getElementById("profilePreviewImg").src = ev.target.result; };
     reader.readAsDataURL(file);
 }
 
 async function zapiszNowyAvatar() {
     if (!sb || !aktualnyUser) return;
     const file = document.getElementById("inAvatarUpdate").files[0];
-    if (!file) return alert("Najpierw wybierz plik ze zdjęciem!");
-
+    if (!file) return alert("Wybierz plik ze zdjęciem!");
     const btn = document.getElementById("btnSaveAvatar");
     btn.disabled = true;
     btn.innerText = "Przesyłanie...";
-
     try {
         const avatarUrl = await przeslijAvatarDoStorage(file, aktualnyUser.id);
-        const { error } = await sb.auth.updateUser({
-            data: { avatar_url: avatarUrl }
-        });
+        const { error } = await sb.auth.updateUser({ data: { avatar_url: avatarUrl } });
         if (error) throw new Error(error.message);
-
         await sprawdzSesje();
         zamknijProfil();
-        alert("Zdjęcie profilowe zostało zaktualizowane!");
     } catch (err) {
         alert(err.message);
     } finally {
@@ -601,7 +255,6 @@ async function zapiszNowyAvatar() {
 async function wyloguj() {
     if (sb) await sb.auth.signOut();
     aktualnyUser = null;
-    maUprawnieniaOgloszen = false;
     await sprawdzSesje();
 }
 
@@ -615,14 +268,11 @@ async function sprawdzSesje() {
             const nick = meta.nick || user.email;
             const steamUrl = meta.steam_url || "";
             const avatarUrl = meta.avatar_url || "STEM.png";
-
             document.getElementById("btnOpenLogin").style.display = "none";
             document.getElementById("userBadge").style.display = "flex";
             document.getElementById("userAvatarImg").src = avatarUrl;
-
             const linkEl = document.getElementById("userNickLink");
             const textEl = document.getElementById("userNickText");
-            const hintEl = document.getElementById("userEmailHint");
             if (steamUrl) {
                 linkEl.style.display = "inline";
                 textEl.style.display = "none";
@@ -633,81 +283,29 @@ async function sprawdzSesje() {
                 textEl.style.display = "inline";
                 textEl.innerText = nick;
             }
-            hintEl.innerText = "(" + user.email + ")";
         } else {
             document.getElementById("btnOpenLogin").style.display = "inline-block";
             document.getElementById("userBadge").style.display = "none";
-        }
-        await sprawdzUprawnieniaOgloszen();
-        if (document.getElementById("announcementsSection").style.display !== "none") {
-            await pobierzOgloszenia();
         }
     } catch (err) {
         console.error("Błąd sprawdzania sesji:", err);
     }
 }
 
-if (sb) {
-    sb.auth.onAuthStateChange(function() {
-        sprawdzSesje();
-    });
-}
-
-function pokazGry(l) {
-    var h = "";
-    for (var k = 0; k < l.length; k++) {
-        var x = l[k];
-        var img = x.i ? '<img src="' + x.i + '" alt="' + x.n + '" onclick="otworzGre(' + x.id + ')">' : "";
-        h += '<div class="game-card">' + img + '<div class="card-body"><div><h4>' + x.n + '</h4><div class="genre-tag">' + x.g + '</div></div><div><div class="steam-warning">⚠ Kliknięcie otworzy aplikację Steam. Jeśli jej nie posiadasz, link nie zadziała.</div><div class="price-action"><span class="price-tag">' + x.c + '</span><a href="steam://store/' + x.id + '" class="steam-btn">Kup na Steam</a></div></div></div></div>';
-    }
-    document.getElementById("listaGier").innerHTML = h;
-}
-function otworzGre(id) {
-    var g = gry.find(function(x) { return x.id === id; });
-    if (!g) return;
-    document.getElementById("mImg").src = g.i;
-    document.getElementById("mTitle").innerText = g.n;
-    document.getElementById("mDesc").innerText = g.d;
-    document.getElementById("mPrice").innerText = g.c;
-    document.getElementById("mLink").href = "steam://store/" + g.id;
-    var tagi = g.t.split(",");
-    var tHtml = "";
-    for (var i = 0; i < tagi.length; i++) {
-        tHtml += '<span class="tag-pill">' + tagi[i] + "</span>";
-    }
-    document.getElementById("mTags").innerHTML = tHtml;
-    document.getElementById("gameModal").style.display = "flex";
-}
-function zamknijModal() { document.getElementById("gameModal").style.display = "none"; }
 function otworzLogin() { document.getElementById("loginModal").style.display = "flex"; }
 function zamknijLogin() { document.getElementById("loginModal").style.display = "none"; }
 function zamknijTlo(e) {
-    if (e.target.id === "gameModal") zamknijModal();
     if (e.target.id === "loginModal") zamknijLogin();
     if (e.target.id === "profileModal") zamknijProfil();
-    if (e.target.id === "addAnnModal") zamknijNoweOgloszenie();
 }
 document.addEventListener("keydown", function(e) {
-    if (e.key === "Escape") { zamknijModal(); zamknijLogin(); zamknijProfil(); zamknijNoweOgloszenie(); }
+    if (e.key === "Escape") { zamknijLogin(); zamknijProfil(); }
 });
-function szukajGry() {
-    var t = document.getElementById("searchBox").value.toLowerCase().trim();
-    var w = gry.filter(function(x) {
-        return x.n.toLowerCase().indexOf(t) > -1 || x.g.toLowerCase().indexOf(t) > -1 || x.t.toLowerCase().indexOf(t) > -1;
-    });
-    pokazGry(w);
-    var b = document.getElementById("brakWynikow");
-    if (w.length === 0 && t.length > 0) {
-        b.style.display = "block";
-        document.getElementById("linkSteamSzukaj").href = "https://store.steampowered.com/search/?term=" + encodeURIComponent(t);
-    } else {
-        b.style.display = "none";
-    }
-}
-function wyczysc() { document.getElementById("searchBox").value = ""; szukajGry(); }
 
+if (sb) {
+    sb.auth.onAuthStateChange(function() { sprawdzSesje(); });
+}
 sprawdzSesje();
-if (typeof gry !== "undefined") pokazGry(gry);
 </script>
 </body>
 </html>
