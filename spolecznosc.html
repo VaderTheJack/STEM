@@ -1,9 +1,9 @@
-\<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="pl">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>STEM - Społeczność i Ogłoszenia</title>
+<title>STEM - Społeczność</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:"Segoe UI",Arial,sans-serif}
 body{background:radial-gradient(circle at top center,#1b1024 0%,#09090d 75%);color:#e4e4eb;min-height:100vh}
@@ -27,30 +27,13 @@ a.install-btn{background:#fa1e4e;color:#fff;text-decoration:none;padding:8px 12p
 .logout-btn:hover{color:#fff}
 main{max-width:1100px;margin:35px auto;padding:0 20px}
 h2{font-size:14px;letter-spacing:2px;margin-bottom:18px;color:#fff;text-transform:uppercase;border-left:3px solid #fa1e4e;padding-left:10px}
-.community-box{background:#12121a;border:1px solid #262636;padding:22px;margin-bottom:30px}
+.community-box{background:#12121a;border:1px solid #262636;padding:22px}
 .community-box h3{color:#fff;font-size:18px;margin-bottom:10px}
 .community-box p{color:#c4c4d4;font-size:14px;line-height:1.6}
-.tag-pill{background:rgba(250,30,78,.16);border:1px solid rgba(250,30,78,.45);color:#ff85a1;font-size:11px;font-weight:bold;padding:4px 10px;text-transform:uppercase}
-.board-notice{background:#14141d;border:1px solid #2b2b3d;border-left:3px solid #9e9eb3;padding:14px 16px;margin-bottom:24px;color:#c4c4d4;font-size:13px;line-height:1.5}
-.announcements-list{display:flex;flex-direction:column;gap:16px}
-.announcement-card{background:#12121a;border:1px solid #262636;padding:20px;transition:.2s}
-.announcement-card:hover{border-color:#fa1e4e}
-.announcement-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
-.announcement-author{display:flex;align-items:center;gap:10px}
-.announcement-author img{width:32px;height:32px;border-radius:50%;object-fit:cover;border:1px solid #fa1e4e;background:#09090d}
-.announcement-meta{color:#9e9eb3;font-size:12px}
-.announcement-title{color:#fff;font-size:19px;margin-bottom:10px}
-.announcement-body{color:#d2d2e0;font-size:14px;line-height:1.6;white-space:pre-line}
-.announcement-img{width:100%;max-height:420px;object-fit:cover;border-radius:2px;border:1px solid #2b2b3d;margin-bottom:14px;display:block}
-.ann-preview{max-height:200px;max-width:100%;object-fit:cover;border:1px solid #2b2b3d;border-radius:2px;margin-bottom:12px;display:none}
-.del-btn{background:transparent;border:1px solid #3a3a52;color:#b8b8cc;padding:5px 10px;font-size:11px;font-weight:700;text-transform:uppercase;cursor:pointer}
-.del-btn:hover{border-color:#fa1e4e;color:#ff85a1}
-.steam-btn{background:#fa1e4e;color:#fff;text-decoration:none;border:none;padding:9px 16px;font-weight:bold;text-transform:uppercase;font-size:12px;cursor:pointer}
-.steam-btn:hover{background:#ff3864}
-.fab-add-btn{display:none;position:fixed;right:26px;bottom:26px;width:58px;height:58px;border-radius:50%;background:#fa1e4e;color:#fff;border:2px solid #ff7090;font-size:32px;line-height:1;font-weight:400;cursor:pointer;z-index:500;box-shadow:0 6px 24px rgba(250,30,78,.55);transition:.2s;align-items:center;justify-content:center}
-.fab-add-btn:hover{transform:scale(1.08);background:#ff3864}
+button.steam-btn{background:#fa1e4e;color:#fff;text-decoration:none;border:none;padding:9px 16px;font-weight:bold;text-transform:uppercase;font-size:12px;cursor:pointer}
+button.steam-btn:hover{background:#ff3864}
 .modal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(5,5,10,.88);z-index:999;justify-content:center;align-items:center;padding:20px}
-.modal-box{background:#12121a;border:1px solid #fa1e4e;max-width:480px;width:100%;box-shadow:0 0 35px rgba(250,30,78,.5);position:relative;overflow:hidden}
+.modal-box{background:#12121a;border:1px solid #fa1e4e;max-width:430px;width:100%;box-shadow:0 0 35px rgba(250,30,78,.5);position:relative;overflow:hidden}
 .close-btn{position:absolute;top:12px;right:12px;background:#0d0d12;color:#fff;border:1px solid #fa1e4e;width:34px;height:34px;font-size:18px;font-weight:bold;cursor:pointer;z-index:10}
 .modal-body{padding:24px}
 .modal-body h3{color:#fff;font-size:21px;margin-bottom:12px}
@@ -59,7 +42,6 @@ h2{font-size:14px;letter-spacing:2px;margin-bottom:18px;color:#fff;text-transfor
 .auth-tab.active{background:rgba(250,30,78,.18);color:#fff;border-color:#fa1e4e}
 .login-input{width:100%;background:#09090d;border:1px solid #2b2b3d;color:#fff;padding:11px 14px;margin-bottom:12px;font-size:14px;outline:none}
 .login-input:focus{border-color:#fa1e4e}
-textarea.login-input{min-height:105px;resize:vertical}
 .file-label{display:block;color:#9e9eb3;font-size:12px;margin-bottom:6px}
 .avatar-preview-box{display:flex;align-items:center;gap:14px;margin-bottom:14px;background:#09090d;padding:12px;border:1px solid #2b2b3d}
 .avatar-preview-box img{width:64px;height:64px;border-radius:50%;object-fit:cover;border:2px solid #fa1e4e}
@@ -95,34 +77,12 @@ textarea.login-input{min-height:105px;resize:vertical}
 <h2>Społeczność STEM</h2>
 <div class="community-box">
 <h3>Centrum graczy STEM</h3>
-<p>Śledź bieżące komunikaty, wydarzenia i aktualizacje od ekipy STEM. Wszelkie oficjalne ogłoszenia z bazy są dostępne na bieżąco zarówno tutaj, jak i w zakładce OGŁOSZENIA.</p>
+<p>Miejsce dla graczy STEM. Aktualności i wpisy administracji znajdziesz w zakładce <strong>OGŁOSZENIA</strong>.</p>
 </div>
-
-<h2>Najnowsze ogłoszenia</h2>
-<div id="noPermissionBox" class="board-notice" style="display:none"></div>
-<div id="announcementsList" class="announcements-list"></div>
 </main>
 
-<button id="btnFabAddAnn" class="fab-add-btn" onclick="otworzNoweOgloszenie()" title="Dodaj ogłoszenie">+</button>
-
-<div id="addAnnModal" class="modal" onclick="zamknijTlo(event)">
-<div class="modal-box">
-<button class="close-btn" onclick="zamknijNoweOgloszenie()">✕</button>
-<div class="modal-body">
-<h3>Nowe ogłoszenie</h3>
-<input type="text" id="annTitle" class="login-input" placeholder="Tytuł ogłoszenia..." maxlength="120">
-<input type="text" id="annTag" class="login-input" placeholder="Kategoria / tag (np. AKTUALIZACJA, EVENT)" maxlength="30">
-<textarea id="annContent" class="login-input" placeholder="Treść ogłoszenia..." maxlength="3000"></textarea>
-<label for="annImage" class="file-label">Grafika (opcjonalnie, max 4 MB):</label>
-<input type="file" id="annImage" class="login-input" accept="image/*" onchange="podgladGrafikiOgloszenia(event)">
-<img id="annImagePreview" class="ann-preview" src="" alt="Podgląd grafiki ogłoszenia">
-<button id="btnPublishAnn" class="steam-btn" style="width:100%;padding:12px" onclick="dodajOgloszenie()">Opublikuj</button>
-</div>
-</div>
-</div>
-
 <div id="loginModal" class="modal" onclick="zamknijTlo(event)">
-<div class="modal-box" style="max-width:430px">
+<div class="modal-box">
 <button class="close-btn" onclick="zamknijLogin()">✕</button>
 <div class="modal-body">
 <h3 id="authTitle" style="margin-bottom:8px">Zaloguj do STEM</h3>
@@ -145,7 +105,7 @@ textarea.login-input{min-height:105px;resize:vertical}
 </div>
 
 <div id="profileModal" class="modal" onclick="zamknijTlo(event)">
-<div class="modal-box" style="max-width:430px">
+<div class="modal-box">
 <button class="close-btn" onclick="zamknijProfil()">✕</button>
 <div class="modal-body">
 <h3>Twój profil STEM</h3>
@@ -178,196 +138,6 @@ try {
 
 let trybAuth = "login";
 let aktualnyUser = null;
-let maUprawnieniaOgloszen = false;
-
-function escapeHtml(str) {
-    return String(str || "")
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;")
-        .replace(/'/g, "&#39;");
-}
-
-function aktualizujWidokUprawnien() {
-    const fabBtn = document.getElementById("btnFabAddAnn");
-    const canPublish = Boolean(aktualnyUser && maUprawnieniaOgloszen);
-    fabBtn.style.display = canPublish ? "flex" : "none";
-    if (!canPublish) zamknijNoweOgloszenie();
-}
-
-function otworzNoweOgloszenie() {
-    if (!aktualnyUser || !maUprawnieniaOgloszen) return;
-    document.getElementById("addAnnModal").style.display = "flex";
-}
-
-function zamknijNoweOgloszenie() {
-    document.getElementById("addAnnModal").style.display = "none";
-}
-
-async function sprawdzUprawnieniaOgloszen() {
-    maUprawnieniaOgloszen = false;
-    if (!sb || !aktualnyUser) {
-        aktualizujWidokUprawnien();
-        return;
-    }
-    try {
-        const { data, error } = await sb
-            .from("announcement_publishers")
-            .select("user_id")
-            .eq("user_id", aktualnyUser.id)
-            .maybeSingle();
-        if (!error && data) maUprawnieniaOgloszen = true;
-    } catch (e) {
-        console.error("Błąd sprawdzania uprawnień:", e);
-    }
-    aktualizujWidokUprawnien();
-}
-
-function podgladGrafikiOgloszenia(e) {
-    const file = e.target.files && e.target.files[0];
-    const imgEl = document.getElementById("annImagePreview");
-    if (!file) {
-        imgEl.src = "";
-        imgEl.style.display = "none";
-        return;
-    }
-    const reader = new FileReader();
-    reader.onload = function(ev) {
-        imgEl.src = ev.target.result;
-        imgEl.style.display = "block";
-    };
-    reader.readAsDataURL(file);
-}
-
-async function przeslijGrafikeOgloszenia(file, userId) {
-    if (!file) return null;
-    if (!file.type.startsWith("image/")) throw new Error("Wybierz poprawny plik graficzny.");
-    if (file.size > 4 * 1024 * 1024) throw new Error("Grafika może mieć maksymalnie 4 MB.");
-    const parts = file.name.split(".");
-    const ext = (parts.length > 1 ? parts.pop() : "png").toLowerCase().replace(/[^a-z0-9]/g, "") || "png";
-    const filePath = userId + "/" + Date.now() + "-" + Math.random().toString(36).slice(2, 8) + "." + ext;
-
-    const { error: uploadError } = await sb.storage
-        .from("announcements")
-        .upload(filePath, file, { upsert: false, contentType: file.type });
-
-    if (uploadError) throw new Error("Nie udało się przesłać grafiki: " + uploadError.message);
-    const { data } = sb.storage.from("announcements").getPublicUrl(filePath);
-    return data.publicUrl;
-}
-
-async function pobierzOgloszenia() {
-    const listEl = document.getElementById("announcementsList");
-    if (!sb) {
-        listEl.innerHTML = '<div class="board-notice">Brak połączenia z bazą ogłoszeń.</div>';
-        return;
-    }
-    listEl.innerHTML = '<div class="board-notice">Ładowanie ogłoszeń...</div>';
-    const { data, error } = await sb
-        .from("announcements")
-        .select("*")
-        .order("created_at", { ascending: false });
-
-    if (error) {
-        listEl.innerHTML = '<div class="board-notice">Nie udało się pobrać ogłoszeń: ' + escapeHtml(error.message) + '</div>';
-        return;
-    }
-
-    if (!data || data.length === 0) {
-        listEl.innerHTML = '<div class="board-notice">Brak opublikowanych ogłoszeń.</div>';
-        return;
-    }
-
-    listEl.innerHTML = data.map(function(item) {
-        const dataPublikacji = new Date(item.created_at).toLocaleString("pl-PL");
-        const avatar = item.author_avatar ? escapeHtml(item.author_avatar) : "STEM.png";
-        const nick = escapeHtml(item.author_nick || "Redakcja STEM");
-        const tag = escapeHtml(item.tag || "OGŁOSZENIE");
-        const title = escapeHtml(item.title);
-        const content = escapeHtml(item.content);
-        const imageHtml = item.image_url
-            ? '<img src="' + escapeHtml(item.image_url) + '" alt="' + title + '" class="announcement-img">'
-            : "";
-        const canDelete = aktualnyUser && aktualnyUser.id === item.author_id && maUprawnieniaOgloszen;
-        const delBtn = canDelete
-            ? '<button class="del-btn" onclick="usunOgloszenie(' + Number(item.id) + ')">Usuń</button>'
-            : "";
-
-        return (
-            '<article class="announcement-card">' +
-                '<div class="announcement-top">' +
-                    '<div class="announcement-author">' +
-                        '<img src="' + avatar + '" alt="' + nick + '">' +
-                        '<div>' +
-                            '<div style="color:#fff;font-weight:700;font-size:13px">' + nick + '</div>' +
-                            '<div class="announcement-meta">' + escapeHtml(dataPublikacji) + '</div>' +
-                        '</div>' +
-                    '</div>' +
-                    '<div style="display:flex;align-items:center;gap:8px">' +
-                        '<span class="tag-pill" style="margin:0">' + tag + '</span>' +
-                        delBtn +
-                    '</div>' +
-                '</div>' +
-                '<h3 class="announcement-title">' + title + '</h3>' +
-                imageHtml +
-                '<p class="announcement-body">' + content + '</p>' +
-            '</article>'
-        );
-    }).join("");
-}
-
-async function dodajOgloszenie() {
-    if (!sb || !aktualnyUser || !maUprawnieniaOgloszen) return alert("Brak uprawnień.");
-    const title = document.getElementById("annTitle").value.trim();
-    const tag = (document.getElementById("annTag").value.trim() || "OGŁOSZENIE").toUpperCase();
-    const content = document.getElementById("annContent").value.trim();
-    const imageFile = document.getElementById("annImage").files && document.getElementById("annImage").files[0];
-
-    if (!title || !content) return alert("Wpisz tytuł oraz treść ogłoszenia!");
-
-    const btn = document.getElementById("btnPublishAnn");
-    btn.disabled = true;
-    btn.innerText = "Publikowanie...";
-
-    try {
-        const imageUrl = imageFile ? await przeslijGrafikeOgloszenia(imageFile, aktualnyUser.id) : null;
-        const meta = aktualnyUser.user_metadata || {};
-        const { error } = await sb.from("announcements").insert({
-            title: title,
-            tag: tag,
-            content: content,
-            image_url: imageUrl,
-            author_id: aktualnyUser.id,
-            author_nick: meta.nick || aktualnyUser.email,
-            author_avatar: meta.avatar_url || "STEM.png"
-        });
-        if (error) throw new Error(error.message);
-
-        document.getElementById("annTitle").value = "";
-        document.getElementById("annTag").value = "";
-        document.getElementById("annContent").value = "";
-        document.getElementById("annImage").value = "";
-        const prev = document.getElementById("annImagePreview");
-        prev.src = "";
-        prev.style.display = "none";
-        zamknijNoweOgloszenie();
-        await pobierzOgloszenia();
-    } catch (err) {
-        alert("Błąd publikacji: " + err.message);
-    } finally {
-        btn.disabled = false;
-        btn.innerText = "Opublikuj";
-    }
-}
-
-async function usunOgloszenie(id) {
-    if (!sb || !aktualnyUser) return;
-    if (!confirm("Na pewno usunąć to ogłoszenie?")) return;
-    const { error } = await sb.from("announcements").delete().eq("id", id).eq("author_id", aktualnyUser.id);
-    if (error) return alert("Nie udało się usunąć: " + error.message);
-    await pobierzOgloszenia();
-}
 
 function przelaczTryb(nowyTryb) {
     trybAuth = nowyTryb;
@@ -483,7 +253,6 @@ async function zapiszNowyAvatar() {
 async function wyloguj() {
     if (sb) await sb.auth.signOut();
     aktualnyUser = null;
-    maUprawnieniaOgloszen = false;
     await sprawdzSesje();
 }
 
@@ -516,8 +285,6 @@ async function sprawdzSesje() {
             document.getElementById("btnOpenLogin").style.display = "inline-block";
             document.getElementById("userBadge").style.display = "none";
         }
-        await sprawdzUprawnieniaOgloszen();
-        await pobierzOgloszenia();
     } catch (err) {
         console.error("Błąd sprawdzania sesji:", err);
     }
@@ -528,10 +295,9 @@ function zamknijLogin() { document.getElementById("loginModal").style.display = 
 function zamknijTlo(e) {
     if (e.target.id === "loginModal") zamknijLogin();
     if (e.target.id === "profileModal") zamknijProfil();
-    if (e.target.id === "addAnnModal") zamknijNoweOgloszenie();
 }
 document.addEventListener("keydown", function(e) {
-    if (e.key === "Escape") { zamknijLogin(); zamknijProfil(); zamknijNoweOgloszenie(); }
+    if (e.key === "Escape") { zamknijLogin(); zamknijProfil(); }
 });
 
 if (sb) {
