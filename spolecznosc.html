@@ -27,9 +27,14 @@ a.install-btn{background:#fa1e4e;color:#fff;text-decoration:none;padding:8px 12p
 .logout-btn:hover{color:#fff}
 main{max-width:1100px;margin:35px auto;padding:0 20px}
 h2{font-size:14px;letter-spacing:2px;margin-bottom:18px;color:#fff;text-transform:uppercase;border-left:3px solid #fa1e4e;padding-left:10px}
-.community-box{background:#12121a;border:1px solid #262636;padding:22px}
-.community-box h3{color:#fff;font-size:18px;margin-bottom:10px}
-.community-box p{color:#c4c4d4;font-size:14px;line-height:1.6}
+.discord-card{background:#12121a;border:1px solid #262636;border-left:4px solid #5865F2;padding:24px;display:flex;align-items:center;gap:24px;flex-wrap:wrap;transition:.2s}
+.discord-card:hover{border-color:#fa1e4e;box-shadow:0 6px 24px rgba(250,30,78,.28)}
+.discord-banner{width:220px;max-width:100%;height:auto;border:1px solid #2b2b3d;display:block;object-fit:cover}
+.discord-info{flex:1;min-width:240px}
+.discord-info h3{color:#fff;font-size:20px;margin-bottom:8px}
+.discord-info p{color:#c4c4d4;font-size:14px;line-height:1.6;margin-bottom:16px}
+.discord-btn{display:inline-block;background:#5865F2;color:#fff;text-decoration:none;padding:11px 20px;font-weight:800;text-transform:uppercase;font-size:12px;letter-spacing:1px;transition:.2s}
+.discord-btn:hover{background:#4752C4}
 button.steam-btn{background:#fa1e4e;color:#fff;text-decoration:none;border:none;padding:9px 16px;font-weight:bold;text-transform:uppercase;font-size:12px;cursor:pointer}
 button.steam-btn:hover{background:#ff3864}
 .modal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(5,5,10,.88);z-index:999;justify-content:center;align-items:center;padding:20px}
@@ -75,9 +80,15 @@ button.steam-btn:hover{background:#ff3864}
 
 <main>
 <h2>Społeczność STEM</h2>
-<div class="community-box">
-<h3>Centrum graczy STEM</h3>
-<p>Miejsce dla graczy STEM. Aktualności i wpisy administracji znajdziesz w zakładce <strong>OGŁOSZENIA</strong>.</p>
+<div class="discord-card">
+<a href="https://discord.gg/TWOJ_LINK" target="_blank">
+<img src="discord.png" alt="Discord STEM" class="discord-banner">
+</a>
+<div class="discord-info">
+<h3>Oficjalny serwer Discord STEM</h3>
+<p>Dołącz do naszej społeczności graczy! Rozmawiaj, szukaj ekipy do wspólnej gry i bądź na bieżąco z nowościami na naszym serwerze Discord.</p>
+<a href="https://discord.gg/TWOJ_LINK" target="_blank" class="discord-btn">Dołącz na Discord</a>
+</div>
 </div>
 </main>
 
