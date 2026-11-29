@@ -19,10 +19,12 @@ nav a.active,nav a:hover{color:#fa1e4e}
 a.install-btn{background:#fa1e4e;color:#fff;text-decoration:none;padding:8px 12px;font-size:11px;font-weight:800;text-transform:uppercase;white-space:nowrap;flex-shrink:0}
 .login-btn{background:transparent;color:#fff;border:1px solid #fa1e4e;padding:8px 12px;font-size:11px;font-weight:800;text-transform:uppercase;cursor:pointer;white-space:nowrap;flex-shrink:0}
 .login-btn:hover{background:rgba(250,30,78,.2)}
-.user-badge{display:none;align-items:center;gap:8px;background:#14141d;border:1px solid #2b2b3d;border-left:3px solid #fa1e4e;padding:6px 10px;font-size:12px;white-space:nowrap;flex-shrink:0}
-.user-badge a,.user-badge span.user-nick{color:#fff;font-weight:bold;text-decoration:none}
+.user-badge{display:none;align-items:center;gap:8px;background:#14141d;border:1px solid #2b2b3d;border-left:3px solid #fa1e4e;padding:4px 10px;font-size:12px;white-space:nowrap;flex-shrink:0}
+.user-avatar{width:26px;height:26px;border-radius:50%;object-fit:cover;border:1px solid #fa1e4e;cursor:pointer;background:#09090d}
+.user-badge a,.user-badge span.user-nick{color:#fff;font-weight:bold;text-decoration:none;cursor:pointer}
 .user-email-hint{display:none}
 .logout-btn{background:transparent;border:none;color:#9e9eb3;font-size:11px;text-transform:uppercase;cursor:pointer;font-weight:bold;flex-shrink:0}
+.logout-btn:hover{color:#fff}
 main{max-width:1100px;margin:35px auto;padding:0 20px}
 .search-bar{background:#14141d;border:1px solid #2b2b3d;border-left:4px solid #fa1e4e;padding:10px 14px;margin-bottom:30px;display:flex;gap:10px}
 .search-bar input{width:100%;background:transparent;border:none;color:#fff;font-size:15px;outline:none}
@@ -43,7 +45,7 @@ a.steam-btn,button.steam-btn{background:#fa1e4e;color:#fff;text-decoration:none;
 .modal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(5,5,10,.88);z-index:999;justify-content:center;align-items:center;padding:20px}
 .modal-box{background:#12121a;border:1px solid #fa1e4e;max-width:650px;width:100%;box-shadow:0 0 35px rgba(250,30,78,.5);position:relative;overflow:hidden}
 .close-btn{position:absolute;top:12px;right:12px;background:#0d0d12;color:#fff;border:1px solid #fa1e4e;width:34px;height:34px;font-size:18px;font-weight:bold;cursor:pointer;z-index:10}
-.modal-box img{width:100%;max-height:310px;object-fit:cover;display:block;border-bottom:2px solid #fa1e4e}
+.modal-box img.game-hero{width:100%;max-height:310px;object-fit:cover;display:block;border-bottom:2px solid #fa1e4e}
 .modal-body{padding:24px}
 .modal-body h3{color:#fff;font-size:23px;margin-bottom:12px}
 .tags-wrap{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
@@ -54,6 +56,9 @@ a.steam-btn,button.steam-btn{background:#fa1e4e;color:#fff;text-decoration:none;
 .auth-tab.active{background:rgba(250,30,78,.18);color:#fff;border-color:#fa1e4e}
 .login-input{width:100%;background:#09090d;border:1px solid #2b2b3d;color:#fff;padding:11px 14px;margin-bottom:12px;font-size:14px;outline:none}
 .login-input:focus{border-color:#fa1e4e}
+.file-label{display:block;color:#9e9eb3;font-size:12px;margin-bottom:6px}
+.avatar-preview-box{display:flex;align-items:center;gap:14px;margin-bottom:14px;background:#09090d;padding:12px;border:1px solid #2b2b3d}
+.avatar-preview-box img{width:64px;height:64px;border-radius:50%;object-fit:cover;border:2px solid #fa1e4e}
 </style>
 </head>
 <body>
@@ -70,10 +75,11 @@ a.steam-btn,button.steam-btn{background:#fa1e4e;color:#fff;text-decoration:none;
 <div class="header-right">
 <button id="btnOpenLogin" class="login-btn" onclick="otworzLogin()">Zaloguj</button>
 <div id="userBadge" class="user-badge">
-<span style="color:#fa1e4e">●</span>
-<span id="userNickText" class="user-nick" style="display:none"></span>
+<img id="userAvatarImg" class="user-avatar" src="STEM.png" alt="Avatar" onclick="otworzProfil()" title="Kliknij, aby zmienić avatar">
+<span id="userNickText" class="user-nick" style="display:none" onclick="otworzProfil()"></span>
 <a id="userNickLink" href="https://steamcommunity.com" target="_blank"></a>
 <span id="userEmailHint" class="user-email-hint"></span>
+<button class="logout-btn" onclick="otworzProfil()" title="Ustawienia profilu">[Profil]</button>
 <button class="logout-btn" onclick="wyloguj()">[Wyloguj]</button>
 </div>
 <a href="https://store.steampowered.com/about/" target="_blank" class="install-btn">⬇ Pobierz Steam</a>
@@ -94,7 +100,7 @@ a.steam-btn,button.steam-btn{background:#fa1e4e;color:#fff;text-decoration:none;
 <div id="gameModal" class="modal" onclick="zamknijTlo(event)">
 <div class="modal-box">
 <button class="close-btn" onclick="zamknijModal()">✕</button>
-<img id="mImg" src="" alt="">
+<img id="mImg" class="game-hero" src="" alt="">
 <div class="modal-body">
 <h3 id="mTitle"></h3>
 <div id="mTags" class="tags-wrap"></div>
@@ -120,10 +126,30 @@ a.steam-btn,button.steam-btn{background:#fa1e4e;color:#fff;text-decoration:none;
 <div id="registerFields" style="display:none">
 <input type="text" id="inNick" class="login-input" placeholder="Twój nick (opcjonalnie)">
 <input type="text" id="inSteam" class="login-input" placeholder="Opcjonalnie: SteamID64 lub link https://steamcommunity.com...">
+<label for="inAvatarReg" class="file-label">Zdjęcie profilowe (opcjonalnie, max 2 MB):</label>
+<input type="file" id="inAvatarReg" class="login-input" accept="image/*">
 </div>
 <input type="email" id="inEmail" class="login-input" placeholder="Twój adres e-mail">
 <input type="password" id="inPass" class="login-input" placeholder="Hasło (min. 6 znaków)">
 <button id="btnAuthSubmit" class="steam-btn" style="width:100%;padding:12px" onclick="wyslijAuth()">Zaloguj się</button>
+</div>
+</div>
+</div>
+<div id="profileModal" class="modal" onclick="zamknijTlo(event)">
+<div class="modal-box" style="max-width:430px">
+<button class="close-btn" onclick="zamknijProfil()">✕</button>
+<div class="modal-body">
+<h3 style="margin-bottom:14px">Twój profil STEM</h3>
+<div class="avatar-preview-box">
+<img id="profilePreviewImg" src="STEM.png" alt="Podgląd avatara">
+<div>
+<div id="profileNickDisplay" style="color:#fff;font-weight:800;font-size:16px"></div>
+<div id="profileEmailDisplay" style="color:#9e9eb3;font-size:12px"></div>
+</div>
+</div>
+<label for="inAvatarUpdate" class="file-label">Wybierz nowe zdjęcie profilowe (max 2 MB):</label>
+<input type="file" id="inAvatarUpdate" class="login-input" accept="image/*" onchange="podgladNowegoAvatara(event)">
+<button id="btnSaveAvatar" class="steam-btn" style="width:100%;padding:12px" onclick="zapiszNowyAvatar()">Zapisz zdjęcie profilowe</button>
 </div>
 </div>
 </div>
@@ -142,6 +168,7 @@ try {
 }
 
 let trybAuth = "login";
+let aktualnyUser = null;
 
 function przelaczTryb(nowyTryb) {
     trybAuth = nowyTryb;
@@ -160,6 +187,30 @@ function zbudujUrlSteam(s) {
     return "https://steamcommunity.com/id/" + encodeURIComponent(s);
 }
 
+async function przeslijAvatarDoStorage(file, userId) {
+    if (!file) return null;
+    if (!file.type.startsWith("image/")) {
+        throw new Error("Wybierz poprawny plik graficzny (JPG, PNG, WEBP).");
+    }
+    if (file.size > 2 * 1024 * 1024) {
+        throw new Error("Zdjęcie profilowe może mieć maksymalnie 2 MB.");
+    }
+    const parts = file.name.split(".");
+    const ext = (parts.length > 1 ? parts.pop() : "png").toLowerCase().replace(/[^a-z0-9]/g, "") || "png";
+    const filePath = userId + "/avatar." + ext;
+
+    const { error: uploadError } = await sb.storage
+        .from("avatars")
+        .upload(filePath, file, { upsert: true, contentType: file.type });
+
+    if (uploadError) {
+        throw new Error("Nie udało się przesłać zdjęcia: " + uploadError.message);
+    }
+
+    const { data } = sb.storage.from("avatars").getPublicUrl(filePath);
+    return data.publicUrl + "?t=" + Date.now();
+}
+
 async function wyslijAuth() {
     if (!sb) return alert("Brak połączenia z usługą logowania (sprawdź połączenie lub wyłącz VPN).");
     const em = document.getElementById("inEmail").value.trim();
@@ -174,15 +225,32 @@ async function wyslijAuth() {
     if (trybAuth === "register") {
         const nick = document.getElementById("inNick").value.trim();
         const steamUrl = zbudujUrlSteam(document.getElementById("inSteam").value.trim());
-        const { error } = await sb.auth.signUp({
+        const avatarFile = document.getElementById("inAvatarReg").files[0];
+
+        const { data, error } = await sb.auth.signUp({
             email: em,
             password: pw,
             options: {
-                data: { nick: nick, steam_url: steamUrl }
+                data: { nick: nick, steam_url: steamUrl, avatar_url: "" }
             }
         });
         if (error) return alert("Błąd rejestracji: " + error.message);
-        alert("Konto zostało utworzone! Jeśli w Supabase włączone jest potwierdzenie e-maila, kliknij link wysłany na skrzynkę.");
+
+        if (avatarFile && data && data.user && data.session) {
+            try {
+                const avatarUrl = await przeslijAvatarDoStorage(avatarFile, data.user.id);
+                if (avatarUrl) {
+                    await sb.auth.updateUser({ data: { avatar_url: avatarUrl } });
+                }
+            } catch (avErr) {
+                alert("Konto utworzono, ale zdjęcie nie zostało wysłane: " + avErr.message);
+            }
+        } else if (avatarFile && !data.session) {
+            alert("Konto zostało utworzone! Po potwierdzeniu e-maila zaloguj się i kliknij [Profil], aby dodać zdjęcie profilowe.");
+        } else {
+            alert("Konto zostało utworzone! Jeśli w Supabase włączone jest potwierdzenie e-maila, kliknij link wysłany na skrzynkę.");
+        }
+
         zamknijLogin();
         await sprawdzSesje();
     } else {
@@ -196,8 +264,60 @@ async function wyslijAuth() {
     }
 }
 
+function otworzProfil() {
+    if (!aktualnyUser) return;
+    const meta = aktualnyUser.user_metadata || {};
+    document.getElementById("profilePreviewImg").src = meta.avatar_url || "STEM.png";
+    document.getElementById("profileNickDisplay").innerText = meta.nick || aktualnyUser.email;
+    document.getElementById("profileEmailDisplay").innerText = aktualnyUser.email;
+    document.getElementById("inAvatarUpdate").value = "";
+    document.getElementById("profileModal").style.display = "flex";
+}
+
+function zamknijProfil() {
+    document.getElementById("profileModal").style.display = "none";
+}
+
+function podgladNowegoAvatara(e) {
+    const file = e.target.files[0];
+    if (!file) return;
+    const reader = new FileReader();
+    reader.onload = function(ev) {
+        document.getElementById("profilePreviewImg").src = ev.target.result;
+    };
+    reader.readAsDataURL(file);
+}
+
+async function zapiszNowyAvatar() {
+    if (!sb || !aktualnyUser) return;
+    const file = document.getElementById("inAvatarUpdate").files[0];
+    if (!file) return alert("Najpierw wybierz plik ze zdjęciem!");
+
+    const btn = document.getElementById("btnSaveAvatar");
+    btn.disabled = true;
+    btn.innerText = "Przesyłanie...";
+
+    try {
+        const avatarUrl = await przeslijAvatarDoStorage(file, aktualnyUser.id);
+        const { error } = await sb.auth.updateUser({
+            data: { avatar_url: avatarUrl }
+        });
+        if (error) throw new Error(error.message);
+
+        await sprawdzSesje();
+        zamknijProfil();
+        alert("Zdjęcie profilowe zostało zaktualizowane!");
+    } catch (err) {
+        alert(err.message);
+    } finally {
+        btn.disabled = false;
+        btn.innerText = "Zapisz zdjęcie profilowe";
+    }
+}
+
 async function wyloguj() {
     if (sb) await sb.auth.signOut();
+    aktualnyUser = null;
     await sprawdzSesje();
 }
 
@@ -205,12 +325,17 @@ async function sprawdzSesje() {
     if (!sb) return;
     try {
         const { data: { user } } = await sb.auth.getUser();
+        aktualnyUser = user || null;
         if (user) {
             const meta = user.user_metadata || {};
             const nick = meta.nick || user.email;
             const steamUrl = meta.steam_url || "";
+            const avatarUrl = meta.avatar_url || "STEM.png";
+
             document.getElementById("btnOpenLogin").style.display = "none";
             document.getElementById("userBadge").style.display = "flex";
+            document.getElementById("userAvatarImg").src = avatarUrl;
+
             const linkEl = document.getElementById("userNickLink");
             const textEl = document.getElementById("userNickText");
             const hintEl = document.getElementById("userEmailHint");
@@ -271,9 +396,10 @@ function zamknijLogin() { document.getElementById("loginModal").style.display = 
 function zamknijTlo(e) {
     if (e.target.id === "gameModal") zamknijModal();
     if (e.target.id === "loginModal") zamknijLogin();
+    if (e.target.id === "profileModal") zamknijProfil();
 }
 document.addEventListener("keydown", function(e) {
-    if (e.key === "Escape") { zamknijModal(); zamknijLogin(); }
+    if (e.key === "Escape") { zamknijModal(); zamknijLogin(); zamknijProfil(); }
 });
 function szukajGry() {
     var t = document.getElementById("searchBox").value.toLowerCase().trim();
