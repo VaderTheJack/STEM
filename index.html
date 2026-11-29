@@ -61,7 +61,6 @@ textarea.login-input{min-height:105px;resize:vertical}
 .file-label{display:block;color:#9e9eb3;font-size:12px;margin-bottom:6px}
 .avatar-preview-box{display:flex;align-items:center;gap:14px;margin-bottom:14px;background:#09090d;padding:12px;border:1px solid #2b2b3d}
 .avatar-preview-box img{width:64px;height:64px;border-radius:50%;object-fit:cover;border:2px solid #fa1e4e}
-.board-panel{background:#12121a;border:1px solid #262636;border-left:4px solid #fa1e4e;padding:20px;margin-bottom:24px}
 .board-notice{background:#14141d;border:1px solid #2b2b3d;border-left:3px solid #9e9eb3;padding:14px 16px;margin-bottom:24px;color:#c4c4d4;font-size:13px;line-height:1.5}
 .announcements-list{display:flex;flex-direction:column;gap:16px}
 .announcement-card{background:#12121a;border:1px solid #262636;padding:20px;transition:.2s}
@@ -73,9 +72,11 @@ textarea.login-input{min-height:105px;resize:vertical}
 .announcement-title{color:#fff;font-size:19px;margin-bottom:10px}
 .announcement-body{color:#d2d2e0;font-size:14px;line-height:1.6;white-space:pre-line}
 .announcement-img{width:100%;max-height:420px;object-fit:cover;border-radius:2px;border:1px solid #2b2b3d;margin-bottom:14px;display:block}
-.ann-preview{max-height:220px;max-width:100%;object-fit:cover;border:1px solid #2b2b3d;border-radius:2px;margin-bottom:12px;display:none}
+.ann-preview{max-height:200px;max-width:100%;object-fit:cover;border:1px solid #2b2b3d;border-radius:2px;margin-bottom:12px;display:none}
 .del-btn{background:transparent;border:1px solid #3a3a52;color:#b8b8cc;padding:5px 10px;font-size:11px;font-weight:700;text-transform:uppercase;cursor:pointer}
 .del-btn:hover{border-color:#fa1e4e;color:#ff85a1}
+.fab-add-btn{display:none;position:fixed;right:26px;bottom:26px;width:58px;height:58px;border-radius:50%;background:#fa1e4e;color:#fff;border:2px solid #ff7090;font-size:32px;line-height:1;font-weight:400;cursor:pointer;z-index:500;box-shadow:0 6px 24px rgba(250,30,78,.55);transition:.2s;align-items:center;justify-content:center}
+.fab-add-btn:hover{transform:scale(1.08);background:#ff3864}
 </style>
 </head>
 <body>
@@ -120,24 +121,31 @@ textarea.login-input{min-height:105px;resize:vertical}
 <div id="announcementsSection" style="display:none">
 <h2>Portal ogłoszeniowy STEM</h2>
 
-<div id="publisherFormBox" class="board-panel" style="display:none">
-<h3 style="color:#fff;font-size:16px;margin-bottom:12px">Dodaj nowe ogłoszenie (konto z uprawnieniami)</h3>
-<input type="text" id="annTitle" class="login-input" placeholder="Tytuł ogłoszenia..." maxlength="120">
-<input type="text" id="annTag" class="login-input" placeholder="Kategoria / tag (np. AKTUALIZACJA, EVENT, REGULAMIN)" maxlength="30">
-<textarea id="annContent" class="login-input" placeholder="Treść ogłoszenia..." maxlength="3000"></textarea>
-<label for="annImage" class="file-label">Grafika do ogłoszenia (opcjonalnie, max 4 MB):</label>
-<input type="file" id="annImage" class="login-input" accept="image/*" onchange="podgladGrafikiOgloszenia(event)">
-<img id="annImagePreview" class="ann-preview" src="" alt="Podgląd grafiki ogłoszenia">
-<button id="btnPublishAnn" class="steam-btn" onclick="dodajOgloszenie()">Opublikuj ogłoszenie</button>
-</div>
-
-<div id="noPermissionBox" class="board-notice">
+<div id="noPermissionBox" class="board-notice" style="display:none">
 Przeglądasz tablicę ogłoszeń. Publikować nowe wpisy mogą wyłącznie konta posiadające uprawnienia nadane w bazie Supabase.
 </div>
 
 <div id="announcementsList" class="announcements-list"></div>
 </div>
 </main>
+
+<button id="btnFabAddAnn" class="fab-add-btn" onclick="otworzNoweOgloszenie()" title="Dodaj ogłoszenie">+</button>
+
+<div id="addAnnModal" class="modal" onclick="zamknijTlo(event)">
+<div class="modal-box" style="max-width:480px">
+<button class="close-btn" onclick="zamknijNoweOgloszenie()">✕</button>
+<div class="modal-body">
+<h3 style="margin-bottom:14px">Nowe ogłoszenie</h3>
+<input type="text" id="annTitle" class="login-input" placeholder="Tytuł ogłoszenia..." maxlength="120">
+<input type="text" id="annTag" class="login-input" placeholder="Kategoria / tag (np. AKTUALIZACJA, EVENT)" maxlength="30">
+<textarea id="annContent" class="login-input" placeholder="Treść ogłoszenia..." maxlength="3000"></textarea>
+<label for="annImage" class="file-label">Grafika (opcjonalnie, max 4 MB):</label>
+<input type="file" id="annImage" class="login-input" accept="image/*" onchange="podgladGrafikiOgloszenia(event)">
+<img id="annImagePreview" class="ann-preview" src="" alt="Podgląd grafiki ogłoszenia">
+<button id="btnPublishAnn" class="steam-btn" style="width:100%;padding:12px" onclick="dodajOgloszenie()">Opublikuj</button>
+</div>
+</div>
+</div>
 
 <div id="gameModal" class="modal" onclick="zamknijTlo(event)">
 <div class="modal-box">
@@ -234,23 +242,38 @@ function przelaczSekcje(sekcja, ev) {
     document.getElementById("navAnnouncements").classList.toggle("active", isAnn);
     if (isAnn) {
         pobierzOgloszenia();
-        aktualizujWidokUprawnien();
     }
+    aktualizujWidokUprawnien();
 }
 
 function aktualizujWidokUprawnien() {
-    const formBox = document.getElementById("publisherFormBox");
+    const isAnnVisible = document.getElementById("announcementsSection").style.display !== "none";
+    const fabBtn = document.getElementById("btnFabAddAnn");
     const infoBox = document.getElementById("noPermissionBox");
-    if (aktualnyUser && maUprawnieniaOgloszen) {
-        formBox.style.display = "block";
-        infoBox.style.display = "none";
-    } else {
-        formBox.style.display = "none";
+    const canPublish = Boolean(aktualnyUser && maUprawnieniaOgloszen);
+
+    fabBtn.style.display = (isAnnVisible && canPublish) ? "flex" : "none";
+    if (!canPublish) {
+        zamknijNoweOgloszenie();
+    }
+
+    if (isAnnVisible && !canPublish) {
         infoBox.style.display = "block";
         infoBox.innerText = aktualnyUser
-            ? "Twoje konto nie posiada uprawnień do dodawania ogłoszeń. Skontaktuj się z administratorem, aby dodać Twój UID do tabeli announcement_publishers."
-            : "Przeglądasz portal ogłoszeniowy. Dodawać ogłoszenia mogą tylko zalogowani użytkownicy z uprawnieniami.";
+            ? "Twoje konto nie posiada uprawnień do dodawania ogłoszeń."
+            : "Przeglądasz tablicę ogłoszeń. Dodawać ogłoszenia mogą tylko konta z uprawnieniami.";
+    } else {
+        infoBox.style.display = "none";
     }
+}
+
+function otworzNoweOgloszenie() {
+    if (!aktualnyUser || !maUprawnieniaOgloszen) return;
+    document.getElementById("addAnnModal").style.display = "flex";
+}
+
+function zamknijNoweOgloszenie() {
+    document.getElementById("addAnnModal").style.display = "none";
 }
 
 async function sprawdzUprawnieniaOgloszen() {
@@ -412,12 +435,13 @@ async function dodajOgloszenie() {
         const prev = document.getElementById("annImagePreview");
         prev.src = "";
         prev.style.display = "none";
+        zamknijNoweOgloszenie();
         await pobierzOgloszenia();
     } catch (err) {
         alert("Błąd publikacji: " + err.message);
     } finally {
         btn.disabled = false;
-        btn.innerText = "Opublikuj ogłoszenie";
+        btn.innerText = "Opublikuj";
     }
 }
 
@@ -661,9 +685,10 @@ function zamknijTlo(e) {
     if (e.target.id === "gameModal") zamknijModal();
     if (e.target.id === "loginModal") zamknijLogin();
     if (e.target.id === "profileModal") zamknijProfil();
+    if (e.target.id === "addAnnModal") zamknijNoweOgloszenie();
 }
 document.addEventListener("keydown", function(e) {
-    if (e.key === "Escape") { zamknijModal(); zamknijLogin(); zamknijProfil(); }
+    if (e.key === "Escape") { zamknijModal(); zamknijLogin(); zamknijProfil(); zamknijNoweOgloszenie(); }
 });
 function szukajGry() {
     var t = document.getElementById("searchBox").value.toLowerCase().trim();
