@@ -27,10 +27,14 @@ a.install-btn{background:#fa1e4e;color:#fff;text-decoration:none;padding:8px 12p
 .logout-btn:hover{color:#fff}
 main{max-width:1100px;margin:35px auto;padding:0 20px}
 h2{font-size:14px;letter-spacing:2px;margin-bottom:18px;color:#fff;text-transform:uppercase;border-left:3px solid #fa1e4e;padding-left:10px}
-.help-box{background:#12121a;border:1px solid #262636;padding:22px}
+.help-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:20px}
+.help-box{background:#12121a;border:1px solid #262636;border-left:3px solid #fa1e4e;padding:22px;transition:.2s}
+.help-box:hover{border-color:#fa1e4e;box-shadow:0 6px 20px rgba(250,30,78,.22)}
 .help-box h3{color:#fff;font-size:18px;margin-bottom:10px}
 .help-box p{color:#c4c4d4;font-size:14px;line-height:1.6;margin-bottom:10px}
 .help-box p:last-child{margin-bottom:0}
+.help-link{color:#ff6b8b;text-decoration:none;font-weight:700}
+.help-link:hover{text-decoration:underline}
 button.steam-btn{background:#fa1e4e;color:#fff;text-decoration:none;border:none;padding:9px 16px;font-weight:bold;text-transform:uppercase;font-size:12px;cursor:pointer}
 button.steam-btn:hover{background:#ff3864}
 .modal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(5,5,10,.88);z-index:999;justify-content:center;align-items:center;padding:20px}
@@ -76,10 +80,24 @@ button.steam-btn:hover{background:#ff3864}
 
 <main>
 <h2>Pomoc i wsparcie STEM</h2>
+<div class="help-grid">
 <div class="help-box">
-<h3>Najczęstsze pytania</h3>
-<p><strong>Przyciski „Kup na Steam” nie działają:</strong> upewnij się, że masz zainstalowanego i uruchomionego klienta Steam na komputerze.</p>
-<p><strong>Avatar lub konto:</strong> kliknij swój nick lub [Profil], aby zmienić zdjęcie profilowe. Ogłoszenia znajdziesz w zakładce <strong>OGŁOSZENIA</strong>.</p>
+<h3>Linki <code>steam://</code></h3>
+<p>Przyciski <strong>Kup na Steam</strong> otwierają kartę gry bezpośrednio w aplikacji Steam.</p>
+<p>Jeśli link nie reaguje, zainstaluj lub uruchom klienta Steam albo wyszukaj grę ręcznie w sklepie Steam.</p>
+</div>
+
+<div class="help-box">
+<h3>Konto i avatar</h3>
+<p>Po zalogowaniu kliknij swój nick lub <strong>[Profil]</strong>, aby wgrać nowe zdjęcie profilowe (maksymalnie 2 MB).</p>
+<p>Jeśli po rejestracji nie widzisz od razu zmian, odśwież stronę skrótem <strong>Ctrl + Shift + R</strong>.</p>
+</div>
+
+<div class="help-box">
+<h3>Ogłoszenia i kontakt</h3>
+<p>Wszystkie oficjalne komunikaty znajdziesz w zakładce <a href="index.html#ogloszenia" class="help-link">OGŁOSZENIA</a>.</p>
+<p>Potrzebujesz szybkiej pomocy lub chcesz zgłosić błąd? Wpadnij na <a href="spolecznosc.html" class="help-link">SPOŁECZNOŚĆ</a> i dołącz na Discorda.</p>
+</div>
 </div>
 </main>
 
