@@ -3,14 +3,9 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<!DOCTYPE html>
-<html lang="pl">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" type="image/png" href="STEM.png">
 <link rel="shortcut icon" type="image/png" href="STEM.png">
-<title>STEM</title>
+<title>STEM - GX Edition</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:"Segoe UI",Arial,sans-serif}
 body{background:radial-gradient(circle at top center,#1b1024 0%,#09090d 75%);color:#e4e4eb;min-height:100vh}
@@ -33,10 +28,23 @@ a.install-btn{background:#fa1e4e;color:#fff;text-decoration:none;padding:8px 12p
 .logout-btn{background:transparent;border:none;color:#9e9eb3;font-size:11px;text-transform:uppercase;cursor:pointer;font-weight:bold;flex-shrink:0}
 .logout-btn:hover{color:#fff}
 main{max-width:1100px;margin:35px auto;padding:0 20px}
-.search-bar{background:#14141d;border:1px solid #2b2b3d;border-left:4px solid #fa1e4e;padding:10px 14px;margin-bottom:30px;display:flex;gap:10px}
+.search-bar{background:#14141d;border:1px solid #2b2b3d;border-left:4px solid #fa1e4e;padding:10px 14px;margin-bottom:14px;display:flex;gap:10px}
 .search-bar input{width:100%;background:transparent;border:none;color:#fff;font-size:15px;outline:none}
-.clear-btn{background:transparent;color:#9e9eb3;border:1px solid #2b2b3d;padding:6px 14px;font-weight:bold;font-size:11px;cursor:pointer}
-h2{font-size:14px;letter-spacing:2px;margin-bottom:18px;color:#fff;text-transform:uppercase;border-left:3px solid #fa1e4e;padding-left:10px}
+.clear-btn{background:transparent;color:#9e9eb3;border:1px solid #2b2b3d;padding:6px 14px;font-weight:bold;font-size:11px;cursor:pointer;white-space:nowrap}
+.clear-btn:hover{color:#fff;border-color:#fa1e4e}
+.shop-toolbar{background:#12121a;border:1px solid #262636;padding:12px 14px;margin-bottom:24px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.filter-chips{display:flex;align-items:center;gap:7px;flex-wrap:wrap;flex:1 1 auto;min-width:220px}
+.chip-btn{background:#09090d;color:#9e9eb3;border:1px solid #2b2b3d;padding:5px 11px;font-size:11px;font-weight:700;text-transform:uppercase;cursor:pointer;transition:.15s}
+.chip-btn:hover{color:#fff;border-color:#fa1e4e}
+.chip-btn.active{background:rgba(250,30,78,.2);color:#fff;border-color:#fa1e4e}
+.sort-box{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.sort-box label{color:#9e9eb3;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.6px}
+.sort-select{background:#09090d;color:#fff;border:1px solid #2b2b3d;padding:7px 11px;font-size:12px;font-weight:700;outline:none;cursor:pointer}
+.sort-select:focus{border-color:#fa1e4e}
+.catalog-header{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+h2{font-size:14px;letter-spacing:2px;margin-bottom:0;color:#fff;text-transform:uppercase;border-left:3px solid #fa1e4e;padding-left:10px}
+#announcementsSection h2{margin-bottom:18px}
+.results-count{color:#9e9eb3;font-size:12px}
 .games-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:20px}
 .game-card{background:#12121a;border:1px solid #262636;display:flex;flex-direction:column;justify-content:space-between;transition:.2s}
 .game-card:hover{transform:translateY(-4px);border-color:#fa1e4e;box-shadow:0 6px 20px rgba(250,30,78,.35)}
@@ -49,6 +57,11 @@ h2{font-size:14px;letter-spacing:2px;margin-bottom:18px;color:#fff;text-transfor
 .price-tag{color:#fa1e4e;font-weight:bold;font-size:15px}
 a.steam-btn,button.steam-btn{background:#fa1e4e;color:#fff;text-decoration:none;border:none;padding:9px 16px;font-weight:bold;text-transform:uppercase;font-size:12px;cursor:pointer}
 a.steam-btn:hover,button.steam-btn:hover{background:#ff3864}
+.pagination{display:none;align-items:center;justify-content:center;gap:12px;margin-top:28px;flex-wrap:wrap}
+.page-btn{background:#12121a;color:#fff;border:1px solid #2b2b3d;padding:8px 14px;font-size:12px;font-weight:800;text-transform:uppercase;cursor:pointer}
+.page-btn:hover:not(:disabled){border-color:#fa1e4e;color:#ff85a1}
+.page-btn:disabled{opacity:.4;cursor:not-allowed}
+.page-info{color:#9e9eb3;font-size:12px;font-weight:700}
 .no-results{display:none;background:#12121a;border:1px solid #fa1e4e;padding:25px;text-align:center;margin-top:20px}
 .modal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(5,5,10,.88);z-index:999;justify-content:center;align-items:center;padding:20px}
 .modal-box{background:#12121a;border:1px solid #fa1e4e;max-width:650px;width:100%;box-shadow:0 0 35px rgba(250,30,78,.5);position:relative;overflow:hidden}
@@ -116,11 +129,37 @@ textarea.login-input{min-height:105px;resize:vertical}
 <main>
 <div id="storeSection">
 <div class="search-bar">
-<input type="text" id="searchBox" oninput="szukajGry()" placeholder="Szukaj gry po nazwie lub tagach...">
+<input type="text" id="searchBox" oninput="odswiezKatalog(1)" placeholder="Szukaj gry po nazwie, gatunku lub tagach...">
 <button class="clear-btn" onclick="wyczysc()">Wyczyść</button>
 </div>
+
+<div class="shop-toolbar">
+<div id="filterChips" class="filter-chips"></div>
+<div class="sort-box">
+<label for="sortSelect">Sortuj:</label>
+<select id="sortSelect" class="sort-select" onchange="odswiezKatalog(1)">
+<option value="default">Domyślnie</option>
+<option value="price-asc">Cena: rosnąco</option>
+<option value="price-desc">Cena: malejąco</option>
+<option value="free-first">Darmowe na górze</option>
+<option value="name-asc">Nazwa: A–Z</option>
+<option value="name-desc">Nazwa: Z–A</option>
+</select>
+</div>
+</div>
+
+<div class="catalog-header">
 <h2>Katalog gier STEM (kliknij grafikę, aby zobaczyć opis i tagi)</h2>
+<span id="resultsCount" class="results-count"></span>
+</div>
 <div class="games-grid" id="listaGier"></div>
+
+<div id="paginationBar" class="pagination">
+<button id="btnPrevPage" class="page-btn" onclick="zmienStrone(-1)">← Poprzednia</button>
+<span id="pageInfo" class="page-info"></span>
+<button id="btnNextPage" class="page-btn" onclick="zmienStrone(1)">Następna →</button>
+</div>
+
 <div id="brakWynikow" class="no-results">
 <p style="margin-bottom:15px;">Nie znaleziono tej gry na liście powyżej.</p>
 <a id="linkSteamSzukaj" href="https://store.steampowered.com/search/" target="_blank" class="steam-btn">Szukaj bezpośrednio na Steam</a>
@@ -232,6 +271,11 @@ try {
 let trybAuth = "login";
 let aktualnyUser = null;
 let maUprawnieniaOgloszen = false;
+
+let aktywnyTag = "ALL";
+let aktualnaStrona = 1;
+const GIER_NA_STRONE = 9;
+let ostatnieWyniki = [];
 
 const VERIFIED_SVG =
     '<span class="verified-badge" title="Zweryfikowany wydawca STEM" aria-label="Zweryfikowany wydawca">' +
@@ -688,15 +732,157 @@ if (sb) {
     });
 }
 
+function parsujCene(cenaTekst) {
+    if (typeof cenaTekst === "number") return isFinite(cenaTekst) ? cenaTekst : 999999;
+    const s = String(cenaTekst || "").trim().toLowerCase();
+    if (!s || s.indexOf("darm") > -1 || s.indexOf("free") > -1 || s === "0" || s === "0 zł" || s === "0,00 zł") {
+        return 0;
+    }
+    const dopasowanie = s.replace(",", ".").match(/(\d+(?:\.\d+)?)/);
+    if (!dopasowanie) return 999999;
+    const val = parseFloat(dopasowanie[1]);
+    return isFinite(val) ? val : 999999;
+}
+
+function zbudujFiltryTagow(lista) {
+    const wrap = document.getElementById("filterChips");
+    if (!wrap || !Array.isArray(lista)) return;
+
+    const licznik = new Map();
+    lista.forEach(function(g) {
+        const raw = String(g.t || "") + "," + String(g.g || "");
+        raw.split(",").forEach(function(part) {
+            const tag = part.trim();
+            if (!tag) return;
+            const key = tag.toLowerCase();
+            if (!licznik.has(key)) {
+                licznik.set(key, { label: tag, count: 0 });
+            }
+            licznik.get(key).count += 1;
+        });
+    });
+
+    const topTagi = Array.from(licznik.values())
+        .sort(function(a, b) { return b.count - a.count || a.label.localeCompare(b.label, "pl"); })
+        .slice(0, 7);
+
+    let html = '<button type="button" class="chip-btn' + (aktywnyTag === "ALL" ? " active" : "") + '" onclick="wybierzTag(\'ALL\')">Wszystkie</button>';
+    topTagi.forEach(function(item) {
+        const isAct = aktywnyTag.toLowerCase() === item.label.toLowerCase();
+        html += '<button type="button" class="chip-btn' + (isAct ? " active" : "") + '" onclick="wybierzTag(\'' + escapeHtml(item.label).replace(/'/g, "\\'") + '\')">' + escapeHtml(item.label) + '</button>';
+    });
+    wrap.innerHTML = html;
+}
+
+function wybierzTag(tag) {
+    aktywnyTag = tag || "ALL";
+    zbudujFiltryTagow(typeof gry !== "undefined" ? gry : []);
+    odswiezKatalog(1);
+}
+
+function sortujGry(lista, tryb) {
+    const kopia = lista.slice();
+    if (tryb === "price-asc") {
+        kopia.sort(function(a, b) { return parsujCene(a.c) - parsujCene(b.c); });
+    } else if (tryb === "price-desc") {
+        kopia.sort(function(a, b) { return parsujCene(b.c) - parsujCene(a.c); });
+    } else if (tryb === "free-first") {
+        kopia.sort(function(a, b) {
+            const fa = parsujCene(a.c) === 0 ? 0 : 1;
+            const fb = parsujCene(b.c) === 0 ? 0 : 1;
+            if (fa !== fb) return fa - fb;
+            return parsujCene(a.c) - parsujCene(b.c);
+        });
+    } else if (tryb === "name-asc") {
+        kopia.sort(function(a, b) { return String(a.n || "").localeCompare(String(b.n || ""), "pl"); });
+    } else if (tryb === "name-desc") {
+        kopia.sort(function(a, b) { return String(b.n || "").localeCompare(String(a.n || ""), "pl"); });
+    }
+    return kopia;
+}
+
 function pokazGry(l) {
     var h = "";
     for (var k = 0; k < l.length; k++) {
         var x = l[k];
-        var img = x.i ? '<img src="' + x.i + '" alt="' + x.n + '" onclick="otworzGre(' + x.id + ')">' : "";
-        h += '<div class="game-card">' + img + '<div class="card-body"><div><h4>' + x.n + '</h4><div class="genre-tag">' + x.g + '</div></div><div><div class="steam-warning">⚠ Kliknięcie otworzy aplikację Steam. Jeśli jej nie posiadasz, link nie zadziała.</div><div class="price-action"><span class="price-tag">' + x.c + '</span><a href="steam://store/' + x.id + '" class="steam-btn">Kup na Steam</a></div></div></div></div>';
+        var img = x.i ? '<img src="' + x.i + '" alt="' + escapeHtml(x.n) + '" onclick="otworzGre(' + x.id + ')">' : "";
+        h += '<div class="game-card">' + img + '<div class="card-body"><div><h4>' + escapeHtml(x.n) + '</h4><div class="genre-tag">' + escapeHtml(x.g) + '</div></div><div><div class="steam-warning">⚠ Kliknięcie otworzy aplikację Steam. Jeśli jej nie posiadasz, link nie zadziała.</div><div class="price-action"><span class="price-tag">' + escapeHtml(x.c) + '</span><a href="steam://store/' + x.id + '" class="steam-btn">Kup na Steam</a></div></div></div></div>';
     }
     document.getElementById("listaGier").innerHTML = h;
 }
+
+function aktualizujStronowanie(razem) {
+    const bar = document.getElementById("paginationBar");
+    const countEl = document.getElementById("resultsCount");
+    if (countEl) {
+        countEl.innerText = razem > 0 ? "Znaleziono gier: " + razem : "";
+    }
+    if (!bar) return;
+
+    const totalPages = Math.ceil(razem / GIER_NA_STRONE);
+    if (totalPages <= 1) {
+        bar.style.display = "none";
+        return;
+    }
+
+    if (aktualnaStrona > totalPages) aktualnaStrona = totalPages;
+    if (aktualnaStrona < 1) aktualnaStrona = 1;
+
+    bar.style.display = "flex";
+    document.getElementById("pageInfo").innerText = "Strona " + aktualnaStrona + " z " + totalPages;
+    document.getElementById("btnPrevPage").disabled = aktualnaStrona <= 1;
+    document.getElementById("btnNextPage").disabled = aktualnaStrona >= totalPages;
+}
+
+function zmienStrone(delta) {
+    aktualnaStrona += delta;
+    odswiezKatalog(aktualnaStrona);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function odswiezKatalog(strona) {
+    if (typeof gry === "undefined") return;
+    if (typeof strona === "number") aktualnaStrona = strona;
+
+    const t = document.getElementById("searchBox").value.toLowerCase().trim();
+    const trybSort = document.getElementById("sortSelect").value;
+
+    let w = gry.filter(function(x) {
+        const matchSearch = !t ||
+            String(x.n || "").toLowerCase().indexOf(t) > -1 ||
+            String(x.g || "").toLowerCase().indexOf(t) > -1 ||
+            String(x.t || "").toLowerCase().indexOf(t) > -1;
+
+        if (!matchSearch) return false;
+        if (aktywnyTag === "ALL") return true;
+
+        const tagiGry = (String(x.t || "") + "," + String(x.g || ""))
+            .split(",")
+            .map(function(s) { return s.trim().toLowerCase(); });
+        return tagiGry.indexOf(aktywnyTag.toLowerCase()) > -1;
+    });
+
+    w = sortujGry(w, trybSort);
+    ostatnieWyniki = w;
+
+    const totalPages = Math.max(1, Math.ceil(w.length / GIER_NA_STRONE));
+    if (aktualnaStrona > totalPages) aktualnaStrona = totalPages;
+
+    const start = (aktualnaStrona - 1) * GIER_NA_STRONE;
+    const naStronie = w.slice(start, start + GIER_NA_STRONE);
+
+    pokazGry(naStronie);
+    aktualizujStronowanie(w.length);
+
+    var b = document.getElementById("brakWynikow");
+    if (w.length === 0) {
+        b.style.display = "block";
+        document.getElementById("linkSteamSzukaj").href = "https://store.steampowered.com/search/?term=" + encodeURIComponent(t || aktywnyTag);
+    } else {
+        b.style.display = "none";
+    }
+}
+
 function otworzGre(id) {
     var g = gry.find(function(x) { return x.id === id; });
     if (!g) return;
@@ -705,10 +891,12 @@ function otworzGre(id) {
     document.getElementById("mDesc").innerText = g.d;
     document.getElementById("mPrice").innerText = g.c;
     document.getElementById("mLink").href = "steam://store/" + g.id;
-    var tagi = g.t.split(",");
+    var tagi = String(g.t || "").split(",");
     var tHtml = "";
     for (var i = 0; i < tagi.length; i++) {
-        tHtml += '<span class="tag-pill">' + tagi[i] + "</span>";
+        if (tagi[i].trim()) {
+            tHtml += '<span class="tag-pill">' + escapeHtml(tagi[i].trim()) + "</span>";
+        }
     }
     document.getElementById("mTags").innerHTML = tHtml;
     document.getElementById("gameModal").style.display = "flex";
@@ -725,23 +913,19 @@ function zamknijTlo(e) {
 document.addEventListener("keydown", function(e) {
     if (e.key === "Escape") { zamknijModal(); zamknijLogin(); zamknijProfil(); zamknijNoweOgloszenie(); }
 });
-function szukajGry() {
-    var t = document.getElementById("searchBox").value.toLowerCase().trim();
-    var w = gry.filter(function(x) {
-        return x.n.toLowerCase().indexOf(t) > -1 || x.g.toLowerCase().indexOf(t) > -1 || x.t.toLowerCase().indexOf(t) > -1;
-    });
-    pokazGry(w);
-    var b = document.getElementById("brakWynikow");
-    if (w.length === 0 && t.length > 0) {
-        b.style.display = "block";
-        document.getElementById("linkSteamSzukaj").href = "https://store.steampowered.com/search/?term=" + encodeURIComponent(t);
-    } else {
-        b.style.display = "none";
-    }
+function szukajGry() { odswiezKatalog(1); }
+function wyczysc() {
+    document.getElementById("searchBox").value = "";
+    document.getElementById("sortSelect").value = "default";
+    aktywnyTag = "ALL";
+    if (typeof gry !== "undefined") zbudujFiltryTagow(gry);
+    odswiezKatalog(1);
 }
-function wyczysc() { document.getElementById("searchBox").value = ""; szukajGry(); }
 
-if (typeof gry !== "undefined") pokazGry(gry);
+if (typeof gry !== "undefined") {
+    zbudujFiltryTagow(gry);
+    odswiezKatalog(1);
+}
 if (window.location.hash === "#ogloszenia") {
     przelaczSekcje("announcements");
 }
