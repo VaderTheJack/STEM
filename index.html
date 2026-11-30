@@ -37,6 +37,10 @@ main{max-width:1100px;margin:35px auto;padding:0 20px}
 .chip-btn{background:#09090d;color:#9e9eb3;border:1px solid #2b2b3d;padding:5px 11px;font-size:11px;font-weight:700;text-transform:uppercase;cursor:pointer;transition:.15s}
 .chip-btn:hover{color:#fff;border-color:#fa1e4e}
 .chip-btn.active{background:rgba(250,30,78,.2);color:#fff;border-color:#fa1e4e}
+.toolbar-right{display:flex;align-items:center;gap:10px;flex-wrap:wrap;flex-shrink:0}
+.fav-toggle-btn{background:#09090d;color:#e4e4eb;border:1px solid #2b2b3d;padding:7px 12px;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:.15s}
+.fav-toggle-btn:hover{border-color:#fa1e4e;color:#fff}
+.fav-toggle-btn.active{background:rgba(250,30,78,.22);border-color:#fa1e4e;color:#ff85a1}
 .sort-box{display:flex;align-items:center;gap:8px;flex-shrink:0}
 .sort-box label{color:#9e9eb3;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.6px}
 .sort-select{background:#09090d;color:#fff;border:1px solid #2b2b3d;padding:7px 11px;font-size:12px;font-weight:700;outline:none;cursor:pointer}
@@ -50,10 +54,15 @@ h2{font-size:14px;letter-spacing:2px;margin-bottom:0;color:#fff;text-transform:u
 .game-card:hover{transform:translateY(-4px);border-color:#fa1e4e;box-shadow:0 6px 20px rgba(250,30,78,.35)}
 .game-card img{width:100%;height:150px;object-fit:cover;border-bottom:1px solid #262636;cursor:pointer}
 .card-body{padding:16px;display:flex;flex-direction:column;justify-content:space-between;flex-grow:1}
-.card-body h4{color:#fff;margin-bottom:6px;font-size:17px}
+.card-title-row{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:6px}
+.card-body h4{color:#fff;font-size:17px;line-height:1.3}
+.heart-btn{background:#09090d;border:1px solid #2b2b3d;color:#9e9eb3;width:32px;height:32px;border-radius:4px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;font-size:15px;flex-shrink:0;transition:.15s}
+.heart-btn:hover{border-color:#fa1e4e;color:#ff85a1}
+.heart-btn.active{background:rgba(250,30,78,.2);border-color:#fa1e4e;color:#fa1e4e}
+.heart-btn.lg{width:38px;height:38px;font-size:17px}
 .genre-tag{color:#6c6c85;font-size:12px;margin-bottom:16px;text-transform:uppercase}
 .steam-warning{background:rgba(250,30,78,.1);border-left:2px solid #fa1e4e;color:#ffb3c4;font-size:11px;padding:6px 8px;margin-bottom:12px}
-.price-action{display:flex;justify-content:space-between;align-items:center}
+.price-action{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .price-tag{color:#fa1e4e;font-weight:bold;font-size:15px}
 a.steam-btn,button.steam-btn{background:#fa1e4e;color:#fff;text-decoration:none;border:none;padding:9px 16px;font-weight:bold;text-transform:uppercase;font-size:12px;cursor:pointer}
 a.steam-btn:hover,button.steam-btn:hover{background:#ff3864}
@@ -64,11 +73,12 @@ a.steam-btn:hover,button.steam-btn:hover{background:#ff3864}
 .page-info{color:#9e9eb3;font-size:12px;font-weight:700}
 .no-results{display:none;background:#12121a;border:1px solid #fa1e4e;padding:25px;text-align:center;margin-top:20px}
 .modal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(5,5,10,.88);z-index:999;justify-content:center;align-items:center;padding:20px}
-.modal-box{background:#12121a;border:1px solid #fa1e4e;max-width:650px;width:100%;box-shadow:0 0 35px rgba(250,30,78,.5);position:relative;overflow:hidden}
+.modal-box{background:#12121a;border:1px solid #fa1e4e;max-width:650px;width:100%;box-shadow:0 0 35px rgba(250,30,78,.5);position:relative;overflow:hidden;max-height:92vh;overflow-y:auto}
 .close-btn{position:absolute;top:12px;right:12px;background:#0d0d12;color:#fff;border:1px solid #fa1e4e;width:34px;height:34px;font-size:18px;font-weight:bold;cursor:pointer;z-index:10}
 .modal-box img.game-hero{width:100%;max-height:310px;object-fit:cover;display:block;border-bottom:2px solid #fa1e4e}
 .modal-body{padding:24px}
-.modal-body h3{color:#fff;font-size:23px;margin-bottom:10px}
+.modal-header-row{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:10px}
+.modal-body h3{color:#fff;font-size:23px;margin-bottom:0}
 .game-meta-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;background:#09090d;border:1px solid #262636;padding:12px;margin-bottom:14px}
 .game-meta-item{font-size:12px}
 .game-meta-label{color:#9e9eb3;text-transform:uppercase;font-size:10px;font-weight:800;letter-spacing:.6px;margin-bottom:3px}
@@ -87,6 +97,21 @@ textarea.login-input{min-height:105px;resize:vertical}
 .pin-check-row input{accent-color:#fa1e4e;width:16px;height:16px;cursor:pointer}
 .avatar-preview-box{display:flex;align-items:center;gap:14px;margin-bottom:14px;background:#09090d;padding:12px;border:1px solid #2b2b3d}
 .avatar-preview-box img{width:64px;height:64px;border-radius:50%;object-fit:cover;border:2px solid #fa1e4e}
+.profile-tabs{display:flex;gap:8px;margin-bottom:16px}
+.profile-tab{flex:1;background:#09090d;color:#9e9eb3;border:1px solid #2b2b3d;padding:8px;font-size:11px;font-weight:800;text-transform:uppercase;cursor:pointer}
+.profile-tab.active{background:rgba(250,30,78,.18);color:#fff;border-color:#fa1e4e}
+.fav-list{display:flex;flex-direction:column;gap:10px;max-height:320px;overflow-y:auto}
+.fav-item{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#09090d;border:1px solid #262636;padding:10px;flex-wrap:wrap}
+.fav-item-left{display:flex;align-items:center;gap:10px;min-width:0;flex:1}
+.fav-item-left img{width:56px;height:36px;object-fit:cover;border:1px solid #2b2b3d;flex-shrink:0;cursor:pointer}
+.fav-item-title{color:#fff;font-size:13px;font-weight:700;cursor:pointer}
+.fav-item-title:hover{color:#ff85a1}
+.fav-item-price{color:#fa1e4e;font-size:12px;font-weight:700}
+.fav-item-actions{display:flex;align-items:center;gap:6px;flex-shrink:0}
+.mini-steam-btn{background:#fa1e4e;color:#fff;text-decoration:none;padding:6px 10px;font-size:10px;font-weight:800;text-transform:uppercase}
+.mini-steam-btn:hover{background:#ff3864}
+.mini-remove-btn{background:transparent;border:1px solid #3a3a52;color:#b8b8cc;padding:5px 8px;font-size:10px;font-weight:700;text-transform:uppercase;cursor:pointer}
+.mini-remove-btn:hover{border-color:#fa1e4e;color:#ff85a1}
 .board-notice{background:#14141d;border:1px solid #2b2b3d;border-left:3px solid #9e9eb3;padding:14px 16px;margin-bottom:24px;color:#c4c4d4;font-size:13px;line-height:1.5}
 .announcements-list{display:flex;flex-direction:column;gap:16px}
 .announcement-card{background:#12121a;border:1px solid #262636;padding:20px;transition:.2s}
@@ -146,6 +171,12 @@ textarea.login-input{min-height:105px;resize:vertical}
 
 <div class="shop-toolbar">
 <div id="filterChips" class="filter-chips"></div>
+<div class="toolbar-right">
+<button type="button" id="btnOnlyFavs" class="fav-toggle-btn" onclick="przelaczTylkoUlubione()">
+<span>♥</span>
+<span>Tylko ulubione</span>
+<span id="favCountBadge">(0)</span>
+</button>
 <div class="sort-box">
 <label for="sortSelect">Sortuj:</label>
 <select id="sortSelect" class="sort-select" onchange="odswiezKatalog(1)">
@@ -156,6 +187,7 @@ textarea.login-input{min-height:105px;resize:vertical}
 <option value="name-asc">Nazwa: A–Z</option>
 <option value="name-desc">Nazwa: Z–A</option>
 </select>
+</div>
 </div>
 </div>
 
@@ -172,7 +204,7 @@ textarea.login-input{min-height:105px;resize:vertical}
 </div>
 
 <div id="brakWynikow" class="no-results">
-<p style="margin-bottom:15px;">Nie znaleziono tej gry na liście powyżej.</p>
+<p id="brakWynikowTekst" style="margin-bottom:15px;">Nie znaleziono tej gry na liście powyżej.</p>
 <a id="linkSteamSzukaj" href="https://store.steampowered.com/search/" target="_blank" class="steam-btn">Szukaj bezpośrednio na Steam</a>
 </div>
 </div>
@@ -215,7 +247,10 @@ Przeglądasz tablicę ogłoszeń. Publikować nowe wpisy mogą wyłącznie konta
 <button class="close-btn" onclick="zamknijModal()">✕</button>
 <img id="mImg" class="game-hero" src="" alt="">
 <div class="modal-body">
+<div class="modal-header-row">
 <h3 id="mTitle"></h3>
+<button type="button" id="mFavBtn" class="heart-btn lg" onclick="przelaczUlubioneZModala()" title="Dodaj do ulubionych">♥</button>
+</div>
 <div id="mMetaGrid" class="game-meta-grid" style="display:none"></div>
 <div id="mTags" class="tags-wrap"></div>
 <p id="mDesc" class="modal-desc"></p>
@@ -255,7 +290,7 @@ Przeglądasz tablicę ogłoszeń. Publikować nowe wpisy mogą wyłącznie konta
 </div>
 
 <div id="profileModal" class="modal" onclick="zamknijTlo(event)">
-<div class="modal-box" style="max-width:430px">
+<div class="modal-box" style="max-width:460px">
 <button class="close-btn" onclick="zamknijProfil()">✕</button>
 <div class="modal-body">
 <h3 style="margin-bottom:14px">Twój profil STEM</h3>
@@ -266,9 +301,21 @@ Przeglądasz tablicę ogłoszeń. Publikować nowe wpisy mogą wyłącznie konta
 <div id="profileEmailDisplay" style="color:#9e9eb3;font-size:12px"></div>
 </div>
 </div>
+
+<div class="profile-tabs">
+<button type="button" id="pTabAccount" class="profile-tab active" onclick="przelaczZakladkeProfilu('account')">Konto i avatar</button>
+<button type="button" id="pTabFavs" class="profile-tab" onclick="przelaczZakladkeProfilu('favorites')">Ulubione (<span id="profileFavTabCount">0</span>)</button>
+</div>
+
+<div id="profileTabAccount">
 <label for="inAvatarUpdate" class="file-label">Wybierz nowe zdjęcie profilowe (max 2 MB):</label>
 <input type="file" id="inAvatarUpdate" class="login-input" accept="image/*" onchange="podgladNowegoAvatara(event)">
 <button id="btnSaveAvatar" class="steam-btn" style="width:100%;padding:12px" onclick="zapiszNowyAvatar()">Zapisz zdjęcie profilowe</button>
+</div>
+
+<div id="profileTabFavorites" style="display:none">
+<div id="profileFavList" class="fav-list"></div>
+</div>
 </div>
 </div>
 </div>
@@ -291,13 +338,14 @@ let trybAuth = "login";
 let aktualnyUser = null;
 let maUprawnieniaOgloszen = false;
 
-// Czas w godzinach, przez który świeże ogłoszenie ma plakietkę NOWOŚĆ
 const GODZINY_NOWOSCI = 18;
 
 let aktywnyTag = "ALL";
+let tylkoUlubione = false;
 let aktualnaStrona = 1;
 const GIER_NA_STRONE = 9;
 let ostatnieWyniki = [];
+let otwartaGraId = null;
 
 const VERIFIED_SVG =
     '<span class="verified-badge" title="Zweryfikowany wydawca STEM" aria-label="Zweryfikowany wydawca">' +
@@ -313,6 +361,133 @@ function escapeHtml(str) {
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;")
         .replace(/'/g, "&#39;");
+}
+
+function kluczUlubionych() {
+    const uid = (aktualnyUser && aktualnyUser.id) ? aktualnyUser.id : "guest";
+    return "stem_gx_favorites_" + uid;
+}
+
+function pobierzUlubioneIds() {
+    try {
+        const raw = localStorage.getItem(kluczUlubionych());
+        const parsed = raw ? JSON.parse(raw) : [];
+        if (!Array.isArray(parsed)) return [];
+        return parsed.map(function(v) { return String(v); });
+    } catch (e) {
+        return [];
+    }
+}
+
+function zapiszUlubioneIds(ids) {
+    try {
+        const unique = Array.from(new Set(ids.map(function(v) { return String(v); })));
+        localStorage.setItem(kluczUlubionych(), JSON.stringify(unique));
+    } catch (e) {
+        console.error("Błąd zapisu ulubionych:", e);
+    }
+}
+
+function czyUlubiona(id) {
+    return pobierzUlubioneIds().indexOf(String(id)) > -1;
+}
+
+function aktualizujLicznikUlubionych() {
+    const count = pobierzUlubioneIds().length;
+    const badge = document.getElementById("favCountBadge");
+    const profTabBadge = document.getElementById("profileFavTabCount");
+    const btnFav = document.getElementById("btnOnlyFavs");
+    if (badge) badge.innerText = "(" + count + ")";
+    if (profTabBadge) profTabBadge.innerText = String(count);
+    if (btnFav) btnFav.classList.toggle("active", tylkoUlubione);
+}
+
+function przelaczUlubione(id, ev) {
+    if (ev) ev.stopPropagation();
+    const key = String(id);
+    const list = pobierzUlubioneIds();
+    const idx = list.indexOf(key);
+    if (idx > -1) {
+        list.splice(idx, 1);
+    } else {
+        list.push(key);
+    }
+    zapiszUlubioneIds(list);
+    aktualizujLicznikUlubionych();
+    aktualizujPrzyciskUlubionychWModalu();
+    if (document.getElementById("profileModal").style.display === "flex") {
+        renderujUlubioneWProfilu();
+    }
+    odswiezKatalog(aktualnaStrona);
+}
+
+function przelaczUlubioneZModala() {
+    if (otwartaGraId === null || otwartaGraId === undefined) return;
+    przelaczUlubione(otwartaGraId);
+}
+
+function aktualizujPrzyciskUlubionychWModalu() {
+    const btn = document.getElementById("mFavBtn");
+    if (!btn || otwartaGraId === null || otwartaGraId === undefined) return;
+    const fav = czyUlubiona(otwartaGraId);
+    btn.classList.toggle("active", fav);
+    btn.title = fav ? "Usuń z ulubionych" : "Dodaj do ulubionych";
+}
+
+function przelaczTylkoUlubione() {
+    tylkoUlubione = !tylkoUlubione;
+    aktualizujLicznikUlubionych();
+    odswiezKatalog(1);
+}
+
+function przelaczZakladkeProfilu(zakladka) {
+    const isFav = zakladka === "favorites";
+    document.getElementById("pTabAccount").classList.toggle("active", !isFav);
+    document.getElementById("pTabFavs").classList.toggle("active", isFav);
+    document.getElementById("profileTabAccount").style.display = isFav ? "none" : "block";
+    document.getElementById("profileTabFavorites").style.display = isFav ? "block" : "none";
+    if (isFav) {
+        renderujUlubioneWProfilu();
+    }
+}
+
+function renderujUlubioneWProfilu() {
+    const box = document.getElementById("profileFavList");
+    if (!box) return;
+    const ids = pobierzUlubioneIds();
+    const allGames = typeof gry !== "undefined" ? gry : [];
+    const items = ids
+        .map(function(id) {
+            return allGames.find(function(g) { return String(g.id) === String(id); });
+        })
+        .filter(Boolean);
+
+    if (items.length === 0) {
+        box.innerHTML = '<div class="board-notice" style="margin-bottom:0">Nie masz jeszcze żadnych gier w ulubionych. Kliknij serduszko ♥ na dowolnej grze w sklepie.</div>';
+        return;
+    }
+
+    box.innerHTML = items.map(function(g) {
+        const safeId = escapeHtml(g.id);
+        const safeTitle = escapeHtml(g.n);
+        const safePrice = escapeHtml(g.c);
+        const safeImg = g.i ? escapeHtml(g.i) : "STEM.png";
+        return (
+            '<div class="fav-item">' +
+                '<div class="fav-item-left">' +
+                    '<img src="' + safeImg + '" alt="' + safeTitle + '" onclick="zamknijProfil(); otworzGre(' + g.id + ')">' +
+                    '<div style="min-width:0">' +
+                        '<div class="fav-item-title" onclick="zamknijProfil(); otworzGre(' + g.id + ')">' + safeTitle + '</div>' +
+                        '<div class="fav-item-price">' + safePrice + '</div>' +
+                    '</div>' +
+                '</div>' +
+                '<div class="fav-item-actions">' +
+                    '<a href="steam://store/' + safeId + '" class="mini-steam-btn">Steam</a>' +
+                    '<button type="button" class="mini-remove-btn" onclick="przelaczUlubione(' + g.id + ')">Usuń</button>' +
+                '</div>' +
+            '</div>'
+        );
+    }).join("");
 }
 
 function odmiana(n, jeden, dwaCztery, reszta) {
@@ -725,6 +900,8 @@ function otworzProfil() {
     document.getElementById("profileNickDisplay").innerText = meta.nick || aktualnyUser.email;
     document.getElementById("profileEmailDisplay").innerText = aktualnyUser.email;
     document.getElementById("inAvatarUpdate").value = "";
+    przelaczZakladkeProfilu("account");
+    aktualizujLicznikUlubionych();
     document.getElementById("profileModal").style.display = "flex";
 }
 
@@ -773,11 +950,16 @@ async function wyloguj() {
     if (sb) await sb.auth.signOut();
     aktualnyUser = null;
     maUprawnieniaOgloszen = false;
+    tylkoUlubione = false;
     await sprawdzSesje();
 }
 
 async function sprawdzSesje() {
-    if (!sb) return;
+    if (!sb) {
+        aktualizujLicznikUlubionych();
+        if (typeof gry !== "undefined") odswiezKatalog(aktualnaStrona);
+        return;
+    }
     try {
         const { data: { user } } = await sb.auth.getUser();
         aktualnyUser = user || null;
@@ -809,6 +991,8 @@ async function sprawdzSesje() {
             document.getElementById("btnOpenLogin").style.display = "inline-block";
             document.getElementById("userBadge").style.display = "none";
         }
+        aktualizujLicznikUlubionych();
+        if (typeof gry !== "undefined") odswiezKatalog(aktualnaStrona);
         await sprawdzUprawnieniaOgloszen();
         if (document.getElementById("announcementsSection").style.display !== "none") {
             await pobierzOgloszenia();
@@ -894,11 +1078,13 @@ function sortujGry(lista, tryb) {
 }
 
 function pokazGry(l) {
+    const favSet = new Set(pobierzUlubioneIds());
     var h = "";
     for (var k = 0; k < l.length; k++) {
         var x = l[k];
+        var isFav = favSet.has(String(x.id));
         var img = x.i ? '<img src="' + x.i + '" alt="' + escapeHtml(x.n) + '" onclick="otworzGre(' + x.id + ')">' : "";
-        h += '<div class="game-card">' + img + '<div class="card-body"><div><h4>' + escapeHtml(x.n) + '</h4><div class="genre-tag">' + escapeHtml(x.g) + '</div></div><div class="price-action"><span class="price-tag">' + escapeHtml(x.c) + '</span><a href="steam://store/' + x.id + '" class="steam-btn">Kup na Steam</a></div></div></div>';
+        h += '<div class="game-card">' + img + '<div class="card-body"><div><div class="card-title-row"><h4>' + escapeHtml(x.n) + '</h4><button type="button" class="heart-btn' + (isFav ? ' active' : '') + '" onclick="przelaczUlubione(' + x.id + ', event)" title="' + (isFav ? 'Usuń z ulubionych' : 'Dodaj do ulubionych') + '" aria-label="Ulubione">♥</button></div><div class="genre-tag">' + escapeHtml(x.g) + '</div></div><div class="price-action"><span class="price-tag">' + escapeHtml(x.c) + '</span><a href="steam://store/' + x.id + '" class="steam-btn">Kup na Steam</a></div></div></div>';
     }
     document.getElementById("listaGier").innerHTML = h;
 }
@@ -938,8 +1124,13 @@ function odswiezKatalog(strona) {
 
     const t = document.getElementById("searchBox").value.toLowerCase().trim();
     const trybSort = document.getElementById("sortSelect").value;
+    const favSet = new Set(pobierzUlubioneIds());
 
     let w = gry.filter(function(x) {
+        if (tylkoUlubione && !favSet.has(String(x.id))) {
+            return false;
+        }
+
         const matchSearch = !t ||
             String(x.n || "").toLowerCase().indexOf(t) > -1 ||
             String(x.g || "").toLowerCase().indexOf(t) > -1 ||
@@ -967,9 +1158,18 @@ function odswiezKatalog(strona) {
     aktualizujStronowanie(w.length);
 
     var b = document.getElementById("brakWynikow");
+    var brakTekst = document.getElementById("brakWynikowTekst");
+    var linkSteam = document.getElementById("linkSteamSzukaj");
     if (w.length === 0) {
         b.style.display = "block";
-        document.getElementById("linkSteamSzukaj").href = "https://store.steampowered.com/search/?term=" + encodeURIComponent(t || aktywnyTag);
+        if (tylkoUlubione && !t && aktywnyTag === "ALL") {
+            brakTekst.innerText = "Twoja lista ulubionych jest jeszcze pusta. Kliknij ♥ na wybranej grze, aby ją zapisać.";
+            linkSteam.style.display = "none";
+        } else {
+            brakTekst.innerText = "Nie znaleziono tej gry na liście powyżej.";
+            linkSteam.style.display = "inline-block";
+            linkSteam.href = "https://store.steampowered.com/search/?term=" + encodeURIComponent(t || (aktywnyTag !== "ALL" ? aktywnyTag : ""));
+        }
     } else {
         b.style.display = "none";
     }
@@ -978,12 +1178,14 @@ function odswiezKatalog(strona) {
 function otworzGre(id) {
     var g = gry.find(function(x) { return x.id === id; });
     if (!g) return;
+    otwartaGraId = g.id;
     document.getElementById("mImg").src = g.i || "";
     document.getElementById("mTitle").innerText = g.n || "";
     document.getElementById("mDesc").innerText = g.d || "";
     document.getElementById("mPrice").innerText = g.c || "";
     document.getElementById("mLink").href = "steam://store/" + g.id;
     document.getElementById("mWebLink").href = "https://store.steampowered.com/app/" + encodeURIComponent(g.id) + "/";
+    aktualizujPrzyciskUlubionychWModalu();
 
     const metaItems = [];
     if (g.g) metaItems.push({ label: "Gatunek", val: g.g });
@@ -1012,7 +1214,10 @@ function otworzGre(id) {
     document.getElementById("mTags").innerHTML = tHtml;
     document.getElementById("gameModal").style.display = "flex";
 }
-function zamknijModal() { document.getElementById("gameModal").style.display = "none"; }
+function zamknijModal() {
+    otwartaGraId = null;
+    document.getElementById("gameModal").style.display = "none";
+}
 function otworzLogin() { document.getElementById("loginModal").style.display = "flex"; }
 function zamknijLogin() { document.getElementById("loginModal").style.display = "none"; }
 function zamknijTlo(e) {
@@ -1029,10 +1234,13 @@ function wyczysc() {
     document.getElementById("searchBox").value = "";
     document.getElementById("sortSelect").value = "default";
     aktywnyTag = "ALL";
+    tylkoUlubione = false;
+    aktualizujLicznikUlubionych();
     if (typeof gry !== "undefined") zbudujFiltryTagow(gry);
     odswiezKatalog(1);
 }
 
+aktualizujLicznikUlubionych();
 if (typeof gry !== "undefined") {
     zbudujFiltryTagow(gry);
     odswiezKatalog(1);
