@@ -139,8 +139,12 @@ textarea.login-input{min-height:105px;resize:vertical}
 .pin-btn:hover,.pin-btn.active{border-color:#fa1e4e;color:#fff;background:rgba(250,30,78,.18)}
 .fab-add-btn{display:none;position:fixed;right:26px;bottom:26px;width:58px;height:58px;border-radius:50%;background:#fa1e4e;color:#fff;border:2px solid #ff7090;font-size:32px;line-height:1;font-weight:400;cursor:pointer;z-index:500;box-shadow:0 6px 24px rgba(250,30,78,.55);transition:.2s;align-items:center;justify-content:center}
 .fab-add-btn:hover{transform:scale(1.08);background:#ff3864}
-.star-box{background:#12121a;border:1px solid #262636;padding:22px;color:#b8b8cc;font-size:14px;line-height:1.6}
-.star-box h3{color:#fff;font-size:18px;margin-bottom:8px}
+.star-box{background:#12121a;border:1px solid #262636;padding:24px}
+.star-trigger{display:inline-flex;align-items:center;gap:18px;background:#09090d;border:1px solid #fa1e4e;padding:16px 22px;cursor:pointer;transition:.2s;max-width:100%;flex-wrap:wrap}
+.star-trigger:hover{transform:translateY(-2px);box-shadow:0 0 24px rgba(250,30,78,.45);background:#170d18}
+.star-trigger img{width:84px;height:84px;object-fit:contain;display:block;flex-shrink:0}
+.star-trigger-text{color:#fff;font-size:20px;font-weight:900;letter-spacing:1px;text-transform:uppercase}
+.star-video-player{width:100%;max-height:72vh;background:#000;display:block}
 </style>
 </head>
 <body>
@@ -229,11 +233,23 @@ Przeglądasz tablicę ogłoszeń. Publikować nowe wpisy mogą wyłącznie konta
 <div id="starSection" style="display:none">
 <h2>STAR</h2>
 <div class="star-box">
-<h3>Sekcja STAR</h3>
-<p>Ukryty zakątek w nawigacji STEM. Możesz tu w przyszłości wrzucić dowolną zawartość, eksperyment albo specjalną funkcję.</p>
+<div class="star-trigger" onclick="otworzFilmStar()">
+<img src="czaszka.webp" alt="Czaszka">
+<span class="star-trigger-text">WSZYSTKIE GRY STEAM ZA DARMO!!!</span>
+</div>
 </div>
 </div>
 </main>
+
+<div id="starVideoModal" class="modal" onclick="zamknijTlo(event)">
+<div class="modal-box" style="max-width:780px">
+<button class="close-btn" onclick="zamknijFilmStar()">✕</button>
+<video id="starVideoPlayer" class="star-video-player" controls playsinline>
+<source id="starVideoSource" src="" type="video/mp4">
+Twoja przeglądarka nie obsługuje odtwarzacza wideo.
+</video>
+</div>
+</div>
 
 <button id="btnFabAddAnn" class="fab-add-btn" onclick="otworzNoweOgloszenie()" title="Dodaj ogłoszenie">+</button>
 
@@ -354,6 +370,7 @@ let aktualnyUser = null;
 let maUprawnieniaOgloszen = false;
 
 const GODZINY_NOWOSCI = 18;
+const STAR_VIDEO_URL = "";
 
 let aktywnyTag = "ALL";
 let tylkoUlubione = false;
@@ -376,6 +393,27 @@ function escapeHtml(str) {
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;")
         .replace(/'/g, "&#39;");
+}
+
+function otworzFilmStar() {
+    if (!STAR_VIDEO_URL) {
+        return alert("Podaj najpierw plik lub link do filmu!");
+    }
+    const modal = document.getElementById("starVideoModal");
+    const player = document.getElementById("starVideoPlayer");
+    const source = document.getElementById("starVideoSource");
+    source.src = STAR_VIDEO_URL;
+    player.load();
+    modal.style.display = "flex";
+    player.play().catch(function() {});
+}
+
+function zamknijFilmStar() {
+    const modal = document.getElementById("starVideoModal");
+    const player = document.getElementById("starVideoPlayer");
+    player.pause();
+    player.currentTime = 0;
+    modal.style.display = "none";
 }
 
 function kluczUlubionych() {
@@ -1247,9 +1285,10 @@ function zamknijTlo(e) {
     if (e.target.id === "loginModal") zamknijLogin();
     if (e.target.id === "profileModal") zamknijProfil();
     if (e.target.id === "addAnnModal") zamknijNoweOgloszenie();
+    if (e.target.id === "starVideoModal") zamknijFilmStar();
 }
 document.addEventListener("keydown", function(e) {
-    if (e.key === "Escape") { zamknijModal(); zamknijLogin(); zamknijProfil(); zamknijNoweOgloszenie(); }
+    if (e.key === "Escape") { zamknijModal(); zamknijLogin(); zamknijProfil(); zamknijNoweOgloszenie(); zamknijFilmStar(); }
 });
 function szukajGry() { odswiezKatalog(1); }
 function wyczysc() {
