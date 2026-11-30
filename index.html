@@ -17,6 +17,9 @@ header{background:#0d0d12;padding:10px 2.5%;display:flex;align-items:center;just
 nav{display:flex;align-items:center;flex-wrap:nowrap;gap:14px;min-width:0}
 nav a{color:#9e9eb3;text-decoration:none;font-weight:800;font-size:12px;letter-spacing:.8px;white-space:nowrap;cursor:pointer}
 nav a.active,nav a:hover{color:#fa1e4e}
+nav a.nav-star{color:#1b1829;font-weight:700;letter-spacing:1.2px;transition:.2s}
+nav a.nav-star:hover{color:#5a4358}
+nav a.nav-star.active{color:#8c4b62}
 .header-right{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin-left:auto;flex-shrink:0}
 a.install-btn{background:#fa1e4e;color:#fff;text-decoration:none;padding:8px 12px;font-size:11px;font-weight:800;text-transform:uppercase;white-space:nowrap;flex-shrink:0}
 .login-btn{background:transparent;color:#fff;border:1px solid #fa1e4e;padding:8px 12px;font-size:11px;font-weight:800;text-transform:uppercase;cursor:pointer;white-space:nowrap;flex-shrink:0}
@@ -47,7 +50,7 @@ main{max-width:1100px;margin:35px auto;padding:0 20px}
 .sort-select:focus{border-color:#fa1e4e}
 .catalog-header{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}
 h2{font-size:14px;letter-spacing:2px;margin-bottom:0;color:#fff;text-transform:uppercase;border-left:3px solid #fa1e4e;padding-left:10px}
-#announcementsSection h2{margin-bottom:18px}
+#announcementsSection h2,#starSection h2{margin-bottom:18px}
 .results-count{color:#9e9eb3;font-size:12px}
 .games-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:20px}
 .game-card{background:#12121a;border:1px solid #262636;display:flex;flex-direction:column;justify-content:space-between;transition:.2s}
@@ -123,6 +126,7 @@ textarea.login-input{min-height:105px;resize:vertical}
 .announcement-author{display:flex;align-items:center;gap:10px}
 .announcement-author img{width:32px;height:32px;border-radius:50%;object-fit:cover;border:1px solid #fa1e4e;background:#09090d}
 .author-name-row{display:flex;align-items:center;gap:5px;color:#fff;font-weight:700;font-size:13px}
+.verified-badge{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;flex-shrink:0;color:#1d9bf0;filter:drop-shadow(0 0 4px rgba(29,155,240,.45))}
 .announcement-meta{color:#9e9eb3;font-size:12px}
 .time-ago-dot{color:#fa1e4e;font-weight:700}
 .announcement-title{color:#fff;font-size:19px;margin-bottom:10px}
@@ -135,6 +139,8 @@ textarea.login-input{min-height:105px;resize:vertical}
 .pin-btn:hover,.pin-btn.active{border-color:#fa1e4e;color:#fff;background:rgba(250,30,78,.18)}
 .fab-add-btn{display:none;position:fixed;right:26px;bottom:26px;width:58px;height:58px;border-radius:50%;background:#fa1e4e;color:#fff;border:2px solid #ff7090;font-size:32px;line-height:1;font-weight:400;cursor:pointer;z-index:500;box-shadow:0 6px 24px rgba(250,30,78,.55);transition:.2s;align-items:center;justify-content:center}
 .fab-add-btn:hover{transform:scale(1.08);background:#ff3864}
+.star-box{background:#12121a;border:1px solid #262636;padding:22px;color:#b8b8cc;font-size:14px;line-height:1.6}
+.star-box h3{color:#fff;font-size:18px;margin-bottom:8px}
 </style>
 </head>
 <body>
@@ -147,6 +153,7 @@ textarea.login-input{min-height:105px;resize:vertical}
 <a href="spolecznosc.html">SPOŁECZNOŚĆ</a>
 <a href="informacje.html">INFORMACJE</a>
 <a href="pomoc.html">POMOC</a>
+<a id="navStar" href="#star" class="nav-star" onclick="przelaczSekcje('star', event)">STAR</a>
 </nav>
 </div>
 <div class="header-right">
@@ -217,6 +224,14 @@ Przeglądasz tablicę ogłoszeń. Publikować nowe wpisy mogą wyłącznie konta
 </div>
 
 <div id="announcementsList" class="announcements-list"></div>
+</div>
+
+<div id="starSection" style="display:none">
+<h2>STAR</h2>
+<div class="star-box">
+<h3>Sekcja STAR</h3>
+<p>Ukryty zakątek w nawigacji STEM. Możesz tu w przyszłości wrzucić dowolną zawartość, eksperyment albo specjalną funkcję.</p>
+</div>
 </div>
 </main>
 
@@ -527,17 +542,24 @@ function czyJestNowoscia(createdAt) {
 function przelaczSekcje(sekcja, ev) {
     if (ev) ev.preventDefault();
     const isAnn = sekcja === "announcements";
-    document.getElementById("storeSection").style.display = isAnn ? "none" : "block";
+    const isStar = sekcja === "star";
+    document.getElementById("storeSection").style.display = (!isAnn && !isStar) ? "block" : "none";
     document.getElementById("announcementsSection").style.display = isAnn ? "block" : "none";
-    document.getElementById("navStore").classList.toggle("active", !isAnn);
+    document.getElementById("starSection").style.display = isStar ? "block" : "none";
+    document.getElementById("navStore").classList.toggle("active", !isAnn && !isStar);
     document.getElementById("navAnnouncements").classList.toggle("active", isAnn);
+    document.getElementById("navStar").classList.toggle("active", isStar);
 
     if (isAnn) {
         if (window.location.hash !== "#ogloszenia") {
             history.replaceState(null, "", "#ogloszenia");
         }
         pobierzOgloszenia();
-    } else if (window.location.hash === "#ogloszenia") {
+    } else if (isStar) {
+        if (window.location.hash !== "#star") {
+            history.replaceState(null, "", "#star");
+        }
+    } else if (window.location.hash === "#ogloszenia" || window.location.hash === "#star") {
         history.replaceState(null, "", window.location.pathname + window.location.search);
     }
     aktualizujWidokUprawnien();
@@ -1247,10 +1269,14 @@ if (typeof gry !== "undefined") {
 }
 if (window.location.hash === "#ogloszenia") {
     przelaczSekcje("announcements");
+} else if (window.location.hash === "#star") {
+    przelaczSekcje("star");
 }
 window.addEventListener("hashchange", function() {
     if (window.location.hash === "#ogloszenia") {
         przelaczSekcje("announcements");
+    } else if (window.location.hash === "#star") {
+        przelaczSekcje("star");
     }
 });
 sprawdzSesje();
