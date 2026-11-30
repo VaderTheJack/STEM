@@ -59,6 +59,8 @@ select.input{cursor:pointer}
 .btn:disabled{opacity:.5;cursor:not-allowed}
 .btn-ghost{background:transparent;color:#fff;border:1px solid #fa1e4e;padding:9px 15px;font-size:12px;font-weight:800;text-transform:uppercase;cursor:pointer}
 .btn-ghost:hover{background:rgba(250,30,78,.2)}
+.del-btn{background:transparent;border:1px solid #3a3a52;color:#b8b8cc;padding:5px 10px;font-size:11px;font-weight:700;text-transform:uppercase;cursor:pointer}
+.del-btn:hover{border-color:#fa1e4e;color:#ff85a1}
 .notice{background:#14141d;border:1px solid #2b2b3d;border-left:3px solid #fa1e4e;padding:14px 16px;color:#c4c4d4;font-size:13px;line-height:1.5;margin-bottom:16px}
 
 .tickets-list{display:flex;flex-direction:column;gap:14px}
@@ -466,6 +468,10 @@ async function pobierzZgloszenia() {
         const stClass = klasaStatusu(t.status);
         const isUnreadStaff = maUprawnienia && (!t.seen_by_staff || t.status === "NOWE");
 
+        const delBtnHtml = maUprawnienia
+            ? '<button type="button" class="del-btn" onclick="usunZgloszenie(' + Number(t.id) + ')">Usuń</button>'
+            : "";
+
         const replyHtml = t.reply
             ? '<div class="reply-box">' +
                   '<div class="reply-head">Odpowiedź obsługi' + (t.replied_by_nick ? ' • ' + escapeHtml(t.replied_by_nick) : '') + (t.replied_at ? ' • ' + escapeHtml(new Date(t.replied_at).toLocaleString("pl-PL")) : '') + '</div>' +
@@ -502,6 +508,7 @@ async function pobierzZgloszenia() {
                     '<div class="pill-row">' +
                         '<span class="tag-pill">' + cat + '</span>' +
                         '<span class="status-pill ' + stClass + '">' + st + '</span>' +
+                        delBtnHtml +
                     '</div>' +
                 '</div>' +
                 '<h3 class="ticket-subject">' + subj + '</h3>' +
@@ -511,6 +518,24 @@ async function pobierzZgloszenia() {
             '</article>'
         );
     }).join("");
+}
+
+async function usunZgloszenie(id) {
+    if (!sb || !aktualnyUser || !maUprawnienia) {
+        return alert("Brak uprawnień do usuwania zgłoszeń.");
+    }
+    if (!confirm("Na pewno usunąć to zgłoszenie?")) return;
+
+    const { error } = await sb
+        .from("help_tickets")
+        .delete()
+        .eq("id", id);
+
+    if (error) {
+        return alert("Nie udało się usunąć zgłoszenia: " + error.message);
+    }
+
+    await pobierzZgloszenia();
 }
 
 async function odpowiedzNaZgloszenie(id) {
