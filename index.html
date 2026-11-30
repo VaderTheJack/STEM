@@ -83,24 +83,31 @@ a.steam-btn:hover,button.steam-btn:hover{background:#ff3864}
 .login-input:focus{border-color:#fa1e4e}
 textarea.login-input{min-height:105px;resize:vertical}
 .file-label{display:block;color:#9e9eb3;font-size:12px;margin-bottom:6px}
+.pin-check-row{display:flex;align-items:center;gap:10px;background:#09090d;border:1px solid #2b2b3d;padding:10px 12px;margin-bottom:14px;cursor:pointer;font-size:13px;color:#e4e4eb}
+.pin-check-row input{accent-color:#fa1e4e;width:16px;height:16px;cursor:pointer}
 .avatar-preview-box{display:flex;align-items:center;gap:14px;margin-bottom:14px;background:#09090d;padding:12px;border:1px solid #2b2b3d}
 .avatar-preview-box img{width:64px;height:64px;border-radius:50%;object-fit:cover;border:2px solid #fa1e4e}
 .board-notice{background:#14141d;border:1px solid #2b2b3d;border-left:3px solid #9e9eb3;padding:14px 16px;margin-bottom:24px;color:#c4c4d4;font-size:13px;line-height:1.5}
 .announcements-list{display:flex;flex-direction:column;gap:16px}
 .announcement-card{background:#12121a;border:1px solid #262636;padding:20px;transition:.2s}
 .announcement-card:hover{border-color:#fa1e4e}
+.announcement-card.pinned{background:linear-gradient(135deg,rgba(250,30,78,.11) 0%,#12121a 55%);border:1px solid rgba(250,30,78,.65);border-left:4px solid #fa1e4e;box-shadow:0 4px 22px rgba(250,30,78,.2)}
+.pinned-badge{background:rgba(250,30,78,.2);border:1px solid #fa1e4e;color:#ff85a1;font-size:10px;font-weight:900;padding:4px 9px;letter-spacing:.7px;text-transform:uppercase;display:inline-flex;align-items:center;gap:4px}
+.nowosc-badge{background:#fa1e4e;color:#fff;font-size:10px;font-weight:900;padding:4px 9px;letter-spacing:.8px;text-transform:uppercase;display:inline-flex;align-items:center;box-shadow:0 0 12px rgba(250,30,78,.45)}
 .announcement-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
 .announcement-author{display:flex;align-items:center;gap:10px}
 .announcement-author img{width:32px;height:32px;border-radius:50%;object-fit:cover;border:1px solid #fa1e4e;background:#09090d}
 .author-name-row{display:flex;align-items:center;gap:5px;color:#fff;font-weight:700;font-size:13px}
-.verified-badge{display:inline-flex;align-items:center;justify-content:center;width:16px;height:16px;flex-shrink:0;color:#1d9bf0;filter:drop-shadow(0 0 4px rgba(29,155,240,.45))}
 .announcement-meta{color:#9e9eb3;font-size:12px}
+.time-ago-dot{color:#fa1e4e;font-weight:700}
 .announcement-title{color:#fff;font-size:19px;margin-bottom:10px}
 .announcement-body{color:#d2d2e0;font-size:14px;line-height:1.6;white-space:pre-line}
 .announcement-img{width:100%;max-height:420px;object-fit:cover;border-radius:2px;border:1px solid #2b2b3d;margin-bottom:14px;display:block}
 .ann-preview{max-height:200px;max-width:100%;object-fit:cover;border:1px solid #2b2b3d;border-radius:2px;margin-bottom:12px;display:none}
 .del-btn{background:transparent;border:1px solid #3a3a52;color:#b8b8cc;padding:5px 10px;font-size:11px;font-weight:700;text-transform:uppercase;cursor:pointer}
 .del-btn:hover{border-color:#fa1e4e;color:#ff85a1}
+.pin-btn{background:transparent;border:1px solid #3a3a52;color:#b8b8cc;padding:5px 10px;font-size:11px;font-weight:700;text-transform:uppercase;cursor:pointer}
+.pin-btn:hover,.pin-btn.active{border-color:#fa1e4e;color:#fff;background:rgba(250,30,78,.18)}
 .fab-add-btn{display:none;position:fixed;right:26px;bottom:26px;width:58px;height:58px;border-radius:50%;background:#fa1e4e;color:#fff;border:2px solid #ff7090;font-size:32px;line-height:1;font-weight:400;cursor:pointer;z-index:500;box-shadow:0 6px 24px rgba(250,30,78,.55);transition:.2s;align-items:center;justify-content:center}
 .fab-add-btn:hover{transform:scale(1.08);background:#ff3864}
 </style>
@@ -191,6 +198,10 @@ Przeglądasz tablicę ogłoszeń. Publikować nowe wpisy mogą wyłącznie konta
 <input type="text" id="annTitle" class="login-input" placeholder="Tytuł ogłoszenia..." maxlength="120">
 <input type="text" id="annTag" class="login-input" placeholder="Kategoria / tag (np. AKTUALIZACJA, EVENT)" maxlength="30">
 <textarea id="annContent" class="login-input" placeholder="Treść ogłoszenia..." maxlength="3000"></textarea>
+<label class="pin-check-row">
+<input type="checkbox" id="annPinned">
+<span>📌 Przypnij ogłoszenie na samej górze listy</span>
+</label>
 <label for="annImage" class="file-label">Grafika (opcjonalnie, max 4 MB):</label>
 <input type="file" id="annImage" class="login-input" accept="image/*" onchange="podgladGrafikiOgloszenia(event)">
 <img id="annImagePreview" class="ann-preview" src="" alt="Podgląd grafiki ogłoszenia">
@@ -280,6 +291,9 @@ let trybAuth = "login";
 let aktualnyUser = null;
 let maUprawnieniaOgloszen = false;
 
+// Czas w godzinach, przez który świeże ogłoszenie ma plakietkę NOWOŚĆ
+const GODZINY_NOWOSCI = 18;
+
 let aktywnyTag = "ALL";
 let aktualnaStrona = 1;
 const GIER_NA_STRONE = 9;
@@ -299,6 +313,40 @@ function escapeHtml(str) {
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;")
         .replace(/'/g, "&#39;");
+}
+
+function odmiana(n, jeden, dwaCztery, reszta) {
+    const absN = Math.abs(n);
+    if (absN === 1) return jeden;
+    const lastTwo = absN % 100;
+    const lastOne = absN % 10;
+    if (lastTwo >= 12 && lastTwo <= 14) return reszta;
+    if (lastOne >= 2 && lastOne <= 4) return dwaCztery;
+    return reszta;
+}
+
+function formatujCzasTemu(createdAt) {
+    const ts = new Date(createdAt).getTime();
+    if (!isFinite(ts)) return "";
+    const diffMs = Math.max(0, Date.now() - ts);
+    const min = Math.floor(diffMs / 60000);
+    if (min < 1) return "przed chwilą";
+    if (min < 60) {
+        return min + " " + odmiana(min, "minutę", "minuty", "minut") + " temu";
+    }
+    const godz = Math.floor(min / 60);
+    if (godz < 24) {
+        return godz + " " + odmiana(godz, "godzinę", "godziny", "godzin") + " temu";
+    }
+    const dni = Math.floor(godz / 24);
+    return dni + " " + odmiana(dni, "dzień", "dni", "dni") + " temu";
+}
+
+function czyJestNowoscia(createdAt) {
+    const ts = new Date(createdAt).getTime();
+    if (!isFinite(ts)) return false;
+    const diffMs = Date.now() - ts;
+    return diffMs >= 0 && diffMs <= GODZINY_NOWOSCI * 3600 * 1000;
 }
 
 function przelaczSekcje(sekcja, ev) {
@@ -429,8 +477,14 @@ async function pobierzOgloszenia() {
         return;
     }
 
-    const data = annRes.data;
-    if (!data || data.length === 0) {
+    const data = (annRes.data || []).slice().sort(function(a, b) {
+        const pa = a.is_pinned ? 1 : 0;
+        const pb = b.is_pinned ? 1 : 0;
+        if (pb !== pa) return pb - pa;
+        return new Date(b.created_at) - new Date(a.created_at);
+    });
+
+    if (data.length === 0) {
         listEl.innerHTML = '<div class="board-notice">Brak opublikowanych ogłoszeń.</div>';
         return;
     }
@@ -446,33 +500,47 @@ async function pobierzOgloszenia() {
 
     listEl.innerHTML = data.map(function(item) {
         const dataPublikacji = new Date(item.created_at).toLocaleString("pl-PL");
+        const czasTemu = formatujCzasTemu(item.created_at);
+        const isNowosc = czyJestNowoscia(item.created_at);
         const avatar = item.author_avatar ? escapeHtml(item.author_avatar) : "STEM.png";
         const nick = escapeHtml(item.author_nick || "Redakcja STEM");
         const isVerified = verifiedIds.has(item.author_id);
         const badgeHtml = isVerified ? VERIFIED_SVG : "";
+        const isPinned = Boolean(item.is_pinned);
+        const pinnedBadgeHtml = isPinned ? '<span class="pinned-badge">📌 PRZYPIĘTE</span>' : "";
+        const nowoscBadgeHtml = isNowosc ? '<span class="nowosc-badge">NOWOŚĆ</span>' : "";
         const tag = escapeHtml(item.tag || "OGŁOSZENIE");
         const title = escapeHtml(item.title);
         const content = escapeHtml(item.content);
         const imageHtml = item.image_url
             ? '<img src="' + escapeHtml(item.image_url) + '" alt="' + title + '" class="announcement-img">'
             : "";
-        const canDelete = aktualnyUser && aktualnyUser.id === item.author_id && maUprawnieniaOgloszen;
-        const delBtn = canDelete
+        const isOwner = aktualnyUser && aktualnyUser.id === item.author_id && maUprawnieniaOgloszen;
+        const pinBtn = isOwner
+            ? '<button class="pin-btn' + (isPinned ? ' active' : '') + '" onclick="przelaczPrzypiecie(' + Number(item.id) + ', ' + (!isPinned) + ')">' + (isPinned ? 'Odepnij' : 'Przypnij') + '</button>'
+            : "";
+        const delBtn = isOwner
             ? '<button class="del-btn" onclick="usunOgloszenie(' + Number(item.id) + ')">Usuń</button>'
             : "";
 
         return (
-            '<article class="announcement-card">' +
+            '<article class="announcement-card' + (isPinned ? ' pinned' : '') + '">' +
                 '<div class="announcement-top">' +
                     '<div class="announcement-author">' +
                         '<img src="' + avatar + '" alt="' + nick + '">' +
                         '<div>' +
                             '<div class="author-name-row"><span>' + nick + '</span>' + badgeHtml + '</div>' +
-                            '<div class="announcement-meta">' + escapeHtml(dataPublikacji) + '</div>' +
+                            '<div class="announcement-meta">' +
+                                '<span class="time-ago-dot">' + escapeHtml(czasTemu) + '</span>' +
+                                ' • ' + escapeHtml(dataPublikacji) +
+                            '</div>' +
                         '</div>' +
                     '</div>' +
-                    '<div style="display:flex;align-items:center;gap:8px">' +
+                    '<div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">' +
+                        pinnedBadgeHtml +
+                        nowoscBadgeHtml +
                         '<span class="tag-pill" style="margin:0">' + tag + '</span>' +
+                        pinBtn +
                         delBtn +
                     '</div>' +
                 '</div>' +
@@ -484,6 +552,19 @@ async function pobierzOgloszenia() {
     }).join("");
 }
 
+async function przelaczPrzypiecie(id, nowyStan) {
+    if (!sb || !aktualnyUser || !maUprawnieniaOgloszen) return;
+    const { error } = await sb
+        .from("announcements")
+        .update({ is_pinned: Boolean(nowyStan) })
+        .eq("id", id)
+        .eq("author_id", aktualnyUser.id);
+    if (error) {
+        return alert("Nie udało się zmienić przypięcia (sprawdź czy dodałeś kolumnę is_pinned i politykę UPDATE w Supabase): " + error.message);
+    }
+    await pobierzOgloszenia();
+}
+
 async function dodajOgloszenie() {
     if (!sb || !aktualnyUser || !maUprawnieniaOgloszen) {
         return alert("Brak uprawnień do publikowania ogłoszeń.");
@@ -491,6 +572,7 @@ async function dodajOgloszenie() {
     const title = document.getElementById("annTitle").value.trim();
     const tag = (document.getElementById("annTag").value.trim() || "OGŁOSZENIE").toUpperCase();
     const content = document.getElementById("annContent").value.trim();
+    const isPinned = document.getElementById("annPinned").checked;
     const imageFile = document.getElementById("annImage").files && document.getElementById("annImage").files[0];
 
     if (!title || !content) {
@@ -508,6 +590,7 @@ async function dodajOgloszenie() {
             title: title,
             tag: tag,
             content: content,
+            is_pinned: isPinned,
             image_url: imageUrl,
             author_id: aktualnyUser.id,
             author_nick: meta.nick || aktualnyUser.email,
@@ -518,6 +601,7 @@ async function dodajOgloszenie() {
         document.getElementById("annTitle").value = "";
         document.getElementById("annTag").value = "";
         document.getElementById("annContent").value = "";
+        document.getElementById("annPinned").checked = false;
         document.getElementById("annImage").value = "";
         const prev = document.getElementById("annImagePreview");
         prev.src = "";
