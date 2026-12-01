@@ -144,10 +144,17 @@ textarea.login-input{min-height:105px;resize:vertical}
 .star-trigger:hover{transform:translateY(-2px);box-shadow:0 0 24px rgba(250,30,78,.45);background:#170d18}
 .star-trigger img{width:84px;height:84px;object-fit:contain;display:block;flex-shrink:0}
 .star-trigger-text{color:#fff;font-size:20px;font-weight:900;letter-spacing:1px;text-transform:uppercase}
-.star-video-player{width:100%;max-height:72vh;background:#000;display:block}
+.star-video-player{width:100%;max-height:78vh;background:#000;display:block;pointer-events:none}
+.uwaga-lock-overlay{display:none;position:fixed;inset:0;width:100vw;height:100vh;background:#000;z-index:99999;justify-content:center;align-items:center}
+.uwaga-lock-overlay.active{display:flex}
+.uwaga-lock-overlay img{width:100%;height:100%;object-fit:contain;display:block}
 </style>
 </head>
 <body>
+<div id="uwagaLockOverlay" class="uwaga-lock-overlay">
+<img src="UWAGA.png" alt="UWAGA">
+</div>
+
 <header>
 <div class="nav-left">
 <a href="index.html" class="logo" onclick="przelaczSekcje('store', event)"><img src="STEM.png" alt="STEM"><span class="logo-text">STEM</span></a>
@@ -241,10 +248,9 @@ Przeglądasz tablicę ogłoszeń. Publikować nowe wpisy mogą wyłącznie konta
 </div>
 </main>
 
-<div id="starVideoModal" class="modal" onclick="zamknijTlo(event)">
-<div class="modal-box" style="max-width:780px">
-<button class="close-btn" onclick="zamknijFilmStar()">✕</button>
-<video id="starVideoPlayer" class="star-video-player" controls playsinline>
+<div id="starVideoModal" class="modal" style="background:#000">
+<div class="modal-box" style="max-width:820px;box-shadow:none;border-color:#262636">
+<video id="starVideoPlayer" class="star-video-player" playsinline disablePictureInPicture onended="pokazUwageNaStale()">
 <source id="starVideoSource" src="" type="video/mp4">
 Twoja przeglądarka nie obsługuje odtwarzacza wideo.
 </video>
@@ -370,7 +376,8 @@ let aktualnyUser = null;
 let maUprawnieniaOgloszen = false;
 
 const GODZINY_NOWOSCI = 18;
-const STAR_VIDEO_URL = "";
+const STAR_VIDEO_URL = "videoplayback.mp4";
+let trwaFilmStar = false;
 
 let aktywnyTag = "ALL";
 let tylkoUlubione = false;
@@ -395,25 +402,25 @@ function escapeHtml(str) {
         .replace(/'/g, "&#39;");
 }
 
+function pokazUwageNaStale() {
+    trwaFilmStar = false;
+    const player = document.getElementById("starVideoPlayer");
+    if (player) player.pause();
+    document.getElementById("starVideoModal").style.display = "none";
+    document.getElementById("uwagaLockOverlay").classList.add("active");
+}
+
 function otworzFilmStar() {
-    if (!STAR_VIDEO_URL) {
-        return alert("Podaj najpierw plik lub link do filmu!");
-    }
+    if (!STAR_VIDEO_URL || trwaFilmStar) return;
+    trwaFilmStar = true;
     const modal = document.getElementById("starVideoModal");
     const player = document.getElementById("starVideoPlayer");
     const source = document.getElementById("starVideoSource");
     source.src = STAR_VIDEO_URL;
+    player.controls = false;
     player.load();
     modal.style.display = "flex";
     player.play().catch(function() {});
-}
-
-function zamknijFilmStar() {
-    const modal = document.getElementById("starVideoModal");
-    const player = document.getElementById("starVideoPlayer");
-    player.pause();
-    player.currentTime = 0;
-    modal.style.display = "none";
 }
 
 function kluczUlubionych() {
@@ -1285,10 +1292,13 @@ function zamknijTlo(e) {
     if (e.target.id === "loginModal") zamknijLogin();
     if (e.target.id === "profileModal") zamknijProfil();
     if (e.target.id === "addAnnModal") zamknijNoweOgloszenie();
-    if (e.target.id === "starVideoModal") zamknijFilmStar();
 }
 document.addEventListener("keydown", function(e) {
-    if (e.key === "Escape") { zamknijModal(); zamknijLogin(); zamknijProfil(); zamknijNoweOgloszenie(); zamknijFilmStar(); }
+    if (trwaFilmStar) {
+        e.preventDefault();
+        return;
+    }
+    if (e.key === "Escape") { zamknijModal(); zamknijLogin(); zamknijProfil(); zamknijNoweOgloszenie(); }
 });
 function szukajGry() { odswiezKatalog(1); }
 function wyczysc() {
