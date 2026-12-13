@@ -164,7 +164,26 @@ textarea.login-input{min-height:105px;resize:vertical}
 .mobile-pc-box p{color:#c4c4d4;font-size:14px;line-height:1.55;margin-bottom:18px}
 .mobile-pc-btn{background:#fa1e4e;color:#fff;border:none;padding:11px 18px;font-size:12px;font-weight:800;text-transform:uppercase;cursor:pointer;width:100%}
 .mobile-pc-btn:hover{background:#ff3864}
-.site-footer-stats{max-width:1100px;margin:40px auto 24px;padding:14px 20px;border-top:1px solid #262636;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;color:#7a7a94;font-size:12px}
+.reviews-section{max-width:1100px;margin:36px auto 0;padding:0 20px}
+.reviews-card-box{background:#12121a;border:1px solid #262636;padding:22px}
+.reviews-header{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.rating-summary{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.rating-score{color:#fff;font-size:24px;font-weight:900}
+.rating-stars-display{color:#fbbf24;font-size:18px;letter-spacing:2px}
+.rating-count-text{color:#9e9eb3;font-size:12px}
+.reviews-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px}
+.review-item{background:#09090d;border:1px solid #262636;padding:14px;display:flex;flex-direction:column;gap:8px}
+.review-item-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.review-author-wrap{display:flex;align-items:center;gap:8px;min-width:0}
+.review-author-wrap img{width:28px;height:28px;border-radius:50%;object-fit:cover;border:1px solid #fa1e4e;background:#12121a}
+.review-author-name{color:#fff;font-size:13px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.review-stars{color:#fbbf24;font-size:13px;letter-spacing:1px;flex-shrink:0}
+.review-text{color:#c4c4d4;font-size:13px;line-height:1.5;white-space:pre-line}
+.review-date{color:#7a7a94;font-size:11px}
+.star-picker{display:flex;gap:8px;margin-bottom:14px}
+.star-choice-btn{background:#09090d;border:1px solid #2b2b3d;color:#6c6c85;font-size:26px;line-height:1;padding:8px 12px;cursor:pointer;transition:.15s}
+.star-choice-btn.active,.star-choice-btn:hover{border-color:#fbbf24;color:#fbbf24;background:rgba(251,191,36,.12)}
+.site-footer-stats{max-width:1100px;margin:28px auto 24px;padding:14px 20px;border-top:1px solid #262636;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;color:#7a7a94;font-size:12px}
 .caught-pill{background:#12121a;border:1px solid #2b2b3d;border-left:3px solid #fa1e4e;padding:6px 12px;color:#c4c4d4;font-size:12px}
 .caught-pill strong{color:#fa1e4e}
 </style>
@@ -275,12 +294,51 @@ Przeglądasz tablicę ogłoszeń. Publikować nowe wpisy mogą wyłącznie konta
 </div>
 </main>
 
+<section class="reviews-section" aria-label="Opinie o stronie STEM">
+<div class="reviews-card-box">
+<div class="reviews-header">
+<div>
+<h2>Opinie o stronie STEM</h2>
+<div class="rating-summary" style="margin-top:10px">
+<span id="avgRatingScore" class="rating-score">0.0 / 5</span>
+<span id="avgRatingStars" class="rating-stars-display">☆☆☆☆☆</span>
+<span id="ratingCountLabel" class="rating-count-text">(0 opinii)</span>
+</div>
+</div>
+<button type="button" id="btnOpenReviewModal" class="steam-btn" onclick="otworzModalOpinii()">Dodaj opinię</button>
+</div>
+<div id="reviewsList" class="reviews-list"></div>
+</div>
+</section>
+
 <footer class="site-footer-stats">
 <span>STEM - GX Edition</span>
 <div id="caughtCounterBox" class="caught-pill" style="display:none">
 Liczba graczy, którzy dali się nabrać: <strong id="caughtCounterVal">0</strong>
 </div>
 </footer>
+
+<div id="reviewModal" class="modal" onclick="zamknijTlo(event)">
+<div class="modal-box" style="max-width:450px">
+<button class="close-btn" onclick="zamknijModalOpinii()">✕</button>
+<div class="modal-body">
+<h3 style="margin-bottom:8px">Oceń stronę STEM</h3>
+<p style="color:#9e9eb3;font-size:13px;margin-bottom:14px">Wybierz od 1 do 5 gwiazdek i napisz krótką opinię o stronie.</p>
+<div class="star-picker" id="starPicker">
+<button type="button" class="star-choice-btn" data-val="1" onclick="wybierzGwiazdki(1)" aria-label="1 gwiazdka">★</button>
+<button type="button" class="star-choice-btn" data-val="2" onclick="wybierzGwiazdki(2)" aria-label="2 gwiazdki">★</button>
+<button type="button" class="star-choice-btn" data-val="3" onclick="wybierzGwiazdki(3)" aria-label="3 gwiazdki">★</button>
+<button type="button" class="star-choice-btn" data-val="4" onclick="wybierzGwiazdki(4)" aria-label="4 gwiazdki">★</button>
+<button type="button" class="star-choice-btn" data-val="5" onclick="wybierzGwiazdki(5)" aria-label="5 gwiazdek">★</button>
+</div>
+<textarea id="reviewCommentInput" class="login-input" placeholder="Co sądzisz o stronie STEM? (2–600 znaków)" maxlength="600"></textarea>
+<div style="display:flex;gap:8px">
+<button type="button" id="btnSaveReview" class="steam-btn" style="flex:1;padding:12px" onclick="zapiszOpinieStrony()">Zapisz opinię</button>
+<button type="button" id="btnDeleteReview" class="clear-btn" style="display:none;padding:12px" onclick="usunOpinieStrony()">Usuń</button>
+</div>
+</div>
+</div>
+</div>
 
 <div id="starVideoModal" class="modal" style="background:#000">
 <div class="modal-box" style="max-width:820px;box-shadow:none;border-color:#262636;overflow:visible">
@@ -444,6 +502,9 @@ const GIER_NA_STRONE = 9;
 let ostatnieWyniki = [];
 let otwartaGraId = null;
 
+let wybraneGwiazdki = 5;
+let wszystkieOpinieStrony = [];
+
 const VERIFIED_SVG =
     '<span class="verified-badge" title="Zweryfikowany wydawca STEM" aria-label="Zweryfikowany wydawca">' +
         '<svg viewBox="0 0 24 24" width="16" height="16" fill="currentColor">' +
@@ -458,6 +519,174 @@ function escapeHtml(str) {
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;")
         .replace(/'/g, "&#39;");
+}
+
+function formatujGwiazdki(ocena) {
+    const rounded = Math.max(0, Math.min(5, Math.round(Number(ocena) || 0)));
+    return "★".repeat(rounded) + "☆".repeat(5 - rounded);
+}
+
+function wybierzGwiazdki(val) {
+    wybraneGwiazdki = Math.max(1, Math.min(5, Number(val) || 5));
+    const btns = document.querySelectorAll("#starPicker .star-choice-btn");
+    btns.forEach(function(btn) {
+        const bVal = Number(btn.getAttribute("data-val") || 0);
+        btn.classList.toggle("active", bVal <= wybraneGwiazdki);
+    });
+}
+
+function otworzModalOpinii() {
+    if (!aktualnyUser) {
+        alert("Zaloguj się, aby dodać opinię i ocenić stronę w gwiazdkach.");
+        otworzLogin();
+        return;
+    }
+    const existing = wszystkieOpinieStrony.find(function(r) {
+        return r.user_id === aktualnyUser.id;
+    });
+    if (existing) {
+        wybierzGwiazdki(existing.rating);
+        document.getElementById("reviewCommentInput").value = existing.comment || "";
+        document.getElementById("btnDeleteReview").style.display = "inline-block";
+    } else {
+        wybierzGwiazdki(5);
+        document.getElementById("reviewCommentInput").value = "";
+        document.getElementById("btnDeleteReview").style.display = "none";
+    }
+    document.getElementById("reviewModal").style.display = "flex";
+}
+
+function zamknijModalOpinii() {
+    document.getElementById("reviewModal").style.display = "none";
+}
+
+function renderujOpinieStrony(lista) {
+    const scoreEl = document.getElementById("avgRatingScore");
+    const starsEl = document.getElementById("avgRatingStars");
+    const countEl = document.getElementById("ratingCountLabel");
+    const listEl = document.getElementById("reviewsList");
+    const btnOpen = document.getElementById("btnOpenReviewModal");
+
+    const total = lista.length;
+    if (total === 0) {
+        scoreEl.innerText = "0.0 / 5";
+        starsEl.innerText = "☆☆☆☆☆";
+        countEl.innerText = "(0 opinii)";
+    } else {
+        const sum = lista.reduce(function(acc, r) { return acc + Number(r.rating || 0); }, 0);
+        const avg = sum / total;
+        scoreEl.innerText = avg.toFixed(1) + " / 5";
+        starsEl.innerText = formatujGwiazdki(avg);
+        countEl.innerText = "(" + total + " " + odmiana(total, "opinia", "opinie", "opinii") + ")";
+    }
+
+    if (btnOpen) {
+        const hasMine = aktualnyUser && lista.some(function(r) { return r.user_id === aktualnyUser.id; });
+        btnOpen.innerText = hasMine ? "Edytuj swoją opinię" : "Dodaj opinię";
+    }
+
+    if (!listEl) return;
+    if (total === 0) {
+        listEl.innerHTML = '<div class="board-notice" style="margin-bottom:0;grid-column:1/-1">Brak opinii o stronie. Bądź pierwszą osobą, która wystawi gwiazdki!</div>';
+        return;
+    }
+
+    listEl.innerHTML = lista.slice(0, 9).map(function(item) {
+        const nick = escapeHtml(item.author_nick || "Gracz STEM");
+        const avatar = item.author_avatar ? escapeHtml(item.author_avatar) : "STEM.png";
+        const stars = formatujGwiazdki(item.rating);
+        const comment = escapeHtml(item.comment || "");
+        const dateStr = escapeHtml(formatujCzasTemu(item.updated_at || item.created_at));
+        return (
+            '<article class="review-item">' +
+                '<div class="review-item-top">' +
+                    '<div class="review-author-wrap">' +
+                        '<img src="' + avatar + '" alt="' + nick + '">' +
+                        '<span class="review-author-name">' + nick + '</span>' +
+                    '</div>' +
+                    '<span class="review-stars" aria-label="' + Number(item.rating) + ' na 5 gwiazdek">' + stars + '</span>' +
+                '</div>' +
+                '<p class="review-text">' + comment + '</p>' +
+                '<div class="review-date">' + dateStr + '</div>' +
+            '</article>'
+        );
+    }).join("");
+}
+
+async function pobierzOpinieStrony() {
+    if (!sb) return;
+    try {
+        const { data, error } = await sb
+            .from("site_reviews")
+            .select("*")
+            .order("updated_at", { ascending: false });
+        if (error) {
+            console.warn("Błąd pobierania opinii o stronie:", error.message);
+            return;
+        }
+        wszystkieOpinieStrony = Array.isArray(data) ? data : [];
+        renderujOpinieStrony(wszystkieOpinieStrony);
+    } catch (err) {
+        console.warn("Błąd pobierania opinii:", err);
+    }
+}
+
+async function zapiszOpinieStrony() {
+    if (!sb || !aktualnyUser) {
+        alert("Musisz być zalogowany, aby dodać opinię.");
+        return;
+    }
+    const comment = document.getElementById("reviewCommentInput").value.trim();
+    if (comment.length < 2) {
+        return alert("Wpisz treść opinii (co najmniej 2 znaki).");
+    }
+
+    const btn = document.getElementById("btnSaveReview");
+    btn.disabled = true;
+    btn.innerText = "Zapisywanie...";
+
+    try {
+        const meta = aktualnyUser.user_metadata || {};
+        const nick = meta.nick || aktualnyUser.email || "Gracz STEM";
+        const avatar = meta.avatar_url || "STEM.png";
+
+        const { error } = await sb
+            .from("site_reviews")
+            .upsert({
+                user_id: aktualnyUser.id,
+                author_nick: nick,
+                author_avatar: avatar,
+                rating: wybraneGwiazdki,
+                comment: comment,
+                updated_at: new Date().toISOString()
+            }, { onConflict: "user_id" });
+
+        if (error) throw new Error(error.message);
+
+        zamknijModalOpinii();
+        await pobierzOpinieStrony();
+    } catch (err) {
+        alert("Nie udało się zapisać opinii: " + err.message);
+    } finally {
+        btn.disabled = false;
+        btn.innerText = "Zapisz opinię";
+    }
+}
+
+async function usunOpinieStrony() {
+    if (!sb || !aktualnyUser) return;
+    if (!confirm("Usunąć swoją opinię o stronie?")) return;
+    try {
+        const { error } = await sb
+            .from("site_reviews")
+            .delete()
+            .eq("user_id", aktualnyUser.id);
+        if (error) throw new Error(error.message);
+        zamknijModalOpinii();
+        await pobierzOpinieStrony();
+    } catch (err) {
+        alert("Nie udało się usunąć opinii: " + err.message);
+    }
 }
 
 async function pobierzLicznikZlapanych() {
@@ -1375,6 +1604,7 @@ async function wyloguj() {
 async function sprawdzSesje() {
     if (!sb) {
         aktualizujLicznikUlubionych();
+        renderujOpinieStrony(wszystkieOpinieStrony);
         if (typeof gry !== "undefined") odswiezKatalog(aktualnaStrona);
         return;
     }
@@ -1410,6 +1640,7 @@ async function sprawdzSesje() {
             document.getElementById("userBadge").style.display = "none";
         }
         aktualizujLicznikUlubionych();
+        renderujOpinieStrony(wszystkieOpinieStrony);
         if (typeof gry !== "undefined") odswiezKatalog(aktualnaStrona);
         await sprawdzUprawnieniaOgloszen();
         if (document.getElementById("announcementsSection").style.display !== "none") {
@@ -1644,13 +1875,14 @@ function zamknijTlo(e) {
     if (e.target.id === "loginModal") zamknijLogin();
     if (e.target.id === "profileModal") zamknijProfil();
     if (e.target.id === "addAnnModal") zamknijNoweOgloszenie();
+    if (e.target.id === "reviewModal") zamknijModalOpinii();
 }
 document.addEventListener("keydown", function(e) {
     if (trwaFilmStar) {
         e.preventDefault();
         return;
     }
-    if (e.key === "Escape") { zamknijModal(); zamknijLogin(); zamknijProfil(); zamknijNoweOgloszenie(); }
+    if (e.key === "Escape") { zamknijModal(); zamknijLogin(); zamknijProfil(); zamknijNoweOgloszenie(); zamknijModalOpinii(); }
 });
 function szukajGry() { odswiezKatalog(1); }
 function wyczysc() {
@@ -1667,6 +1899,7 @@ sprawdzKomunikatTelefonu();
 window.addEventListener("resize", sprawdzKomunikatTelefonu);
 
 aktualizujLicznikUlubionych();
+wybierzGwiazdki(5);
 if (typeof gry !== "undefined") {
     liveSteamPrices = wczytajCacheCenSteam();
     zbudujFiltryTagow(gry);
@@ -1686,6 +1919,7 @@ window.addEventListener("hashchange", function() {
     }
 });
 pobierzLicznikZlapanych();
+pobierzOpinieStrony();
 sprawdzSesje();
 </script>
 </body>
