@@ -35,6 +35,22 @@ main{max-width:1100px;margin:35px auto;padding:0 20px}
 .search-bar input{width:100%;background:transparent;border:none;color:#fff;font-size:15px;outline:none}
 .clear-btn{background:transparent;color:#9e9eb3;border:1px solid #2b2b3d;padding:6px 14px;font-weight:bold;font-size:11px;cursor:pointer;white-space:nowrap}
 .clear-btn:hover{color:#fff;border-color:#fa1e4e}
+.pc-assistant-box{background:#12121a;border:1px solid #262636;border-left:4px solid #fa1e4e;padding:14px 16px;margin-bottom:14px}
+.pc-assistant-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.pc-assistant-title{color:#fff;font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.8px}
+.pc-assistant-sub{color:#9e9eb3;font-size:12px;margin-top:2px}
+.pc-fit-btn{background:#09090d;color:#e4e4eb;border:1px solid #2b2b3d;padding:7px 12px;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;cursor:pointer;transition:.15s}
+.pc-fit-btn:hover{border-color:#fa1e4e;color:#fff}
+.pc-fit-btn.active{background:rgba(250,30,78,.22);border-color:#fa1e4e;color:#ff85a1}
+.pc-controls-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.pc-field label{display:block;color:#9e9eb3;font-size:10px;font-weight:800;text-transform:uppercase;letter-spacing:.7px;margin-bottom:5px}
+.pc-select{width:100%;background:#09090d;color:#fff;border:1px solid #2b2b3d;padding:7px 10px;font-size:12px;font-weight:700;outline:none;cursor:pointer}
+.pc-select:focus{border-color:#fa1e4e}
+.pc-fit-badge{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:800;padding:4px 8px;border-radius:3px;margin-bottom:12px}
+.pc-fit-badge.ok{background:rgba(74,222,128,.12);border:1px solid rgba(74,222,128,.45);color:#86efac}
+.pc-fit-badge.warn{background:rgba(251,191,36,.12);border:1px solid rgba(251,191,36,.45);color:#fde047}
+.pc-fit-badge.bad{background:rgba(250,30,78,.14);border:1px solid rgba(250,30,78,.45);color:#ff85a1}
+.pc-fit-badge.neutral{background:#09090d;border:1px solid #2b2b3d;color:#a8a8c0}
 .shop-toolbar{background:#12121a;border:1px solid #262636;padding:12px 14px;margin-bottom:24px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
 .filter-chips{display:flex;align-items:center;gap:7px;flex-wrap:wrap;flex:1 1 auto;min-width:220px}
 .chip-btn{background:#09090d;color:#9e9eb3;border:1px solid #2b2b3d;padding:5px 11px;font-size:11px;font-weight:700;text-transform:uppercase;cursor:pointer;transition:.15s}
@@ -63,7 +79,7 @@ h2{font-size:14px;letter-spacing:2px;margin-bottom:0;color:#fff;text-transform:u
 .heart-btn:hover{border-color:#fa1e4e;color:#ff85a1}
 .heart-btn.active{background:rgba(250,30,78,.2);border-color:#fa1e4e;color:#fa1e4e}
 .heart-btn.lg{width:38px;height:38px;font-size:17px}
-.genre-tag{color:#6c6c85;font-size:12px;margin-bottom:16px;text-transform:uppercase}
+.genre-tag{color:#6c6c85;font-size:12px;margin-bottom:12px;text-transform:uppercase}
 .steam-warning{background:rgba(250,30,78,.1);border-left:2px solid #fa1e4e;color:#ffb3c4;font-size:11px;padding:6px 8px;margin-bottom:12px}
 .price-action{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .price-tag{color:#fa1e4e;font-weight:bold;font-size:15px;white-space:nowrap}
@@ -88,7 +104,7 @@ a.steam-btn:hover,button.steam-btn:hover{background:#ff3864}
 .live-players-bar{display:inline-flex;align-items:center;gap:8px;background:#09090d;border:1px solid #262636;padding:6px 12px;margin-bottom:12px;font-size:12px;font-weight:700;color:#d2d2e0}
 .live-dot{width:8px;height:8px;border-radius:50%;background:#4ade80;box-shadow:0 0 8px #4ade80;display:inline-block;flex-shrink:0}
 .live-dot.loading{background:#9e9eb3;box-shadow:none}
-.game-meta-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;background:#09090d;border:1px solid #262636;padding:12px;margin-bottom:14px}
+.game-meta-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;background:#09090d;border:1px solid #262636;padding:12px;margin-bottom:14px}
 .game-meta-item{font-size:12px}
 .game-meta-label{color:#9e9eb3;text-transform:uppercase;font-size:10px;font-weight:800;letter-spacing:.6px;margin-bottom:3px}
 .game-meta-val{color:#fff;font-weight:700}
@@ -226,11 +242,54 @@ textarea.login-input{min-height:105px;resize:vertical}
 <a href="https://store.steampowered.com/about/" target="_blank" class="install-btn">⬇ Pobierz Steam</a>
 </div>
 </header>
+
 <main>
 <div id="storeSection">
 <div class="search-bar">
 <input type="text" id="searchBox" oninput="odswiezKatalog(1)" placeholder="Szukaj gry po nazwie, gatunku lub tagach...">
 <button class="clear-btn" onclick="wyczysc()">Wyczyść</button>
+</div>
+
+<div class="pc-assistant-box">
+<div class="pc-assistant-top">
+<div>
+<div class="pc-assistant-title">Dopasowanie pod Twój komputer i miejsce na dysku</div>
+<div id="pcFitSummary" class="pc-assistant-sub">Wskaż parametry PC, aby sprawdzić które gry pójdą i zmieszczą się na dysku.</div>
+</div>
+<button type="button" id="btnOnlyPcFit" class="pc-fit-btn" onclick="przelaczTylkoPasujacePc()">Tylko pasujące do PC</button>
+</div>
+<div class="pc-controls-grid">
+<div class="pc-field">
+<label for="pcTierSelect">Wydajność PC</label>
+<select id="pcTierSelect" class="pc-select" onchange="zapiszUstawieniaPc()">
+<option value="any">Dowolny PC</option>
+<option value="low">Słaby / Laptop biurowy</option>
+<option value="mid">Średni (gaming 1080p)</option>
+<option value="high">Mocny (wysokie detale)</option>
+</select>
+</div>
+<div class="pc-field">
+<label for="pcRamSelect">Pamięć RAM</label>
+<select id="pcRamSelect" class="pc-select" onchange="zapiszUstawieniaPc()">
+<option value="0">Dowolnie</option>
+<option value="4">4 GB RAM</option>
+<option value="8">8 GB RAM</option>
+<option value="16">16 GB RAM</option>
+<option value="32">32 GB+ RAM</option>
+</select>
+</div>
+<div class="pc-field">
+<label for="pcDiskSelect">Wolne miejsce na dysku</label>
+<select id="pcDiskSelect" class="pc-select" onchange="zapiszUstawieniaPc()">
+<option value="0">Dowolnie</option>
+<option value="15">Do 15 GB wolnego</option>
+<option value="35">Do 35 GB wolnego</option>
+<option value="70">Do 70 GB wolnego</option>
+<option value="120">Do 120 GB wolnego</option>
+<option value="200">200+ GB wolnego</option>
+</select>
+</div>
+</div>
 </div>
 
 <div class="shop-toolbar">
@@ -245,6 +304,7 @@ textarea.login-input{min-height:105px;resize:vertical}
 <label for="sortSelect">Sortuj:</label>
 <select id="sortSelect" class="sort-select" onchange="odswiezKatalog(1)">
 <option value="default">Domyślnie</option>
+<option value="pc-fit">Najlepsze pod mój PC</option>
 <option value="price-asc">Cena: rosnąco</option>
 <option value="price-desc">Cena: malejąco</option>
 <option value="free-first">Darmowe na górze</option>
@@ -387,6 +447,7 @@ Twoja przeglądarka nie obsługuje odtwarzacza wideo.
 <span id="mLiveDot" class="live-dot loading"></span>
 <span id="mLivePlayersText">Sprawdzanie liczby graczy online...</span>
 </div>
+<div id="mPcFitInfo" style="margin-bottom:12px"></div>
 <div id="mMetaGrid" class="game-meta-grid" style="display:none"></div>
 <div id="mTags" class="tags-wrap"></div>
 <p id="mDesc" class="modal-desc"></p>
@@ -495,6 +556,14 @@ let liveSteamPrices = {};
 const livePlayersCache = {};
 const LIVE_PLAYERS_TTL_MS = 5 * 60 * 1000;
 
+const PC_PREFS_KEY = "stem_gx_pc_prefs_v1";
+let ustawieniaPc = {
+    tier: "any",
+    ram: 0,
+    disk: 0,
+    onlyFit: false
+};
+
 let aktywnyTag = "ALL";
 let tylkoUlubione = false;
 let aktualnaStrona = 1;
@@ -519,6 +588,149 @@ function escapeHtml(str) {
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;")
         .replace(/'/g, "&#39;");
+}
+
+function tierRank(tier) {
+    if (tier === "low") return 1;
+    if (tier === "mid") return 2;
+    if (tier === "high") return 3;
+    return 2;
+}
+
+function tierLabel(tier) {
+    if (tier === "low") return "Słaby PC";
+    if (tier === "high") return "Mocny PC";
+    return "Średni PC";
+}
+
+function pobierzWymaganiaGry(game) {
+    const rawTier = String(game.pc || "").toLowerCase().trim();
+    const text = (String(game.g || "") + " " + String(game.t || "")).toLowerCase();
+
+    let tier = "mid";
+    if (rawTier === "low" || rawTier === "mid" || rawTier === "high") {
+        tier = rawTier;
+    } else if (text.indexOf("indie") > -1 || text.indexOf("2d") > -1 || text.indexOf("puzzle") > -1 || text.indexOf("casual") > -1) {
+        tier = "low";
+    } else if (text.indexOf("open world") > -1 || text.indexOf("otwarty") > -1 || text.indexOf("cyberpunk") > -1 || text.indexOf("wyścigi") > -1 || text.indexOf("symulator") > -1) {
+        tier = "high";
+    }
+
+    let ram = Number(game.ram);
+    if (!isFinite(ram) || ram <= 0) {
+        ram = tier === "low" ? 4 : (tier === "high" ? 16 : 8);
+    }
+
+    let gb = Number(game.gb);
+    if (!isFinite(gb) || gb <= 0) {
+        gb = tier === "low" ? 8 : (tier === "high" ? 75 : 35);
+    }
+
+    return { tier: tier, ram: ram, gb: gb };
+}
+
+function ocenDopasowaniePc(game) {
+    const req = pobierzWymaganiaGry(game);
+    const reasons = [];
+    let score = 100;
+
+    if (ustawieniaPc.tier !== "any") {
+        const userRank = tierRank(ustawieniaPc.tier);
+        const gameRank = tierRank(req.tier);
+        if (gameRank > userRank) {
+            score -= (gameRank - userRank) * 45;
+            reasons.push("wymaga " + tierLabel(req.tier));
+        }
+    }
+
+    if (ustawieniaPc.ram > 0 && req.ram > ustawieniaPc.ram) {
+        score -= 35;
+        reasons.push("potrzeba " + req.ram + " GB RAM");
+    }
+
+    if (ustawieniaPc.disk > 0 && req.gb > ustawieniaPc.disk) {
+        score -= 40;
+        reasons.push("zajmuje " + req.gb + " GB");
+    }
+
+    const fits = reasons.length === 0;
+    const hasAnyFilter = ustawieniaPc.tier !== "any" || ustawieniaPc.ram > 0 || ustawieniaPc.disk > 0;
+
+    let status = "neutral";
+    let badgeText = req.gb + " GB • " + req.ram + " GB RAM";
+    if (hasAnyFilter) {
+        if (fits) {
+            status = "ok";
+            badgeText = "✓ Pasuje do PC (" + req.gb + " GB)";
+        } else if (score >= 55) {
+            status = "warn";
+            badgeText = "⚠ " + reasons.join(", ");
+        } else {
+            status = "bad";
+            badgeText = "✕ " + reasons.join(", ");
+        }
+    }
+
+    return {
+        fits: fits,
+        score: score,
+        status: status,
+        badgeText: badgeText,
+        req: req
+    };
+}
+
+function wczytajUstawieniaPc() {
+    try {
+        const raw = localStorage.getItem(PC_PREFS_KEY);
+        if (raw) {
+            const p = JSON.parse(raw);
+            if (p && typeof p === "object") {
+                ustawieniaPc.tier = ["any", "low", "mid", "high"].indexOf(p.tier) > -1 ? p.tier : "any";
+                ustawieniaPc.ram = Number(p.ram) || 0;
+                ustawieniaPc.disk = Number(p.disk) || 0;
+                ustawieniaPc.onlyFit = Boolean(p.onlyFit);
+            }
+        }
+    } catch (e) {}
+
+    document.getElementById("pcTierSelect").value = ustawieniaPc.tier;
+    document.getElementById("pcRamSelect").value = String(ustawieniaPc.ram);
+    document.getElementById("pcDiskSelect").value = String(ustawieniaPc.disk);
+    document.getElementById("btnOnlyPcFit").classList.toggle("active", ustawieniaPc.onlyFit);
+}
+
+function zapiszUstawieniaPc() {
+    ustawieniaPc.tier = document.getElementById("pcTierSelect").value;
+    ustawieniaPc.ram = Number(document.getElementById("pcRamSelect").value) || 0;
+    ustawieniaPc.disk = Number(document.getElementById("pcDiskSelect").value) || 0;
+    try {
+        localStorage.setItem(PC_PREFS_KEY, JSON.stringify(ustawieniaPc));
+    } catch (e) {}
+    aktualizujPodsumowaniePc();
+    odswiezKatalog(1);
+}
+
+function przelaczTylkoPasujacePc() {
+    ustawieniaPc.onlyFit = !ustawieniaPc.onlyFit;
+    document.getElementById("btnOnlyPcFit").classList.toggle("active", ustawieniaPc.onlyFit);
+    try {
+        localStorage.setItem(PC_PREFS_KEY, JSON.stringify(ustawieniaPc));
+    } catch (e) {}
+    aktualizujPodsumowaniePc();
+    odswiezKatalog(1);
+}
+
+function aktualizujPodsumowaniePc() {
+    const sub = document.getElementById("pcFitSummary");
+    if (!sub || typeof gry === "undefined") return;
+    const hasFilter = ustawieniaPc.tier !== "any" || ustawieniaPc.ram > 0 || ustawieniaPc.disk > 0;
+    if (!hasFilter) {
+        sub.innerText = "Wskaż parametry PC, aby sprawdzić które gry pójdą i zmieszczą się na dysku.";
+        return;
+    }
+    const matching = gry.filter(function(g) { return ocenDopasowaniePc(g).fits; }).length;
+    sub.innerText = "Pasuje do Twoich ustawień: " + matching + " z " + gry.length + " gier.";
 }
 
 function formatujGwiazdki(ocena) {
@@ -1707,7 +1919,9 @@ function wybierzTag(tag) {
 
 function sortujGry(lista, tryb) {
     const kopia = lista.slice();
-    if (tryb === "price-asc") {
+    if (tryb === "pc-fit") {
+        kopia.sort(function(a, b) { return ocenDopasowaniePc(b).score - ocenDopasowaniePc(a).score; });
+    } else if (tryb === "price-asc") {
         kopia.sort(function(a, b) { return parsujCene(pobierzEfektywnaCeneTekst(a)) - parsujCene(pobierzEfektywnaCeneTekst(b)); });
     } else if (tryb === "price-desc") {
         kopia.sort(function(a, b) { return parsujCene(pobierzEfektywnaCeneTekst(b)) - parsujCene(pobierzEfektywnaCeneTekst(a)); });
@@ -1732,8 +1946,9 @@ function pokazGry(l) {
     for (var k = 0; k < l.length; k++) {
         var x = l[k];
         var isFav = favSet.has(String(x.id));
+        var pcFit = ocenDopasowaniePc(x);
         var img = x.i ? '<img src="' + x.i + '" alt="' + escapeHtml(x.n) + '" onclick="otworzGre(' + x.id + ')">' : "";
-        h += '<div class="game-card">' + img + '<div class="card-body"><div><div class="card-title-row"><h4>' + escapeHtml(x.n) + '</h4><button type="button" class="heart-btn' + (isFav ? ' active' : '') + '" onclick="przelaczUlubione(' + x.id + ', event)" title="' + (isFav ? 'Usuń z ulubionych' : 'Dodaj do ulubionych') + '" aria-label="Ulubione">♥</button></div><div class="genre-tag">' + escapeHtml(x.g) + '</div></div><div class="price-action">' + renderujCeneHTML(x, false) + '<a href="steam://store/' + x.id + '" class="steam-btn">Kup na Steam</a></div></div></div>';
+        h += '<div class="game-card">' + img + '<div class="card-body"><div><div class="card-title-row"><h4>' + escapeHtml(x.n) + '</h4><button type="button" class="heart-btn' + (isFav ? ' active' : '') + '" onclick="przelaczUlubione(' + x.id + ', event)" title="' + (isFav ? 'Usuń z ulubionych' : 'Dodaj do ulubionych') + '" aria-label="Ulubione">♥</button></div><div class="genre-tag">' + escapeHtml(x.g) + '</div><span class="pc-fit-badge ' + pcFit.status + '">' + escapeHtml(pcFit.badgeText) + '</span></div><div class="price-action">' + renderujCeneHTML(x, false) + '<a href="steam://store/' + x.id + '" class="steam-btn">Kup na Steam</a></div></div></div>';
     }
     document.getElementById("listaGier").innerHTML = h;
 }
@@ -1774,9 +1989,13 @@ function odswiezKatalog(strona) {
     const t = document.getElementById("searchBox").value.toLowerCase().trim();
     const trybSort = document.getElementById("sortSelect").value;
     const favSet = new Set(pobierzUlubioneIds());
+    const hasPcFilter = ustawieniaPc.tier !== "any" || ustawieniaPc.ram > 0 || ustawieniaPc.disk > 0;
 
     let w = gry.filter(function(x) {
         if (tylkoUlubione && !favSet.has(String(x.id))) {
+            return false;
+        }
+        if (ustawieniaPc.onlyFit && hasPcFilter && !ocenDopasowaniePc(x).fits) {
             return false;
         }
 
@@ -1805,6 +2024,7 @@ function odswiezKatalog(strona) {
 
     pokazGry(naStronie);
     aktualizujStronowanie(w.length);
+    aktualizujPodsumowaniePc();
 
     var b = document.getElementById("brakWynikow");
     var brakTekst = document.getElementById("brakWynikowTekst");
@@ -1813,6 +2033,9 @@ function odswiezKatalog(strona) {
         b.style.display = "block";
         if (tylkoUlubione && !t && aktywnyTag === "ALL") {
             brakTekst.innerText = "Twoja lista ulubionych jest jeszcze pusta. Kliknij ♥ na wybranej grze, aby ją zapisać.";
+            linkSteam.style.display = "none";
+        } else if (ustawieniaPc.onlyFit && !t && aktywnyTag === "ALL") {
+            brakTekst.innerText = "Żadna gra z katalogu nie spełnia wybranego limitu PC/dysku. Zwiększ limit lub wyłącz filtr PC.";
             linkSteam.style.display = "none";
         } else {
             brakTekst.innerText = "Nie znaleziono tej gry na liście powyżej.";
@@ -1837,8 +2060,16 @@ function otworzGre(id) {
     aktualizujPrzyciskUlubionychWModalu();
     pobierzLiczbeGraczyOnline(g.id);
 
+    const pcFit = ocenDopasowaniePc(g);
+    document.getElementById("mPcFitInfo").innerHTML =
+        '<span class="pc-fit-badge ' + pcFit.status + '">' +
+            escapeHtml(pcFit.badgeText + " • " + tierLabel(pcFit.req.tier)) +
+        '</span>';
+
     const metaItems = [];
     if (g.g) metaItems.push({ label: "Gatunek", val: g.g });
+    metaItems.push({ label: "Miejsce na dysku", val: pcFit.req.gb + " GB" });
+    metaItems.push({ label: "RAM", val: pcFit.req.ram + " GB" });
     if (g.rok) metaItems.push({ label: "Rok", val: g.rok });
     if (g.wydawca) metaItems.push({ label: "Wydawca", val: g.wydawca });
     if (g.tryby) metaItems.push({ label: "Tryby", val: g.tryby });
@@ -1888,6 +2119,9 @@ function szukajGry() { odswiezKatalog(1); }
 function wyczysc() {
     document.getElementById("searchBox").value = "";
     document.getElementById("sortSelect").value = "default";
+    ustawieniaPc = { tier: "any", ram: 0, disk: 0, onlyFit: false };
+    try { localStorage.removeItem(PC_PREFS_KEY); } catch (e) {}
+    wczytajUstawieniaPc();
     aktywnyTag = "ALL";
     tylkoUlubione = false;
     aktualizujLicznikUlubionych();
@@ -1898,6 +2132,7 @@ function wyczysc() {
 sprawdzKomunikatTelefonu();
 window.addEventListener("resize", sprawdzKomunikatTelefonu);
 
+wczytajUstawieniaPc();
 aktualizujLicznikUlubionych();
 wybierzGwiazdki(5);
 if (typeof gry !== "undefined") {
