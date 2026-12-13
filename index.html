@@ -66,8 +66,11 @@ h2{font-size:14px;letter-spacing:2px;margin-bottom:0;color:#fff;text-transform:u
 .genre-tag{color:#6c6c85;font-size:12px;margin-bottom:16px;text-transform:uppercase}
 .steam-warning{background:rgba(250,30,78,.1);border-left:2px solid #fa1e4e;color:#ffb3c4;font-size:11px;padding:6px 8px;margin-bottom:12px}
 .price-action{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.price-tag{color:#fa1e4e;font-weight:bold;font-size:15px}
-a.steam-btn,button.steam-btn{background:#fa1e4e;color:#fff;text-decoration:none;border:none;padding:9px 16px;font-weight:bold;text-transform:uppercase;font-size:12px;cursor:pointer}
+.price-tag{color:#fa1e4e;font-weight:bold;font-size:15px;white-space:nowrap}
+.price-promo-wrap{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.discount-badge{background:#4c6b22;color:#beee11;border:1px solid #82b324;font-size:11px;font-weight:900;padding:3px 7px;letter-spacing:.4px}
+.old-price{color:#8c8ca6;text-decoration:line-through;font-size:12px;font-weight:600;white-space:nowrap}
+a.steam-btn,button.steam-btn{background:#fa1e4e;color:#fff;text-decoration:none;border:none;padding:9px 16px;font-weight:bold;text-transform:uppercase;font-size:12px;cursor:pointer;white-space:nowrap}
 a.steam-btn:hover,button.steam-btn:hover{background:#ff3864}
 .pagination{display:none;align-items:center;justify-content:center;gap:12px;margin-top:28px;flex-wrap:wrap}
 .page-btn{background:#12121a;color:#fff;border:1px solid #2b2b3d;padding:8px 14px;font-size:12px;font-weight:800;text-transform:uppercase;cursor:pointer}
@@ -314,7 +317,7 @@ Twoja przeglądarka nie obsługuje odtwarzacza wideo.
 <p id="mDesc" class="modal-desc"></p>
 <div class="steam-warning">⚠ Kliknięcie otworzy aplikację Steam. Jeśli jej nie posiadasz, link nie zadziała.</div>
 <div class="price-action">
-<span id="mPrice" class="price-tag" style="font-size:18px"></span>
+<div id="mPriceWrap"></div>
 <div style="display:flex;gap:8px;flex-wrap:wrap">
 <a id="mWebLink" href="#" target="_blank" class="clear-btn" style="text-decoration:none;display:inline-flex;align-items:center;padding:9px 12px">Strona Steam</a>
 <a id="mLink" href="#" class="steam-btn">Kup na Steam</a>
@@ -410,6 +413,10 @@ const tekstyUcieczki = [
     "Nauczka trwa..."
 ];
 
+const STEAM_PRICE_CACHE_KEY = "stem_gx_steam_prices_pl_v1";
+const STEAM_PRICE_TTL_MS = 60 * 60 * 1000;
+let liveSteamPrices = {};
+
 let aktywnyTag = "ALL";
 let tylkoUlubione = false;
 let aktualnaStrona = 1;
@@ -431,6 +438,138 @@ function escapeHtml(str) {
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;")
         .replace(/'/g, "&#39;");
+}
+
+function wczytajCacheCenSteam() {
+    try {
+        const raw = localStorage.getItem(STEAM_PRICE_CACHE_KEY);
+        if (!raw) return {};
+        const parsed = JSON.parse(raw);
+        if (!parsed || typeof parsed !== "object") return {};
+        const now = Date.now();
+        const fresh = {};
+        Object.keys(parsed).forEach(function(appId) {
+            const item = parsed[appId];
+            if (item && item.expiresAt && item.expiresAt > now && item.data) {
+                fresh[String(appId)] = item.data;
+            }
+        });
+        return fresh;
+    } catch (e) {
+        return {};
+    }
+}
+
+function zapiszCacheCenSteam(mapObj) {
+    try {
+        const now = Date.now();
+        const toSave = {};
+        Object.keys(mapObj).forEach(function(appId) {
+            toSave[String(appId)] = {
+                expiresAt: now + STEAM_PRICE_TTL_MS,
+                data: mapObj[appId]
+            };
+        });
+        localStorage.setItem(STEAM_PRICE_CACHE_KEY, JSON.stringify(toSave));
+    } catch (e) {
+        console.error("Błąd zapisu cache cen Steam:", e);
+    }
+}
+
+function formatujGroszeNaZl(cents) {
+    if (typeof cents !== "number" || !isFinite(cents)) return "";
+    return (cents / 100).toFixed(2).replace(".", ",") + " zł";
+}
+
+function pobierzEfektywnaCeneTekst(game) {
+    const live = liveSteamPrices[String(game.id)];
+    if (live && live.isFree) return "Darmowe";
+    if (live && live.finalFormatted) return live.finalFormatted;
+    return game.c || "";
+}
+
+function renderujCeneHTML(game, large) {
+    const live = liveSteamPrices[String(game.id)];
+    const sizeStyle = large ? ' style="font-size:18px"' : "";
+
+    if (live && live.isFree) {
+        return '<span class="price-tag"' + sizeStyle + '>Darmowe</span>';
+    }
+
+    if (live && live.discountPercent > 0 && live.finalFormatted) {
+        const oldText = live.initialFormatted || formatujGroszeNaZl(live.initialCents);
+        return (
+            '<div class="price-promo-wrap">' +
+                '<span class="discount-badge">-' + Number(live.discountPercent) + '%</span>' +
+                (oldText ? '<span class="old-price">' + escapeHtml(oldText) + '</span>' : '') +
+                '<span class="price-tag"' + sizeStyle + '>' + escapeHtml(live.finalFormatted) + '</span>' +
+            '</div>'
+        );
+    }
+
+    if (live && live.finalFormatted) {
+        return '<span class="price-tag"' + sizeStyle + '>' + escapeHtml(live.finalFormatted) + '</span>';
+    }
+
+    return '<span class="price-tag"' + sizeStyle + '>' + escapeHtml(game.c || "") + '</span>';
+}
+
+async function pobierzAktualneCenySteam() {
+    if (typeof gry === "undefined" || !Array.isArray(gry) || gry.length === 0) return;
+
+    liveSteamPrices = wczytajCacheCenSteam();
+    const missingIds = gry
+        .map(function(g) { return String(g.id || "").trim(); })
+        .filter(function(id) { return /^\d+$/.test(id) && !liveSteamPrices[id]; });
+
+    if (missingIds.length === 0) {
+        odswiezKatalog(aktualnaStrona);
+        return;
+    }
+
+    const chunkSize = 25;
+    let updatedAny = false;
+
+    for (let i = 0; i < missingIds.length; i += chunkSize) {
+        const chunk = missingIds.slice(i, i + chunkSize);
+        const steamUrl = "https://store.steampowered.com/api/appdetails?appids=" +
+            encodeURIComponent(chunk.join(",")) +
+            "&cc=pl&l=polish&filters=price_overview";
+        const proxyUrl = "https://proxy.cors.dev/" + steamUrl;
+
+        try {
+            const resp = await fetch(proxyUrl);
+            if (!resp.ok) continue;
+            const json = await resp.json();
+
+            chunk.forEach(function(appId) {
+                const entry = json[appId];
+                if (!entry || !entry.success) return;
+                const po = entry.data && entry.data.price_overview;
+                if (po && typeof po.final === "number") {
+                    liveSteamPrices[appId] = {
+                        isFree: false,
+                        discountPercent: Number(po.discount_percent || 0),
+                        initialCents: Number(po.initial || po.final),
+                        finalCents: Number(po.final),
+                        initialFormatted: po.initial_formatted || formatujGroszeNaZl(Number(po.initial || po.final)),
+                        finalFormatted: po.final_formatted || formatujGroszeNaZl(Number(po.final))
+                    };
+                    updatedAny = true;
+                } else {
+                    liveSteamPrices[appId] = { isFree: true, discountPercent: 0 };
+                    updatedAny = true;
+                }
+            });
+        } catch (err) {
+            console.warn("Nie udało się pobrać części cen ze Steam:", err);
+        }
+    }
+
+    if (updatedAny) {
+        zapiszCacheCenSteam(liveSteamPrices);
+        odswiezKatalog(aktualnaStrona);
+    }
 }
 
 function czyToTelefon() {
@@ -627,7 +766,7 @@ function renderujUlubioneWProfilu() {
     box.innerHTML = items.map(function(g) {
         const safeId = escapeHtml(g.id);
         const safeTitle = escapeHtml(g.n);
-        const safePrice = escapeHtml(g.c);
+        const safePrice = escapeHtml(pobierzEfektywnaCeneTekst(g));
         const safeImg = g.i ? escapeHtml(g.i) : "STEM.png";
         return (
             '<div class="fav-item">' +
@@ -1223,15 +1362,15 @@ function wybierzTag(tag) {
 function sortujGry(lista, tryb) {
     const kopia = lista.slice();
     if (tryb === "price-asc") {
-        kopia.sort(function(a, b) { return parsujCene(a.c) - parsujCene(b.c); });
+        kopia.sort(function(a, b) { return parsujCene(pobierzEfektywnaCeneTekst(a)) - parsujCene(pobierzEfektywnaCeneTekst(b)); });
     } else if (tryb === "price-desc") {
-        kopia.sort(function(a, b) { return parsujCene(b.c) - parsujCene(a.c); });
+        kopia.sort(function(a, b) { return parsujCene(pobierzEfektywnaCeneTekst(b)) - parsujCene(pobierzEfektywnaCeneTekst(a)); });
     } else if (tryb === "free-first") {
         kopia.sort(function(a, b) {
-            const fa = parsujCene(a.c) === 0 ? 0 : 1;
-            const fb = parsujCene(b.c) === 0 ? 0 : 1;
+            const fa = parsujCene(pobierzEfektywnaCeneTekst(a)) === 0 ? 0 : 1;
+            const fb = parsujCene(pobierzEfektywnaCeneTekst(b)) === 0 ? 0 : 1;
             if (fa !== fb) return fa - fb;
-            return parsujCene(a.c) - parsujCene(b.c);
+            return parsujCene(pobierzEfektywnaCeneTekst(a)) - parsujCene(pobierzEfektywnaCeneTekst(b));
         });
     } else if (tryb === "name-asc") {
         kopia.sort(function(a, b) { return String(a.n || "").localeCompare(String(b.n || ""), "pl"); });
@@ -1248,7 +1387,7 @@ function pokazGry(l) {
         var x = l[k];
         var isFav = favSet.has(String(x.id));
         var img = x.i ? '<img src="' + x.i + '" alt="' + escapeHtml(x.n) + '" onclick="otworzGre(' + x.id + ')">' : "";
-        h += '<div class="game-card">' + img + '<div class="card-body"><div><div class="card-title-row"><h4>' + escapeHtml(x.n) + '</h4><button type="button" class="heart-btn' + (isFav ? ' active' : '') + '" onclick="przelaczUlubione(' + x.id + ', event)" title="' + (isFav ? 'Usuń z ulubionych' : 'Dodaj do ulubionych') + '" aria-label="Ulubione">♥</button></div><div class="genre-tag">' + escapeHtml(x.g) + '</div></div><div class="price-action"><span class="price-tag">' + escapeHtml(x.c) + '</span><a href="steam://store/' + x.id + '" class="steam-btn">Kup na Steam</a></div></div></div>';
+        h += '<div class="game-card">' + img + '<div class="card-body"><div><div class="card-title-row"><h4>' + escapeHtml(x.n) + '</h4><button type="button" class="heart-btn' + (isFav ? ' active' : '') + '" onclick="przelaczUlubione(' + x.id + ', event)" title="' + (isFav ? 'Usuń z ulubionych' : 'Dodaj do ulubionych') + '" aria-label="Ulubione">♥</button></div><div class="genre-tag">' + escapeHtml(x.g) + '</div></div><div class="price-action">' + renderujCeneHTML(x, false) + '<a href="steam://store/' + x.id + '" class="steam-btn">Kup na Steam</a></div></div></div>';
     }
     document.getElementById("listaGier").innerHTML = h;
 }
@@ -1346,7 +1485,7 @@ function otworzGre(id) {
     document.getElementById("mImg").src = g.i || "";
     document.getElementById("mTitle").innerText = g.n || "";
     document.getElementById("mDesc").innerText = g.d || "";
-    document.getElementById("mPrice").innerText = g.c || "";
+    document.getElementById("mPriceWrap").innerHTML = renderujCeneHTML(g, true);
     document.getElementById("mLink").href = "steam://store/" + g.id;
     document.getElementById("mWebLink").href = "https://store.steampowered.com/app/" + encodeURIComponent(g.id) + "/";
     aktualizujPrzyciskUlubionychWModalu();
@@ -1413,8 +1552,10 @@ window.addEventListener("resize", sprawdzKomunikatTelefonu);
 
 aktualizujLicznikUlubionych();
 if (typeof gry !== "undefined") {
+    liveSteamPrices = wczytajCacheCenSteam();
     zbudujFiltryTagow(gry);
     odswiezKatalog(1);
+    pobierzAktualneCenySteam();
 }
 if (window.location.hash === "#ogloszenia") {
     przelaczSekcje("announcements");
