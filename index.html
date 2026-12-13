@@ -36,10 +36,17 @@ main{max-width:1100px;margin:35px auto;padding:0 20px}
 .clear-btn{background:transparent;color:#9e9eb3;border:1px solid #2b2b3d;padding:6px 14px;font-weight:bold;font-size:11px;cursor:pointer;white-space:nowrap}
 .clear-btn:hover{color:#fff;border-color:#fa1e4e}
 .pc-assistant-box{background:#12121a;border:1px solid #262636;border-left:4px solid #fa1e4e;padding:14px 16px;margin-bottom:14px}
+.pc-assistant-box.collapsed{padding:10px 14px}
 .pc-assistant-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.pc-assistant-box.collapsed .pc-assistant-top{margin-bottom:0}
+.pc-assistant-header-btn{background:transparent;border:none;color:inherit;text-align:left;cursor:pointer;display:flex;align-items:center;gap:10px;padding:0;flex:1 1 auto;min-width:0}
+.pc-chevron{color:#fa1e4e;font-size:12px;font-weight:900;transition:transform .2s ease;display:inline-block;flex-shrink:0}
+.pc-assistant-box.collapsed .pc-chevron{transform:rotate(-90deg)}
 .pc-assistant-title{color:#fff;font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.8px}
 .pc-assistant-sub{color:#9e9eb3;font-size:12px;margin-top:2px}
-.pc-fit-btn{background:#09090d;color:#e4e4eb;border:1px solid #2b2b3d;padding:7px 12px;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;cursor:pointer;transition:.15s}
+.pc-assistant-body{display:block;margin-top:12px}
+.pc-assistant-box.collapsed .pc-assistant-body{display:none}
+.pc-fit-btn{background:#09090d;color:#e4e4eb;border:1px solid #2b2b3d;padding:7px 12px;font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.5px;cursor:pointer;transition:.15s;flex-shrink:0}
 .pc-fit-btn:hover{border-color:#fa1e4e;color:#fff}
 .pc-fit-btn.active{background:rgba(250,30,78,.22);border-color:#fa1e4e;color:#ff85a1}
 .pc-controls-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
@@ -250,14 +257,18 @@ textarea.login-input{min-height:105px;resize:vertical}
 <button class="clear-btn" onclick="wyczysc()">Wyczyść</button>
 </div>
 
-<div class="pc-assistant-box">
+<div id="pcAssistantBox" class="pc-assistant-box collapsed">
 <div class="pc-assistant-top">
+<button type="button" class="pc-assistant-header-btn" onclick="przelaczPanelPc()" aria-expanded="false" id="btnTogglePcPanel">
+<span class="pc-chevron" aria-hidden="true">▼</span>
 <div>
 <div class="pc-assistant-title">Dopasowanie pod Twój komputer i miejsce na dysku</div>
-<div id="pcFitSummary" class="pc-assistant-sub">Wskaż parametry PC, aby sprawdzić które gry pójdą i zmieszczą się na dysku.</div>
+<div id="pcFitSummary" class="pc-assistant-sub">Kliknij pasek, aby rozwinąć filtry PC, RAM i dysku.</div>
 </div>
+</button>
 <button type="button" id="btnOnlyPcFit" class="pc-fit-btn" onclick="przelaczTylkoPasujacePc()">Tylko pasujące do PC</button>
 </div>
+<div id="pcAssistantBody" class="pc-assistant-body">
 <div class="pc-controls-grid">
 <div class="pc-field">
 <label for="pcTierSelect">Wydajność PC</label>
@@ -288,6 +299,7 @@ textarea.login-input{min-height:105px;resize:vertical}
 <option value="120">Do 120 GB wolnego</option>
 <option value="200">200+ GB wolnego</option>
 </select>
+</div>
 </div>
 </div>
 </div>
@@ -561,7 +573,8 @@ let ustawieniaPc = {
     tier: "any",
     ram: 0,
     disk: 0,
-    onlyFit: false
+    onlyFit: false,
+    expanded: false
 };
 
 let aktywnyTag = "ALL";
@@ -680,16 +693,35 @@ function ocenDopasowaniePc(game) {
     };
 }
 
+function ustawStanPaneluPc(rozwin) {
+    ustawieniaPc.expanded = Boolean(rozwin);
+    const box = document.getElementById("pcAssistantBox");
+    const btn = document.getElementById("btnTogglePcPanel");
+    if (box) box.classList.toggle("collapsed", !ustawieniaPc.expanded);
+    if (btn) btn.setAttribute("aria-expanded", ustawieniaPc.expanded ? "true" : "false");
+    try {
+        localStorage.setItem(PC_PREFS_KEY, JSON.stringify(ustawieniaPc));
+    } catch (e) {}
+    aktualizujPodsumowaniePc();
+}
+
+function przelaczPanelPc() {
+    ustawStanPaneluPc(!ustawieniaPc.expanded);
+}
+
 function wczytajUstawieniaPc() {
+    let parsed = null;
     try {
         const raw = localStorage.getItem(PC_PREFS_KEY);
         if (raw) {
             const p = JSON.parse(raw);
             if (p && typeof p === "object") {
+                parsed = p;
                 ustawieniaPc.tier = ["any", "low", "mid", "high"].indexOf(p.tier) > -1 ? p.tier : "any";
                 ustawieniaPc.ram = Number(p.ram) || 0;
                 ustawieniaPc.disk = Number(p.disk) || 0;
                 ustawieniaPc.onlyFit = Boolean(p.onlyFit);
+                ustawieniaPc.expanded = Boolean(p.expanded);
             }
         }
     } catch (e) {}
@@ -698,6 +730,9 @@ function wczytajUstawieniaPc() {
     document.getElementById("pcRamSelect").value = String(ustawieniaPc.ram);
     document.getElementById("pcDiskSelect").value = String(ustawieniaPc.disk);
     document.getElementById("btnOnlyPcFit").classList.toggle("active", ustawieniaPc.onlyFit);
+
+    const hasFilter = ustawieniaPc.tier !== "any" || ustawieniaPc.ram > 0 || ustawieniaPc.disk > 0;
+    ustawStanPaneluPc(Boolean(parsed && parsed.expanded) || hasFilter);
 }
 
 function zapiszUstawieniaPc() {
@@ -714,10 +749,14 @@ function zapiszUstawieniaPc() {
 function przelaczTylkoPasujacePc() {
     ustawieniaPc.onlyFit = !ustawieniaPc.onlyFit;
     document.getElementById("btnOnlyPcFit").classList.toggle("active", ustawieniaPc.onlyFit);
-    try {
-        localStorage.setItem(PC_PREFS_KEY, JSON.stringify(ustawieniaPc));
-    } catch (e) {}
-    aktualizujPodsumowaniePc();
+    if (ustawieniaPc.onlyFit && !ustawieniaPc.expanded) {
+        ustawStanPaneluPc(true);
+    } else {
+        try {
+            localStorage.setItem(PC_PREFS_KEY, JSON.stringify(ustawieniaPc));
+        } catch (e) {}
+        aktualizujPodsumowaniePc();
+    }
     odswiezKatalog(1);
 }
 
@@ -726,7 +765,9 @@ function aktualizujPodsumowaniePc() {
     if (!sub || typeof gry === "undefined") return;
     const hasFilter = ustawieniaPc.tier !== "any" || ustawieniaPc.ram > 0 || ustawieniaPc.disk > 0;
     if (!hasFilter) {
-        sub.innerText = "Wskaż parametry PC, aby sprawdzić które gry pójdą i zmieszczą się na dysku.";
+        sub.innerText = ustawieniaPc.expanded
+            ? "Wskaż parametry PC, aby sprawdzić które gry pójdą i zmieszczą się na dysku."
+            : "Kliknij pasek, aby rozwinąć filtry PC, RAM i dysku.";
         return;
     }
     const matching = gry.filter(function(g) { return ocenDopasowaniePc(g).fits; }).length;
@@ -2119,7 +2160,7 @@ function szukajGry() { odswiezKatalog(1); }
 function wyczysc() {
     document.getElementById("searchBox").value = "";
     document.getElementById("sortSelect").value = "default";
-    ustawieniaPc = { tier: "any", ram: 0, disk: 0, onlyFit: false };
+    ustawieniaPc = { tier: "any", ram: 0, disk: 0, onlyFit: false, expanded: false };
     try { localStorage.removeItem(PC_PREFS_KEY); } catch (e) {}
     wczytajUstawieniaPc();
     aktywnyTag = "ALL";
