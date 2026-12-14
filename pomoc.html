@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" type="image/png" href="STEM.png">
 <link rel="shortcut icon" type="image/png" href="STEM.png">
-<title>Pomoc - STEM GX Edition</title>
+<title>Pomoc - STEM - GX Edition</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:"Segoe UI",Arial,sans-serif}
 body{background:radial-gradient(circle at top center,#1b1024 0%,#09090d 75%);color:#e4e4eb;min-height:100vh}
@@ -15,82 +15,55 @@ header{background:#0d0d12;padding:10px 2.5%;display:flex;align-items:center;just
 .logo img{height:38px;width:auto;display:block}
 .logo-text{color:#fff;font-size:22px;font-weight:900;letter-spacing:2.5px}
 nav{display:flex;align-items:center;flex-wrap:nowrap;gap:14px;min-width:0}
-nav a{color:#9e9eb3;text-decoration:none;font-weight:800;font-size:12px;letter-spacing:.8px;white-space:nowrap}
+nav a{color:#9e9eb3;text-decoration:none;font-weight:800;font-size:12px;letter-spacing:.8px;white-space:nowrap;cursor:pointer}
 nav a.active,nav a:hover{color:#fa1e4e}
+nav a.nav-star{color:#1b1829;font-weight:700;letter-spacing:1.2px;transition:.2s}
+nav a.nav-star:hover{color:#5a4358}
 .header-right{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin-left:auto;flex-shrink:0}
 a.install-btn{background:#fa1e4e;color:#fff;text-decoration:none;padding:8px 12px;font-size:11px;font-weight:800;text-transform:uppercase;white-space:nowrap;flex-shrink:0}
-.login-btn{background:transparent;color:#fff;border:1px solid #fa1e4e;padding:8px 12px;font-size:11px;font-weight:800;text-transform:uppercase;cursor:pointer;white-space:nowrap;flex-shrink:0}
-.login-btn:hover{background:rgba(250,30,78,.2)}
-.user-badge{display:none;align-items:center;gap:8px;background:#14141d;border:1px solid #2b2b3d;border-left:3px solid #fa1e4e;padding:4px 10px;font-size:12px;white-space:nowrap;flex-shrink:0}
-.user-avatar{width:26px;height:26px;border-radius:50%;object-fit:cover;border:1px solid #fa1e4e;cursor:pointer;background:#09090d}
-.user-badge a,.user-badge span.user-nick{color:#fff;font-weight:bold;text-decoration:none;cursor:pointer}
-.logout-btn{background:transparent;border:none;color:#9e9eb3;font-size:11px;text-transform:uppercase;cursor:pointer;font-weight:bold;flex-shrink:0}
-.logout-btn:hover{color:#fff}
-
-.bell-btn{display:none;position:relative;background:#14141d;border:1px solid #2b2b3d;color:#fff;width:36px;height:36px;border-radius:4px;align-items:center;justify-content:center;cursor:pointer;font-size:16px;flex-shrink:0;transition:.15s}
-.bell-btn:hover{border-color:#fa1e4e;box-shadow:0 0 12px rgba(250,30,78,.35)}
-.bell-count{position:absolute;top:-6px;right:-6px;background:#fa1e4e;color:#fff;font-size:10px;font-weight:900;min-width:18px;height:18px;padding:0 4px;border-radius:999px;display:none;align-items:center;justify-content:center;box-shadow:0 0 10px rgba(250,30,78,.65)}
-.bell-count.has-items{display:inline-flex}
-
-.side-bell-fab{display:none;position:fixed;right:24px;bottom:24px;background:#12121a;border:1px solid #fa1e4e;color:#fff;padding:12px 16px;border-radius:999px;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.6px;cursor:pointer;z-index:500;box-shadow:0 6px 24px rgba(250,30,78,.45);align-items:center;gap:8px;transition:.2s}
-.side-bell-fab:hover{transform:translateY(-2px);background:#1b1224}
-.side-bell-badge{background:#fa1e4e;color:#fff;font-size:11px;font-weight:900;padding:2px 7px;border-radius:999px;display:none}
-.side-bell-badge.has-items{display:inline-block}
-
-main{max-width:1050px;margin:35px auto;padding:0 20px}
-.top-row{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-bottom:24px}
-h1{font-size:28px;color:#fff;margin-bottom:8px}
-.lead{color:#9e9eb3;font-size:15px}
-h2{font-size:14px;letter-spacing:2px;margin-bottom:16px;color:#fff;text-transform:uppercase;border-left:3px solid #fa1e4e;padding-left:10px}
-
-.faq-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;margin-bottom:32px}
-.box{background:#12121a;border:1px solid #262636;padding:20px}
-.box h3{color:#fff;margin-bottom:8px;font-size:17px}
-.box p{color:#b8b8cc;font-size:14px;line-height:1.6}
-
-.panel{background:#12121a;border:1px solid #262636;padding:22px;margin-bottom:26px}
-.form-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
-.input{width:100%;background:#09090d;border:1px solid #2b2b3d;color:#fff;padding:11px 14px;margin-bottom:12px;font-size:14px;outline:none}
-.input:focus{border-color:#fa1e4e}
-textarea.input{min-height:105px;resize:vertical}
-select.input{cursor:pointer}
-.btn{background:#fa1e4e;color:#fff;border:none;padding:10px 18px;font-size:12px;font-weight:800;text-transform:uppercase;cursor:pointer;letter-spacing:.6px}
-.btn:hover{background:#ff3864}
-.btn:disabled{opacity:.5;cursor:not-allowed}
-.btn-ghost{background:transparent;color:#fff;border:1px solid #fa1e4e;padding:9px 15px;font-size:12px;font-weight:800;text-transform:uppercase;cursor:pointer}
-.btn-ghost:hover{background:rgba(250,30,78,.2)}
-.del-btn{background:transparent;border:1px solid #3a3a52;color:#b8b8cc;padding:5px 10px;font-size:11px;font-weight:700;text-transform:uppercase;cursor:pointer}
-.del-btn:hover{border-color:#fa1e4e;color:#ff85a1}
-.notice{background:#14141d;border:1px solid #2b2b3d;border-left:3px solid #fa1e4e;padding:14px 16px;color:#c4c4d4;font-size:13px;line-height:1.5;margin-bottom:16px}
-
-.tickets-list{display:flex;flex-direction:column;gap:14px}
-.ticket-card{background:#09090d;border:1px solid #262636;padding:18px;transition:.2s}
-.ticket-card.unread{border-color:#fa1e4e;box-shadow:0 0 18px rgba(250,30,78,.18)}
-.ticket-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:10px}
-.ticket-author{display:flex;align-items:center;gap:10px}
-.ticket-author img{width:30px;height:30px;border-radius:50%;object-fit:cover;border:1px solid #fa1e4e;background:#12121a}
-.ticket-author-name{color:#fff;font-weight:700;font-size:13px}
-.ticket-meta{color:#9e9eb3;font-size:12px}
-.pill-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.tag-pill{background:rgba(250,30,78,.16);border:1px solid rgba(250,30,78,.45);color:#ff85a1;font-size:10px;font-weight:800;padding:3px 9px;text-transform:uppercase}
-.status-pill{font-size:10px;font-weight:800;padding:3px 9px;text-transform:uppercase;border:1px solid #3a3a52;color:#d2d2e0;background:#14141d}
-.status-pill.open{border-color:#fa1e4e;color:#ff85a1;background:rgba(250,30,78,.15)}
-.status-pill.answered{border-color:#2ecc71;color:#7ef2ad;background:rgba(46,204,113,.12)}
-.ticket-subject{color:#fff;font-size:17px;margin-bottom:8px}
-.ticket-msg{color:#d2d2e0;font-size:14px;line-height:1.6;white-space:pre-line;margin-bottom:12px}
-.reply-box{background:#12121a;border-left:3px solid #2ecc71;padding:12px 14px;margin-top:10px}
-.reply-head{color:#7ef2ad;font-size:12px;font-weight:800;margin-bottom:5px}
-.reply-text{color:#dcdce8;font-size:13px;line-height:1.55;white-space:pre-line}
-.staff-reply-form{background:#12121a;border:1px solid #262636;padding:14px;margin-top:12px}
-.staff-reply-form label{display:block;color:#9e9eb3;font-size:11px;font-weight:800;text-transform:uppercase;margin-bottom:6px}
-.staff-actions{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
-.staff-actions select.input{width:auto;min-width:170px;margin-bottom:0;padding:9px 12px;font-size:12px}
-
-.modal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(5,5,10,.88);z-index:999;justify-content:center;align-items:center;padding:20px}
-.modal-box{background:#12121a;border:1px solid #fa1e4e;max-width:430px;width:100%;box-shadow:0 0 35px rgba(250,30,78,.5);position:relative;overflow:hidden}
-.close-btn{position:absolute;top:12px;right:12px;background:#0d0d12;color:#fff;border:1px solid #fa1e4e;width:34px;height:34px;font-size:18px;font-weight:bold;cursor:pointer;z-index:10}
-.modal-body{padding:24px}
-.modal-body h3{color:#fff;font-size:21px;margin-bottom:12px}
+a.install-btn:hover{background:#ff3864}
+.clear-btn{background:transparent;color:#9e9eb3;border:1px solid #2b2b3d;padding:7px 14px;font-weight:800;font-size:11px;text-transform:uppercase;cursor:pointer;white-space:nowrap;transition:.15s}
+.clear-btn:hover{color:#fff;border-color:#fa1e4e}
+main{max-width:1000px;margin:35px auto 50px;padding:0 20px}
+.page-header{margin-bottom:22px}
+h1{font-size:24px;color:#fff;letter-spacing:1.5px;text-transform:uppercase;border-left:4px solid #fa1e4e;padding-left:14px;margin-bottom:8px}
+.page-sub{color:#9e9eb3;font-size:14px;line-height:1.55}
+.faq-controls-card{background:#12121a;border:1px solid #262636;padding:16px;margin-bottom:22px;display:flex;flex-direction:column;gap:14px}
+.faq-search-row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.faq-search-box{flex:1 1 240px;background:#09090d;border:1px solid #2b2b3d;border-left:4px solid #fa1e4e;padding:10px 14px;display:flex;align-items:center}
+.faq-search-box input{width:100%;background:transparent;border:none;color:#fff;font-size:14px;outline:none}
+.faq-actions-row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.filter-chips{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.chip-btn{background:#09090d;color:#9e9eb3;border:1px solid #2b2b3d;padding:6px 12px;font-size:11px;font-weight:700;text-transform:uppercase;cursor:pointer;transition:.15s}
+.chip-btn:hover{color:#fff;border-color:#fa1e4e}
+.chip-btn.active{background:rgba(250,30,78,.2);color:#fff;border-color:#fa1e4e}
+.bulk-btns{display:flex;gap:8px;flex-wrap:wrap}
+.faq-status-bar{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:14px;color:#9e9eb3;font-size:12px}
+.accordion-list{display:flex;flex-direction:column;gap:12px}
+.faq-item{background:#12121a;border:1px solid #262636;transition:border-color .2s}
+.faq-item:hover,.faq-item.open{border-color:#fa1e4e}
+.faq-trigger{width:100%;background:transparent;border:none;color:#fff;padding:16px 18px;display:flex;align-items:center;justify-content:space-between;gap:14px;cursor:pointer;text-align:left}
+.faq-trigger-left{display:flex;align-items:center;gap:12px;min-width:0;flex:1}
+.faq-cat-badge{background:rgba(250,30,78,.16);border:1px solid rgba(250,30,78,.45);color:#ff85a1;font-size:10px;font-weight:800;padding:3px 8px;text-transform:uppercase;letter-spacing:.6px;flex-shrink:0}
+.faq-question{font-size:15px;font-weight:800;line-height:1.4;color:#fff}
+.faq-chevron{color:#fa1e4e;font-size:13px;font-weight:900;flex-shrink:0;transition:transform .2s ease}
+.faq-item.open .faq-chevron{transform:rotate(180deg)}
+.faq-panel{display:none;padding:0 18px 18px;border-top:1px solid #222230;color:#c4c4d4;font-size:14px;line-height:1.65}
+.faq-item.open .faq-panel{display:block;padding-top:14px}
+.faq-panel p{margin-bottom:10px}
+.faq-panel p:last-child{margin-bottom:0}
+.faq-panel ul{margin:8px 0 10px 20px}
+.faq-panel li{margin-bottom:6px}
+.faq-panel code{background:#09090d;border:1px solid #2b2b3d;color:#ff85a1;padding:2px 6px;border-radius:3px;font-size:12px}
+.faq-tip{background:rgba(250,30,78,.09);border-left:3px solid #fa1e4e;padding:10px 12px;color:#ffd0db;font-size:13px;margin-top:10px}
+.empty-faq{display:none;background:#12121a;border:1px solid #fa1e4e;padding:24px;text-align:center;margin-top:16px}
+.empty-faq p{color:#c4c4d4;margin-bottom:14px;font-size:14px}
+.help-footer-box{margin-top:28px;background:#12121a;border:1px solid #262636;border-left:4px solid #fa1e4e;padding:18px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.help-footer-box h3{color:#fff;font-size:15px;margin-bottom:4px}
+.help-footer-box p{color:#9e9eb3;font-size:13px}
+.btn-group{display:flex;gap:10px;flex-wrap:wrap}
+a.steam-btn{background:#fa1e4e;color:#fff;text-decoration:none;padding:9px 15px;font-weight:800;text-transform:uppercase;font-size:11px;display:inline-flex;align-items:center}
+a.steam-btn:hover{background:#ff3864}
 </style>
 </head>
 <body>
@@ -103,116 +76,146 @@ select.input{cursor:pointer}
 <a href="spolecznosc.html">SPOŁECZNOŚĆ</a>
 <a href="informacje.html">INFORMACJE</a>
 <a href="pomoc.html" class="active">POMOC</a>
+<a href="index.html#star" class="nav-star">STAR</a>
 </nav>
 </div>
 <div class="header-right">
-<button type="button" id="btnHeaderBell" class="bell-btn" onclick="otworzPanelZgloszen()" title="Zgłoszenia użytkowników">
-🔔
-<span id="headerBellCount" class="bell-count">0</span>
-</button>
-<button type="button" id="btnOpenLogin" class="login-btn" onclick="otworzLogin()">Zaloguj</button>
-<div id="userBadge" class="user-badge">
-<img id="userAvatarImg" class="user-avatar" src="STEM.png" alt="Avatar">
-<span id="userNickText" class="user-nick"></span>
-<a id="userNickLink" href="https://steamcommunity.com" target="_blank" style="display:none"></a>
-<button type="button" class="logout-btn" onclick="wyloguj()">[Wyloguj]</button>
-</div>
 <a href="https://store.steampowered.com/about/" target="_blank" class="install-btn">⬇ Pobierz Steam</a>
 </div>
 </header>
 
-<button type="button" id="sideBellFab" class="side-bell-fab" onclick="otworzPanelZgloszen()" title="Zgłoszenia użytkowników">
-<span>🔔 Zgłoszenia</span>
-<span id="sideBellCount" class="side-bell-badge">0</span>
-</button>
-
 <main>
-<div class="top-row">
+<div class="page-header">
+<h1>Centrum pomocy i FAQ</h1>
+<p class="page-sub">Wyszukaj problem lub wybierz kategorię, aby rozwinąć odpowiedź dotyczącą sklepu STEM, klienta Steam, dopasowania PC oraz ogłoszeń.</p>
+</div>
+
+<section class="faq-controls-card" aria-label="Wyszukiwanie i filtrowanie pytań">
+<div class="faq-search-row">
+<div class="faq-search-box">
+<input type="text" id="faqSearchInput" oninput="filtrujFaq()" placeholder="Wpisz hasło, np. steam, ram, dysk, ogłoszenie, ulubione, cena...">
+</div>
+<button type="button" class="clear-btn" onclick="wyczyscFaq()">Wyczyść</button>
+</div>
+
+<div class="faq-actions-row">
+<div id="faqCategoryChips" class="filter-chips">
+<button type="button" class="chip-btn active" data-cat="ALL" onclick="wybierzKategorieFaq('ALL')">Wszystkie</button>
+<button type="button" class="chip-btn" data-cat="STEAM" onclick="wybierzKategorieFaq('STEAM')">Steam</button>
+<button type="button" class="chip-btn" data-cat="KOMPUTER" onclick="wybierzKategorieFaq('KOMPUTER')">PC i dysk</button>
+<button type="button" class="chip-btn" data-cat="KONTO" onclick="wybierzKategorieFaq('KONTO')">Konto i ulubione</button>
+<button type="button" class="chip-btn" data-cat="OGŁOSZENIA" onclick="wybierzKategorieFaq('OGŁOSZENIA')">Ogłoszenia</button>
+</div>
+
+<div class="bulk-btns">
+<button type="button" class="clear-btn" onclick="ustawWszystkieFaq(true)">Rozwiń wszystko</button>
+<button type="button" class="clear-btn" onclick="ustawWszystkieFaq(false)">Zwiń wszystko</button>
+</div>
+</div>
+</section>
+
+<div class="faq-status-bar">
+<span id="faqCountLabel">Wyświetlanie pytań...</span>
+<span>Kliknij pytanie, aby rozwinąć lub zwinąć odpowiedź</span>
+</div>
+
+<div id="faqAccordion" class="accordion-list"></div>
+
+<div id="faqEmptyBox" class="empty-faq">
+<p>Nie znaleziono odpowiedzi pasującej do wpisanego hasła lub wybranej kategorii.</p>
+<button type="button" class="clear-btn" onclick="wyczyscFaq()">Pokaż wszystkie pytania</button>
+</div>
+
+<div class="help-footer-box">
 <div>
-<h1>Pomoc i zgłoszenia</h1>
-<p class="lead">Najczęstsze pytania oraz formularz kontaktu z obsługą STEM.</p>
+<h3>Nadal potrzebujesz wsparcia?</h3>
+<p>Sprawdź aktualne komunikaty na tablicy ogłoszeń lub pobierz oficjalnego klienta Steam.</p>
+</div>
+<div class="btn-group">
+<a href="index.html#ogloszenia" class="clear-btn" style="text-decoration:none;display:inline-flex;align-items:center">Ogłoszenia</a>
+<a href="https://store.steampowered.com/about/" target="_blank" class="steam-btn">Pobierz Steam</a>
 </div>
 </div>
-
-<div class="faq-grid">
-<div class="box">
-<h3>Link steam:// nie działa</h3>
-<p>Linki w katalogu otwierają klienta Steam na komputerze. Jeśli Steam nie jest zainstalowany lub przeglądarka blokuje aplikacje zewnętrzne, skorzystaj z przycisku „Pobierz Steam” lub „Strona Steam”.</p>
-</div>
-<div class="box">
-<h3>Konto i avatar</h3>
-<p>Konto chronione jest hasłem w Supabase. Po zalogowaniu w sekcji sklepu lub społeczności możesz wejść w [Profil] i zmienić swój avatar.</p>
-</div>
-<div class="box">
-<h3>Ogłoszenia i uprawnienia</h3>
-<p>Nowe ogłoszenia na tablicy mogą dodawać tylko konta z nadanymi uprawnieniami wydawcy.</p>
-</div>
-</div>
-
-<section class="panel">
-<h2>Wyślij zgłoszenie</h2>
-<div id="ticketAuthNotice" class="notice" style="display:none">
-Aby wysłać zgłoszenie i śledzić odpowiedź obsługi, zaloguj się na swoje konto STEM.
-<div style="margin-top:10px">
-<button type="button" class="btn" onclick="otworzLogin()">Zaloguj się</button>
-</div>
-</div>
-
-<div id="ticketFormWrap">
-<div class="form-grid">
-<input type="text" id="ticketSubject" class="input" placeholder="Temat zgłoszenia (np. Błąd w katalogu, Pytanie)..." maxlength="120">
-<select id="ticketCategory" class="input">
-<option value="BŁĄD NA STRONIE">Błąd na stronie</option>
-<option value="KATALOG GIER">Katalog gier</option>
-<option value="KONTO I PROFIL">Konto i profil</option>
-<option value="OGÓLNE">Ogólne</option>
-</select>
-</div>
-<textarea id="ticketMessage" class="input" placeholder="Opisz dokładnie problem lub pytanie..." maxlength="2500"></textarea>
-<button type="button" id="btnSendTicket" class="btn" onclick="wyslijZgloszenie()">Wyślij zgłoszenie</button>
-</div>
-</section>
-
-<section id="ticketsSection" class="panel">
-<div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px">
-<h2 id="ticketsHeading" style="margin-bottom:0">Twoje zgłoszenia</h2>
-<button type="button" class="btn-ghost" onclick="pobierzZgloszenia()">Odśwież</button>
-</div>
-<div id="ticketsList" class="tickets-list">
-<div class="notice" style="margin-bottom:0">Zaloguj się, aby zobaczyć swoje zgłoszenia.</div>
-</div>
-</section>
 </main>
 
-<div id="loginModal" class="modal" onclick="if(event.target.id==='loginModal') zamknijLogin()">
-<div class="modal-box">
-<button type="button" class="close-btn" onclick="zamknijLogin()">✕</button>
-<div class="modal-body">
-<h3>Zaloguj do STEM</h3>
-<p style="color:#9e9eb3;font-size:13px;margin-bottom:14px">Wpisz e-mail i hasło konta STEM.</p>
-<input type="email" id="inEmail" class="input" placeholder="Twój adres e-mail">
-<input type="password" id="inPass" class="input" placeholder="Hasło (min. 6 znaków)">
-<button type="button" id="btnLoginSubmit" class="btn" style="width:100%;padding:12px" onclick="zaloguj()">Zaloguj się</button>
-</div>
-</div>
-</div>
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
 <script>
-const SUPABASE_URL = "https://sfgfcthtrvftygmcltai.supabase.co";
-const SUPABASE_ANON_KEY = "sb_publishable_G0SGNyIzi2mBmPpzlW35bQ_rFVEMp1q";
-let sb = null;
-try {
-    if (window.supabase && typeof window.supabase.createClient === "function") {
-        sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+const FAQ_ITEMS = [
+    {
+        id: "steam-link",
+        cat: "STEAM",
+        q: "Link „Kup na Steam” nie otwiera aplikacji — co zrobić?",
+        tags: "steam aplikacja protokół kup na steam przeglądarka",
+        a: [
+            "<p>Przycisk <strong>Kup na Steam</strong> korzysta z protokołu <code>steam://store/ID</code>, który uruchamia zainstalowanego klienta Steam na komputerze.</p>",
+            "<ul><li>Upewnij się, że klient Steam jest zainstalowany i uruchomiony w tle.</li><li>Jeśli przeglądarka zapyta o zezwolenie na otwarcie linku zewnętrznego, zatwierdź ten wybór.</li><li>W oknie szczegółów gry możesz też kliknąć <strong>Strona Steam</strong>, aby otworzyć kartę gry w przeglądarce.</li></ul>",
+            "<div class=\"faq-tip\">Wskazówka: Jeśli nie masz jeszcze aplikacji Steam na PC, użyj przycisku <strong>⬇ Pobierz Steam</strong> w prawym górnym rogu.</div>"
+        ]
+    },
+    {
+        id: "pc-ram-disk",
+        cat: "KOMPUTER",
+        q: "Jak sprawdzić ile mam RAM i wolnego miejsca na dysku?",
+        tags: "ram dysk gb komputer wymagania dopasowanie pc",
+        a: [
+            "<p>W systemie Windows możesz szybko sprawdzić parametry komputera bez instalowania dodatkowych programów:</p>",
+            "<ul><li><strong>Pamięć RAM:</strong> naciśnij <code>Ctrl + Shift + Esc</code>, aby otworzyć Menedżer zadań, przejdź do zakładki <strong>Wydajność</strong> i kliknij <strong>Pamięć</strong>.</li><li><strong>Wolne miejsce na dysku:</strong> otwórz <strong>Ten komputer</strong> (<code>Win + E</code>) i sprawdź ilość wolnego miejsca na dysku, na którym instalujesz gry.</li></ul>",
+            "<p>Następnie wpisz swoje parametry w zwijanym panelu <strong>Dopasowanie pod Twój komputer i miejsce na dysku</strong> w zakładce Sklep, aby szybko zobaczyć, które gry pasują.</p>"
+        ]
+    },
+    {
+        id: "ceny-na-zywo",
+        cat: "STEAM",
+        q: "Skąd biorą się ceny i promocje wyświetlane w katalogu?",
+        tags: "cena promocja zniżka darmowe pln steam",
+        a: [
+            "<p>Katalog łączy dane z lokalnej listy gier z aktualnymi informacjami cenowymi dla regionu PL (w miarę dostępności połączenia i pamięci podręcznej przeglądarki).</p>",
+            "<p>Gdy gra jest objęta zniżką, obok aktualnej ceny pojawia się plakietka procentowa oraz przekreślona cena wcześniejsza. W przypadku chwilowego braku połączenia z zewnętrznym zapytaniem widoczna jest cena zapasowa zapisana w katalogu.</p>"
+        ]
+    },
+    {
+        id: "ulubione-zapis",
+        cat: "KONTO",
+        q: "Gdzie zapisują się moje ulubione gry i czy mogę je przejrzeć?",
+        tags: "ulubione serduszko profil lista gier",
+        a: [
+            "<p>Kliknięcie ikony serduszka <strong>♥</strong> na karcie gry lub w oknie jej szczegółów dodaje tytuł do listy ulubionych.</p>",
+            "<ul><li>W sklepie możesz włączyć filtr <strong>Tylko ulubione</strong>, aby wyświetlić tylko zapisane gry.</li><li>Po zalogowaniu kliknij <strong>[Profil]</strong> i przejdź do zakładki <strong>Ulubione</strong>, aby szybko otworzyć kartę gry lub usunąć ją z listy.</li></ul>"
+        ]
+    },
+    {
+        id: "ogloszenia-uprawnienia",
+        cat: "OGŁOSZENIA",
+        q: "Dlaczego nie mogę dodać nowego ogłoszenia?",
+        tags: "ogłoszenia publikacja uprawnienia supabase autor",
+        a: [
+            "<p>Publikowanie wpisów w portalu ogłoszeniowym jest ograniczone do kont posiadających uprawnienia wydawcy w bazie Supabase (tabela <code>announcement_publishers</code>).</p>",
+            "<p>Zwykłe zalogowane konto oraz goście mogą przeglądać ogłoszenia, filtrować je po tagach i wyszukiwarce oraz dodawać reakcje pod wpisami, natomiast przycisk dodawania ogłoszeń pojawia się wyłącznie dla uprawnionych użytkowników.</p>"
+        ]
+    },
+    {
+        id: "avatar-logowanie",
+        cat: "KONTO",
+        q: "Jak zmienić zdjęcie profilowe lub naprawić problem z logowaniem?",
+        tags: "avatar zdjęcie profilowe logowanie hasło konto supabase",
+        a: [
+            "<p>Logowanie i rejestracja działają za pomocą e-maila i hasła (minimum 6 znaków) w usłudze Supabase Auth.</p>",
+            "<ul><li>Jeśli po założeniu konta włączone jest potwierdzenie e-maila, najpierw kliknij link aktywacyjny w skrzynce pocztowej.</li><li>Aby zmienić zdjęcie profilowe, zaloguj się, kliknij <strong>[Profil]</strong>, wybierz plik graficzny (JPG, PNG lub WEBP do 2 MB) i kliknij <strong>Zapisz zdjęcie profilowe</strong>.</li><li>Jeśli połączenie jest blokowane, sprawdź sieć lub tymczasowo wyłącz VPN / blokery skryptów.</li></ul>"
+        ]
+    },
+    {
+        id: "gracze-online",
+        cat: "STEAM",
+        q: "Dlaczego liczba graczy online czasem pokazuje komunikat chwilowej niedostępności?",
+        tags: "gracze online licznik steam statystyki",
+        a: [
+            "<p>Po otwarciu szczegółów gry strona próbuje pobrać bieżącą liczbę graczy w grze z publicznego endpointu Steam.</p>",
+            "<p>Jeśli zewnętrzny serwer lub proxy chwilowo nie odpowiada albo przekroczy limit zapytań, wyświetlany jest komunikat o chwilowej niedostępności — pobrane wcześniej wyniki są krótko buforowane, aby ograniczyć liczbę zapytań.</p>"
+        ]
     }
-} catch (err) {
-    console.error("Błąd inicjalizacji Supabase:", err);
-}
+];
 
-let aktualnyUser = null;
-let maUprawnienia = false;
-let ostatnieZgloszenia = [];
+let aktywnaKategoriaFaq = "ALL";
+const otwarteIdSet = new Set(["steam-link"]);
 
 function escapeHtml(str) {
     return String(str || "")
@@ -223,360 +226,100 @@ function escapeHtml(str) {
         .replace(/'/g, "&#39;");
 }
 
-function otworzLogin() {
-    document.getElementById("loginModal").style.display = "flex";
+function wybierzKategorieFaq(cat) {
+    aktywnaKategoriaFaq = cat || "ALL";
+    document.querySelectorAll("#faqCategoryChips .chip-btn").forEach(function(btn) {
+        const bCat = btn.getAttribute("data-cat");
+        btn.classList.toggle("active", bCat === aktywnaKategoriaFaq);
+    });
+    renderujFaq();
 }
 
-function zamknijLogin() {
-    document.getElementById("loginModal").style.display = "none";
+function filtrujFaq() {
+    renderujFaq();
 }
 
-async function zaloguj() {
-    if (!sb) return alert("Brak połączenia z Supabase.");
-    const em = document.getElementById("inEmail").value.trim();
-    const pw = document.getElementById("inPass").value;
-    if (!em || !pw || pw.length < 6) {
-        return alert("Podaj poprawny adres e-mail oraz hasło.");
-    }
-    const btn = document.getElementById("btnLoginSubmit");
-    btn.disabled = true;
-    try {
-        const { error } = await sb.auth.signInWithPassword({ email: em, password: pw });
-        if (error) return alert("Nieprawidłowy e-mail lub hasło.");
-        zamknijLogin();
-        await sprawdzSesje();
-    } finally {
-        btn.disabled = false;
-    }
+function wyczyscFaq() {
+    document.getElementById("faqSearchInput").value = "";
+    aktywnaKategoriaFaq = "ALL";
+    document.querySelectorAll("#faqCategoryChips .chip-btn").forEach(function(btn) {
+        btn.classList.toggle("active", btn.getAttribute("data-cat") === "ALL");
+    });
+    renderujFaq();
 }
 
-async function wyloguj() {
-    if (sb) await sb.auth.signOut();
-    aktualnyUser = null;
-    maUprawnienia = false;
-    ostatnieZgloszenia = [];
-    await sprawdzSesje();
+function przelaczPytanieFaq(id) {
+    if (otwarteIdSet.has(id)) {
+        otwarteIdSet.delete(id);
+    } else {
+        otwarteIdSet.add(id);
+    }
+    renderujFaq();
 }
 
-function aktualizujDzwoneczek(lista) {
-    const headerBell = document.getElementById("btnHeaderBell");
-    const sideBell = document.getElementById("sideBellFab");
-    const headerCount = document.getElementById("headerBellCount");
-    const sideCount = document.getElementById("sideBellCount");
-
-    if (!aktualnyUser || !maUprawnienia) {
-        headerBell.style.display = "none";
-        sideBell.style.display = "none";
-        return;
-    }
-
-    headerBell.style.display = "inline-flex";
-    sideBell.style.display = "inline-flex";
-
-    const unread = (lista || []).filter(function(t) {
-        return !t.seen_by_staff || t.status === "NOWE";
-    }).length;
-
-    const text = String(unread);
-    headerCount.innerText = text;
-    sideCount.innerText = text;
-    headerCount.classList.toggle("has-items", unread > 0);
-    sideCount.classList.toggle("has-items", unread > 0);
-}
-
-async function otworzPanelZgloszen() {
-    const sec = document.getElementById("ticketsSection");
-    if (sec) {
-        sec.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
-    if (!sb || !aktualnyUser || !maUprawnienia) return;
-
-    const unreadIds = ostatnieZgloszenia
-        .filter(function(t) { return !t.seen_by_staff; })
-        .map(function(t) { return t.id; });
-
-    if (unreadIds.length > 0) {
-        await sb
-            .from("help_tickets")
-            .update({ seen_by_staff: true })
-            .in("id", unreadIds);
-        await pobierzZgloszenia();
-    }
-}
-
-async function sprawdzUprawnienia() {
-    maUprawnienia = false;
-    if (!sb || !aktualnyUser) {
-        aktualizujDzwoneczek([]);
-        return;
-    }
-    try {
-        const { data, error } = await sb
-            .from("announcement_publishers")
-            .select("user_id")
-            .eq("user_id", aktualnyUser.id)
-            .maybeSingle();
-        if (!error && data) {
-            maUprawnienia = true;
-        }
-    } catch (e) {
-        console.error("Błąd sprawdzania uprawnień:", e);
-    }
-    aktualizujDzwoneczek(ostatnieZgloszenia);
-}
-
-async function sprawdzSesje() {
-    const authNotice = document.getElementById("ticketAuthNotice");
-    const formWrap = document.getElementById("ticketFormWrap");
-    const heading = document.getElementById("ticketsHeading");
-
-    if (!sb) {
-        aktualizujDzwoneczek([]);
-        return;
-    }
-
-    try {
-        const { data: { user } } = await sb.auth.getUser();
-        aktualnyUser = user || null;
-
-        if (user) {
-            const meta = user.user_metadata || {};
-            const nick = meta.nick || user.email;
-            const steamUrl = meta.steam_url || "";
-            const avatarUrl = meta.avatar_url || "STEM.png";
-
-            document.getElementById("btnOpenLogin").style.display = "none";
-            document.getElementById("userBadge").style.display = "flex";
-            document.getElementById("userAvatarImg").src = avatarUrl;
-
-            const linkEl = document.getElementById("userNickLink");
-            const textEl = document.getElementById("userNickText");
-            if (steamUrl) {
-                linkEl.style.display = "inline";
-                textEl.style.display = "none";
-                linkEl.innerText = nick;
-                linkEl.href = steamUrl;
-            } else {
-                linkEl.style.display = "none";
-                textEl.style.display = "inline";
-                textEl.innerText = nick;
-            }
-
-            authNotice.style.display = "none";
-            formWrap.style.display = "block";
+function ustawWszystkieFaq(rozwin) {
+    const widoczne = pobierzFiltrowaneFaq();
+    widoczne.forEach(function(item) {
+        if (rozwin) {
+            otwarteIdSet.add(item.id);
         } else {
-            document.getElementById("btnOpenLogin").style.display = "inline-block";
-            document.getElementById("userBadge").style.display = "none";
-            authNotice.style.display = "block";
-            formWrap.style.display = "none";
+            otwarteIdSet.delete(item.id);
         }
-
-        await sprawdzUprawnienia();
-        heading.innerText = maUprawnienia ? "Zgłoszenia użytkowników (panel obsługi)" : "Twoje zgłoszenia";
-        await pobierzZgloszenia();
-    } catch (err) {
-        console.error("Błąd sesji w Pomocy:", err);
-    }
+    });
+    renderujFaq();
 }
 
-async function wyslijZgloszenie() {
-    if (!sb || !aktualnyUser) {
-        return otworzLogin();
-    }
-    const subject = document.getElementById("ticketSubject").value.trim();
-    const category = document.getElementById("ticketCategory").value;
-    const message = document.getElementById("ticketMessage").value.trim();
+function pobierzFiltrowaneFaq() {
+    const inp = document.getElementById("faqSearchInput");
+    const q = inp ? inp.value.toLowerCase().trim() : "";
 
-    if (!subject || !message) {
-        return alert("Wpisz temat oraz treść zgłoszenia!");
-    }
-
-    const btn = document.getElementById("btnSendTicket");
-    btn.disabled = true;
-    btn.innerText = "Wysyłanie...";
-
-    try {
-        const meta = aktualnyUser.user_metadata || {};
-        const { error } = await sb.from("help_tickets").insert({
-            user_id: aktualnyUser.id,
-            author_nick: meta.nick || aktualnyUser.email,
-            author_avatar: meta.avatar_url || "STEM.png",
-            subject: subject,
-            category: category,
-            message: message,
-            status: "NOWE",
-            seen_by_staff: false
-        });
-        if (error) throw new Error(error.message);
-
-        document.getElementById("ticketSubject").value = "";
-        document.getElementById("ticketMessage").value = "";
-        await pobierzZgloszenia();
-        alert("Zgłoszenie zostało wysłane!");
-    } catch (err) {
-        alert("Nie udało się wysłać zgłoszenia: " + err.message);
-    } finally {
-        btn.disabled = false;
-        btn.innerText = "Wyślij zgłoszenie";
-    }
+    return FAQ_ITEMS.filter(function(item) {
+        if (aktywnaKategoriaFaq !== "ALL" && item.cat !== aktywnaKategoriaFaq) {
+            return false;
+        }
+        if (!q) return true;
+        const plainAnswer = item.a.join(" ").replace(/<[^>]+>/g, " ").toLowerCase();
+        const hay = (item.q + " " + item.cat + " " + item.tags + " " + plainAnswer).toLowerCase();
+        return hay.indexOf(q) > -1;
+    });
 }
 
-function klasaStatusu(status) {
-    const s = String(status || "").toUpperCase();
-    if (s === "ODPOWIEDZIANO") return "answered";
-    if (s === "NOWE" || s === "W TRAKCIE") return "open";
-    return "";
-}
+function renderujFaq() {
+    const listEl = document.getElementById("faqAccordion");
+    const emptyEl = document.getElementById("faqEmptyBox");
+    const countEl = document.getElementById("faqCountLabel");
+    const items = pobierzFiltrowaneFaq();
 
-async function pobierzZgloszenia() {
-    const listEl = document.getElementById("ticketsList");
-    if (!sb || !aktualnyUser) {
-        ostatnieZgloszenia = [];
-        aktualizujDzwoneczek([]);
-        listEl.innerHTML = '<div class="notice" style="margin-bottom:0">Zaloguj się, aby wysłać zgłoszenie i zobaczyć historię.</div>';
+    if (countEl) {
+        countEl.innerText = "Znaleziono pytań: " + items.length + " z " + FAQ_ITEMS.length;
+    }
+
+    if (items.length === 0) {
+        listEl.innerHTML = "";
+        emptyEl.style.display = "block";
         return;
     }
 
-    listEl.innerHTML = '<div class="notice" style="margin-bottom:0">Ładowanie zgłoszeń...</div>';
-
-    const { data, error } = await sb
-        .from("help_tickets")
-        .select("*")
-        .order("created_at", { ascending: false });
-
-    if (error) {
-        listEl.innerHTML = '<div class="notice" style="margin-bottom:0">Nie udało się pobrać zgłoszeń: ' + escapeHtml(error.message) + '</div>';
-        return;
-    }
-
-    ostatnieZgloszenia = Array.isArray(data) ? data : [];
-    aktualizujDzwoneczek(ostatnieZgloszenia);
-
-    if (ostatnieZgloszenia.length === 0) {
-        listEl.innerHTML = '<div class="notice" style="margin-bottom:0">' + (maUprawnienia ? "Brak zgłoszeń od użytkowników." : "Nie masz jeszcze żadnych zgłoszeń.") + '</div>';
-        return;
-    }
-
-    listEl.innerHTML = ostatnieZgloszenia.map(function(t) {
-        const dt = new Date(t.created_at).toLocaleString("pl-PL");
-        const nick = escapeHtml(t.author_nick || "Gracz STEM");
-        const avatar = t.author_avatar ? escapeHtml(t.author_avatar) : "STEM.png";
-        const subj = escapeHtml(t.subject);
-        const cat = escapeHtml(t.category || "OGÓLNE");
-        const msg = escapeHtml(t.message);
-        const st = escapeHtml(t.status || "NOWE");
-        const stClass = klasaStatusu(t.status);
-        const isUnreadStaff = maUprawnienia && (!t.seen_by_staff || t.status === "NOWE");
-
-        const delBtnHtml = maUprawnienia
-            ? '<button type="button" class="del-btn" onclick="usunZgloszenie(' + Number(t.id) + ')">Usuń</button>'
-            : "";
-
-        const replyHtml = t.reply
-            ? '<div class="reply-box">' +
-                  '<div class="reply-head">Odpowiedź obsługi' + (t.replied_by_nick ? ' • ' + escapeHtml(t.replied_by_nick) : '') + (t.replied_at ? ' • ' + escapeHtml(new Date(t.replied_at).toLocaleString("pl-PL")) : '') + '</div>' +
-                  '<div class="reply-text">' + escapeHtml(t.reply) + '</div>' +
-              '</div>'
-            : "";
-
-        const staffFormHtml = maUprawnienia
-            ? '<div class="staff-reply-form">' +
-                  '<label for="replyInput_' + Number(t.id) + '">Odpowiedz użytkownikowi</label>' +
-                  '<textarea id="replyInput_' + Number(t.id) + '" class="input" style="min-height:75px;margin-bottom:10px" placeholder="Wpisz odpowiedź...">' + escapeHtml(t.reply || "") + '</textarea>' +
-                  '<div class="staff-actions">' +
-                      '<select id="statusSelect_' + Number(t.id) + '" class="input">' +
-                          '<option value="NOWE"' + (t.status === "NOWE" ? " selected" : "") + '>NOWE</option>' +
-                          '<option value="W TRAKCIE"' + (t.status === "W TRAKCIE" ? " selected" : "") + '>W TRAKCIE</option>' +
-                          '<option value="ODPOWIEDZIANO"' + (t.status === "ODPOWIEDZIANO" ? " selected" : "") + '>ODPOWIEDZIANO</option>' +
-                          '<option value="ZAMKNIĘTE"' + (t.status === "ZAMKNIĘTE" ? " selected" : "") + '>ZAMKNIĘTE</option>' +
-                      '</select>' +
-                      '<button type="button" class="btn" onclick="odpowiedzNaZgloszenie(' + Number(t.id) + ')">Zapisz odpowiedź</button>' +
-                  '</div>' +
-              '</div>'
-            : "";
-
+    emptyEl.style.display = "none";
+    listEl.innerHTML = items.map(function(item) {
+        const isOpen = otwarteIdSet.has(item.id);
+        const safeId = escapeHtml(item.id).replace(/'/g, "\\'");
         return (
-            '<article class="ticket-card' + (isUnreadStaff ? ' unread' : '') + '">' +
-                '<div class="ticket-top">' +
-                    '<div class="ticket-author">' +
-                        '<img src="' + avatar + '" alt="' + nick + '">' +
-                        '<div>' +
-                            '<div class="ticket-author-name">' + nick + '</div>' +
-                            '<div class="ticket-meta">' + escapeHtml(dt) + '</div>' +
-                        '</div>' +
-                    '</div>' +
-                    '<div class="pill-row">' +
-                        '<span class="tag-pill">' + cat + '</span>' +
-                        '<span class="status-pill ' + stClass + '">' + st + '</span>' +
-                        delBtnHtml +
-                    '</div>' +
-                '</div>' +
-                '<h3 class="ticket-subject">' + subj + '</h3>' +
-                '<p class="ticket-msg">' + msg + '</p>' +
-                replyHtml +
-                staffFormHtml +
+            '<article class="faq-item' + (isOpen ? " open" : "") + '">' +
+                '<button type="button" class="faq-trigger" onclick="przelaczPytanieFaq(\'' + safeId + '\')" aria-expanded="' + (isOpen ? "true" : "false") + '">' +
+                    '<span class="faq-trigger-left">' +
+                        '<span class="faq-cat-badge">' + escapeHtml(item.cat) + '</span>' +
+                        '<span class="faq-question">' + escapeHtml(item.q) + '</span>' +
+                    '</span>' +
+                    '<span class="faq-chevron" aria-hidden="true">▼</span>' +
+                '</button>' +
+                '<div class="faq-panel">' + item.a.join("") + '</div>' +
             '</article>'
         );
     }).join("");
 }
 
-async function usunZgloszenie(id) {
-    if (!sb || !aktualnyUser || !maUprawnienia) {
-        return alert("Brak uprawnień do usuwania zgłoszeń.");
-    }
-    if (!confirm("Na pewno usunąć to zgłoszenie?")) return;
-
-    const { error } = await sb
-        .from("help_tickets")
-        .delete()
-        .eq("id", id);
-
-    if (error) {
-        return alert("Nie udało się usunąć zgłoszenia: " + error.message);
-    }
-
-    await pobierzZgloszenia();
-}
-
-async function odpowiedzNaZgloszenie(id) {
-    if (!sb || !aktualnyUser || !maUprawnienia) {
-        return alert("Brak uprawnień do odpowiadania na zgłoszenia.");
-    }
-    const replyText = document.getElementById("replyInput_" + id).value.trim();
-    const statusVal = document.getElementById("statusSelect_" + id).value;
-    const meta = aktualnyUser.user_metadata || {};
-
-    const finalStatus = (replyText && statusVal === "NOWE") ? "ODPOWIEDZIANO" : statusVal;
-
-    const { error } = await sb
-        .from("help_tickets")
-        .update({
-            reply: replyText || null,
-            status: finalStatus,
-            replied_by_nick: meta.nick || aktualnyUser.email,
-            replied_at: replyText ? new Date().toISOString() : null,
-            seen_by_staff: true
-        })
-        .eq("id", id);
-
-    if (error) {
-        return alert("Nie udało się zapisać odpowiedzi: " + error.message);
-    }
-
-    await pobierzZgloszenia();
-    alert("Odpowiedź została zapisana!");
-}
-
-document.addEventListener("keydown", function(e) {
-    if (e.key === "Escape") zamknijLogin();
-});
-
-if (sb) {
-    sb.auth.onAuthStateChange(function() {
-        sprawdzSesje();
-    });
-}
-sprawdzSesje();
+renderujFaq();
 </script>
 </body>
 </html>
