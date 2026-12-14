@@ -41,7 +41,7 @@ main{max-width:1100px;margin:35px auto;padding:0 20px}
 .pc-assistant-box.collapsed .pc-assistant-top{margin-bottom:0}
 .pc-assistant-header-btn{background:transparent;border:none;color:inherit;text-align:left;cursor:pointer;display:flex;align-items:center;gap:10px;padding:0;flex:1 1 auto;min-width:0}
 .pc-chevron{color:#fa1e4e;font-size:12px;font-weight:900;transition:transform .2s ease;display:inline-block;flex-shrink:0}
-.pc-assistant-box.collapsed .pc-chevron{transform:rotate(-90deg)}
+.pc-assistant-box.collapsed .pc-chevron,.shop-toolbar.collapsed .pc-chevron{transform:rotate(-90deg)}
 .pc-assistant-title{color:#fff;font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.8px}
 .pc-assistant-sub{color:#9e9eb3;font-size:12px;margin-top:2px}
 .pc-assistant-body{display:block;margin-top:12px}
@@ -58,7 +58,14 @@ main{max-width:1100px;margin:35px auto;padding:0 20px}
 .pc-fit-badge.warn{background:rgba(251,191,36,.12);border:1px solid rgba(251,191,36,.45);color:#fde047}
 .pc-fit-badge.bad{background:rgba(250,30,78,.14);border:1px solid rgba(250,30,78,.45);color:#ff85a1}
 .pc-fit-badge.neutral{background:#09090d;border:1px solid #2b2b3d;color:#a8a8c0}
-.shop-toolbar{background:#12121a;border:1px solid #262636;padding:12px 14px;margin-bottom:24px;display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.shop-toolbar{background:#12121a;border:1px solid #262636;padding:12px 14px;margin-bottom:24px}
+.shop-toolbar.collapsed{padding:10px 14px}
+.toolbar-toggle-btn{width:100%;background:transparent;border:none;color:inherit;display:flex;align-items:center;justify-content:space-between;gap:12px;cursor:pointer;text-align:left;padding:0}
+.toolbar-toggle-left{display:flex;align-items:center;gap:10px;min-width:0;flex-wrap:wrap}
+.toolbar-title{color:#fff;font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.8px}
+.toolbar-summary{color:#9e9eb3;font-size:12px}
+.toolbar-body{display:flex;align-items:center;justify-content:space-between;gap:14px;flex-wrap:wrap;margin-top:12px;padding-top:12px;border-top:1px solid #222230}
+.shop-toolbar.collapsed .toolbar-body{display:none}
 .filter-chips{display:flex;align-items:center;gap:7px;flex-wrap:wrap;flex:1 1 auto;min-width:220px}
 .chip-btn{background:#09090d;color:#9e9eb3;border:1px solid #2b2b3d;padding:5px 11px;font-size:11px;font-weight:700;text-transform:uppercase;cursor:pointer;transition:.15s}
 .chip-btn:hover{color:#fff;border-color:#fa1e4e}
@@ -304,7 +311,15 @@ textarea.login-input{min-height:105px;resize:vertical}
 </div>
 </div>
 
-<div class="shop-toolbar">
+<div id="shopToolbar" class="shop-toolbar collapsed">
+<button type="button" id="btnToggleToolbar" class="toolbar-toggle-btn" onclick="przelaczPasekFiltrow()" aria-expanded="false">
+<span class="toolbar-toggle-left">
+<span class="pc-chevron" aria-hidden="true">▼</span>
+<span class="toolbar-title">Kategorie, ulubione i sortowanie</span>
+<span id="toolbarSummary" class="toolbar-summary">Kliknij, aby rozwinąć tagi, ulubione i sortowanie.</span>
+</span>
+</button>
+<div id="shopToolbarBody" class="toolbar-body">
 <div id="filterChips" class="filter-chips"></div>
 <div class="toolbar-right">
 <button type="button" id="btnOnlyFavs" class="fav-toggle-btn" onclick="przelaczTylkoUlubione()">
@@ -323,6 +338,7 @@ textarea.login-input{min-height:105px;resize:vertical}
 <option value="name-asc">Nazwa: A–Z</option>
 <option value="name-desc">Nazwa: Z–A</option>
 </select>
+</div>
 </div>
 </div>
 </div>
@@ -577,6 +593,9 @@ let ustawieniaPc = {
     expanded: false
 };
 
+const TOOLBAR_PREF_KEY = "stem_gx_toolbar_expanded_v1";
+let pasekFiltrowRozwiniety = false;
+
 let aktywnyTag = "ALL";
 let tylkoUlubione = false;
 let aktualnaStrona = 1;
@@ -601,6 +620,64 @@ function escapeHtml(str) {
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;")
         .replace(/'/g, "&#39;");
+}
+
+function pobierzEtykieteSortowania(tryb) {
+    const map = {
+        "default": "Domyślnie",
+        "pc-fit": "Najlepsze pod mój PC",
+        "price-asc": "Cena: rosnąco",
+        "price-desc": "Cena: malejąco",
+        "free-first": "Darmowe na górze",
+        "name-asc": "Nazwa: A–Z",
+        "name-desc": "Nazwa: Z–A"
+    };
+    return map[tryb] || "Domyślnie";
+}
+
+function aktualizujPodsumowaniePaskaFiltrow() {
+    const el = document.getElementById("toolbarSummary");
+    if (!el) return;
+    const sortSel = document.getElementById("sortSelect");
+    const sortVal = sortSel ? sortSel.value : "default";
+    const parts = [];
+    if (aktywnyTag !== "ALL") parts.push("Tag: " + aktywnyTag);
+    if (tylkoUlubione) parts.push("Tylko ulubione");
+    if (sortVal !== "default") parts.push("Sort: " + pobierzEtykieteSortowania(sortVal));
+
+    if (parts.length > 0) {
+        el.innerText = parts.join(" • ");
+    } else {
+        el.innerText = pasekFiltrowRozwiniety
+            ? "Wybierz kategorię, ulubione lub sposób sortowania."
+            : "Kliknij, aby rozwinąć tagi, ulubione i sortowanie.";
+    }
+}
+
+function ustawStanPaskaFiltrow(rozwin) {
+    pasekFiltrowRozwiniety = Boolean(rozwin);
+    const box = document.getElementById("shopToolbar");
+    const btn = document.getElementById("btnToggleToolbar");
+    if (box) box.classList.toggle("collapsed", !pasekFiltrowRozwiniety);
+    if (btn) btn.setAttribute("aria-expanded", pasekFiltrowRozwiniety ? "true" : "false");
+    try {
+        localStorage.setItem(TOOLBAR_PREF_KEY, pasekFiltrowRozwiniety ? "1" : "0");
+    } catch (e) {}
+    aktualizujPodsumowaniePaskaFiltrow();
+}
+
+function przelaczPasekFiltrow() {
+    ustawStanPaskaFiltrow(!pasekFiltrowRozwiniety);
+}
+
+function wczytajStanPaskaFiltrow() {
+    let saved = false;
+    try {
+        saved = localStorage.getItem(TOOLBAR_PREF_KEY) === "1";
+    } catch (e) {}
+    const sortVal = document.getElementById("sortSelect") ? document.getElementById("sortSelect").value : "default";
+    const hasFilter = aktywnyTag !== "ALL" || tylkoUlubione || sortVal !== "default";
+    ustawStanPaskaFiltrow(saved || hasFilter);
 }
 
 function tierRank(tier) {
@@ -1293,6 +1370,7 @@ function aktualizujLicznikUlubionych() {
     if (badge) badge.innerText = "(" + count + ")";
     if (profTabBadge) profTabBadge.innerText = String(count);
     if (btnFav) btnFav.classList.toggle("active", tylkoUlubione);
+    aktualizujPodsumowaniePaskaFiltrow();
 }
 
 function przelaczUlubione(id, ev) {
@@ -1955,6 +2033,7 @@ function zbudujFiltryTagow(lista) {
 function wybierzTag(tag) {
     aktywnyTag = tag || "ALL";
     zbudujFiltryTagow(typeof gry !== "undefined" ? gry : []);
+    aktualizujPodsumowaniePaskaFiltrow();
     odswiezKatalog(1);
 }
 
@@ -2066,6 +2145,7 @@ function odswiezKatalog(strona) {
     pokazGry(naStronie);
     aktualizujStronowanie(w.length);
     aktualizujPodsumowaniePc();
+    aktualizujPodsumowaniePaskaFiltrow();
 
     var b = document.getElementById("brakWynikow");
     var brakTekst = document.getElementById("brakWynikowTekst");
@@ -2162,9 +2242,11 @@ function wyczysc() {
     document.getElementById("sortSelect").value = "default";
     ustawieniaPc = { tier: "any", ram: 0, disk: 0, onlyFit: false, expanded: false };
     try { localStorage.removeItem(PC_PREFS_KEY); } catch (e) {}
+    try { localStorage.removeItem(TOOLBAR_PREF_KEY); } catch (e) {}
     wczytajUstawieniaPc();
     aktywnyTag = "ALL";
     tylkoUlubione = false;
+    ustawStanPaskaFiltrow(false);
     aktualizujLicznikUlubionych();
     if (typeof gry !== "undefined") zbudujFiltryTagow(gry);
     odswiezKatalog(1);
@@ -2174,6 +2256,7 @@ sprawdzKomunikatTelefonu();
 window.addEventListener("resize", sprawdzKomunikatTelefonu);
 
 wczytajUstawieniaPc();
+wczytajStanPaskaFiltrow();
 aktualizujLicznikUlubionych();
 wybierzGwiazdki(5);
 if (typeof gry !== "undefined") {
