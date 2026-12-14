@@ -152,6 +152,14 @@ textarea.login-input{min-height:105px;resize:vertical}
 .mini-remove-btn{background:transparent;border:1px solid #3a3a52;color:#b8b8cc;padding:5px 8px;font-size:10px;font-weight:700;text-transform:uppercase;cursor:pointer}
 .mini-remove-btn:hover{border-color:#fa1e4e;color:#ff85a1}
 .board-notice{background:#14141d;border:1px solid #2b2b3d;border-left:3px solid #9e9eb3;padding:14px 16px;margin-bottom:24px;color:#c4c4d4;font-size:13px;line-height:1.5}
+.ann-filter-panel{background:#12121a;border:1px solid #262636;padding:14px;margin-bottom:18px;display:flex;flex-direction:column;gap:12px}
+.ann-search-row{display:flex;gap:10px;align-items:center}
+.ann-search-row input{flex:1;background:#09090d;border:1px solid #2b2b3d;color:#fff;padding:9px 12px;font-size:13px;outline:none}
+.ann-search-row input:focus{border-color:#fa1e4e}
+.ann-reactions-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:16px;padding-top:14px;border-top:1px solid #222230}
+.reaction-btn{background:#09090d;border:1px solid #2b2b3d;color:#d2d2e0;padding:5px 11px;border-radius:999px;font-size:12px;font-weight:700;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:.15s}
+.reaction-btn:hover{border-color:#fa1e4e;color:#fff}
+.reaction-btn.active{background:rgba(250,30,78,.2);border-color:#fa1e4e;color:#ff85a1}
 .announcements-list{display:flex;flex-direction:column;gap:16px}
 .announcement-card{background:#12121a;border:1px solid #262636;padding:20px;transition:.2s}
 .announcement-card:hover{border-color:#fa1e4e}
@@ -366,6 +374,14 @@ textarea.login-input{min-height:105px;resize:vertical}
 
 <div id="noPermissionBox" class="board-notice" style="display:none">
 Przeglądasz tablicę ogłoszeń. Publikować nowe wpisy mogą wyłącznie konta posiadające uprawnienia nadane w bazie Supabase.
+</div>
+
+<div class="ann-filter-panel">
+<div class="ann-search-row">
+<input type="text" id="annSearchInput" oninput="filtrujOgloszenia()" placeholder="Szukaj ogłoszenia po tytule, treści lub autorze...">
+<button type="button" class="clear-btn" onclick="wyczyscFiltryOgloszen()">Reset</button>
+</div>
+<div id="annTagChips" class="filter-chips"></div>
 </div>
 
 <div id="announcementsList" class="announcements-list"></div>
@@ -605,6 +621,14 @@ let otwartaGraId = null;
 
 let wybraneGwiazdki = 5;
 let wszystkieOpinieStrony = [];
+
+const REACTION_TYPES = ["🔥", "👍", "❤️"];
+const ANN_REACTIONS_LOCAL_KEY = "stem_gx_ann_reactions_v1";
+let wszystkieOgloszenia = [];
+let aktywnyTagOgloszen = "ALL";
+let reakcjeOgloszenCounts = {};
+let mojeReakcjeOgloszen = {};
+let supabaseReactionsAvailable = null;
 
 const VERIFIED_SVG =
     '<span class="verified-badge" title="Zweryfikowany wydawca STEM" aria-label="Zweryfikowany wydawca">' +
@@ -1612,46 +1636,199 @@ async function przeslijGrafikeOgloszenia(file, userId) {
     return data.publicUrl;
 }
 
-async function pobierzOgloszenia() {
-    const listEl = document.getElementById("announcementsList");
-    if (!sb) {
-        listEl.innerHTML = '<div class="board-notice">Brak połączenia z bazą ogłoszeń.</div>';
+function kluczReakcjiLokalnych() {
+    const actor = (aktualnyUser && aktualnyUser.id) ? aktualnyUser.id : "guest";
+    return ANN_REACTIONS_LOCAL_KEY + "_" + actor;
+}
+
+function wczytajReakcjeLokalne() {
+    try {
+        const raw = localStorage.getItem(ANN_REACTIONS_LOCAL_KEY);
+        const counts = raw ? JSON.parse(raw) : {};
+        const mineRaw = localStorage.getItem(kluczReakcjiLokalnych());
+        const mine = mineRaw ? JSON.parse(mineRaw) : {};
+        return {
+            counts: (counts && typeof counts === "object") ? counts : {},
+            mine: (mine && typeof mine === "object") ? mine : {}
+        };
+    } catch (e) {
+        return { counts: {}, mine: {} };
+    }
+}
+
+function zapiszReakcjeLokalne() {
+    try {
+        localStorage.setItem(ANN_REACTIONS_LOCAL_KEY, JSON.stringify(reakcjeOgloszenCounts));
+        localStorage.setItem(kluczReakcjiLokalnych(), JSON.stringify(mojeReakcjeOgloszen));
+    } catch (e) {}
+}
+
+async function pobierzReakcjeOgloszen(announcementIds) {
+    const local = wczytajReakcjeLokalne();
+    reakcjeOgloszenCounts = Object.assign({}, local.counts);
+    mojeReakcjeOgloszen = Object.assign({}, local.mine);
+
+    if (!sb || !Array.isArray(announcementIds) || announcementIds.length === 0) {
         return;
     }
-    listEl.innerHTML = '<div class="board-notice">Ładowanie ogłoszeń...</div>';
 
-    const [annRes, pubRes] = await Promise.all([
-        sb.from("announcements").select("*").order("created_at", { ascending: false }),
-        sb.from("announcement_publishers").select("user_id")
-    ]);
+    try {
+        const { data, error } = await sb
+            .from("announcement_reactions")
+            .select("announcement_id, reaction, user_id")
+            .in("announcement_id", announcementIds);
 
-    if (annRes.error) {
-        listEl.innerHTML = '<div class="board-notice">Nie udało się pobrać ogłoszeń: ' + escapeHtml(annRes.error.message) + '</div>';
-        return;
+        if (error) {
+            supabaseReactionsAvailable = false;
+            return;
+        }
+
+        supabaseReactionsAvailable = true;
+        const freshCounts = {};
+        const freshMine = {};
+
+        (data || []).forEach(function(row) {
+            const aid = String(row.announcement_id);
+            const r = String(row.reaction || "");
+            if (REACTION_TYPES.indexOf(r) === -1) return;
+            if (!freshCounts[aid]) freshCounts[aid] = {};
+            freshCounts[aid][r] = (freshCounts[aid][r] || 0) + 1;
+            if (aktualnyUser && row.user_id === aktualnyUser.id) {
+                if (!freshMine[aid]) freshMine[aid] = {};
+                freshMine[aid][r] = true;
+            }
+        });
+
+        reakcjeOgloszenCounts = freshCounts;
+        mojeReakcjeOgloszen = freshMine;
+        zapiszReakcjeLokalne();
+    } catch (e) {
+        supabaseReactionsAvailable = false;
+    }
+}
+
+async function przelaczReakcjeOgloszenia(announcementId, reaction) {
+    if (REACTION_TYPES.indexOf(reaction) === -1) return;
+    const aid = String(announcementId);
+
+    if (!reakcjeOgloszenCounts[aid]) reakcjeOgloszenCounts[aid] = {};
+    if (!mojeReakcjeOgloszen[aid]) mojeReakcjeOgloszen[aid] = {};
+
+    const alreadyReacted = Boolean(mojeReakcjeOgloszen[aid][reaction]);
+
+    if (sb && aktualnyUser && supabaseReactionsAvailable !== false) {
+        try {
+            if (alreadyReacted) {
+                const { error } = await sb
+                    .from("announcement_reactions")
+                    .delete()
+                    .eq("announcement_id", announcementId)
+                    .eq("user_id", aktualnyUser.id)
+                    .eq("reaction", reaction);
+                if (error) throw new Error(error.message);
+            } else {
+                const { error } = await sb
+                    .from("announcement_reactions")
+                    .insert({
+                        announcement_id: announcementId,
+                        user_id: aktualnyUser.id,
+                        reaction: reaction
+                    });
+                if (error) throw new Error(error.message);
+            }
+            await pobierzReakcjeOgloszen(wszystkieOgloszenia.map(function(a) { return a.id; }));
+            renderujListeOgloszen();
+            return;
+        } catch (e) {
+            supabaseReactionsAvailable = false;
+        }
     }
 
-    const data = (annRes.data || []).slice().sort(function(a, b) {
-        const pa = a.is_pinned ? 1 : 0;
-        const pb = b.is_pinned ? 1 : 0;
-        if (pb !== pa) return pb - pa;
-        return new Date(b.created_at) - new Date(a.created_at);
+    if (alreadyReacted) {
+        reakcjeOgloszenCounts[aid][reaction] = Math.max(0, (reakcjeOgloszenCounts[aid][reaction] || 0) - 1);
+        delete mojeReakcjeOgloszen[aid][reaction];
+    } else {
+        reakcjeOgloszenCounts[aid][reaction] = (reakcjeOgloszenCounts[aid][reaction] || 0) + 1;
+        mojeReakcjeOgloszen[aid][reaction] = true;
+    }
+    zapiszReakcjeLokalne();
+    renderujListeOgloszen();
+}
+
+function renderujTagiOgloszen() {
+    const wrap = document.getElementById("annTagChips");
+    if (!wrap) return;
+    const tagSet = new Set();
+    wszystkieOgloszenia.forEach(function(item) {
+        const tag = String(item.tag || "").trim();
+        if (tag) tagSet.add(tag);
     });
 
-    if (data.length === 0) {
+    const tags = Array.from(tagSet).sort(function(a, b) { return a.localeCompare(b, "pl"); });
+    let html = '<button type="button" class="chip-btn' + (aktywnyTagOgloszen === "ALL" ? " active" : "") + '" onclick="wybierzTagOgloszen(\'ALL\')">Wszystkie</button>';
+    tags.forEach(function(t) {
+        const active = aktywnyTagOgloszen.toLowerCase() === t.toLowerCase();
+        html += '<button type="button" class="chip-btn' + (active ? " active" : "") + '" onclick="wybierzTagOgloszen(\'' + escapeHtml(t).replace(/'/g, "\\'") + '\')">' + escapeHtml(t) + '</button>';
+    });
+    wrap.innerHTML = html;
+}
+
+function wybierzTagOgloszen(tag) {
+    aktywnyTagOgloszen = tag || "ALL";
+    renderujTagiOgloszen();
+    renderujListeOgloszen();
+}
+
+function filtrujOgloszenia() {
+    renderujListeOgloszen();
+}
+
+function wyczyscFiltryOgloszen() {
+    aktywnyTagOgloszen = "ALL";
+    const inp = document.getElementById("annSearchInput");
+    if (inp) inp.value = "";
+    renderujTagiOgloszen();
+    renderujListeOgloszen();
+}
+
+function renderujListeOgloszen() {
+    const listEl = document.getElementById("announcementsList");
+    if (!listEl) return;
+
+    if (!Array.isArray(wszystkieOgloszenia) || wszystkieOgloszenia.length === 0) {
         listEl.innerHTML = '<div class="board-notice">Brak opublikowanych ogłoszeń.</div>';
         return;
     }
 
-    const verifiedIds = new Set(
-        (!pubRes.error && Array.isArray(pubRes.data))
-            ? pubRes.data.map(function(p) { return p.user_id; })
-            : []
-    );
+    const searchInp = document.getElementById("annSearchInput");
+    const query = searchInp ? searchInp.value.toLowerCase().trim() : "";
+
+    const filtered = wszystkieOgloszenia.filter(function(item) {
+        const itemTag = String(item.tag || "OGŁOSZENIE").trim().toLowerCase();
+        if (aktywnyTagOgloszen !== "ALL" && itemTag !== aktywnyTagOgloszen.toLowerCase()) {
+            return false;
+        }
+        if (!query) return true;
+        const hay = (
+            String(item.title || "") + " " +
+            String(item.content || "") + " " +
+            String(item.author_nick || "") + " " +
+            String(item.tag || "")
+        ).toLowerCase();
+        return hay.indexOf(query) > -1;
+    });
+
+    if (filtered.length === 0) {
+        listEl.innerHTML = '<div class="board-notice">Brak ogłoszeń spełniających wybrane kryteria wyszukiwania lub tagu.</div>';
+        return;
+    }
+
+    const verifiedIds = new Set(window._verifiedPublisherIds || []);
     if (aktualnyUser && maUprawnieniaOgloszen) {
         verifiedIds.add(aktualnyUser.id);
     }
 
-    listEl.innerHTML = data.map(function(item) {
+    listEl.innerHTML = filtered.map(function(item) {
         const dataPublikacji = new Date(item.created_at).toLocaleString("pl-PL");
         const czasTemu = formatujCzasTemu(item.created_at);
         const isNowosc = czyJestNowoscia(item.created_at);
@@ -1675,6 +1852,21 @@ async function pobierzOgloszenia() {
         const delBtn = isOwner
             ? '<button class="del-btn" onclick="usunOgloszenie(' + Number(item.id) + ')">Usuń</button>'
             : "";
+
+        const aid = String(item.id);
+        const rCounts = reakcjeOgloszenCounts[aid] || {};
+        const rMine = mojeReakcjeOgloszen[aid] || {};
+        const reactionsHtml = REACTION_TYPES.map(function(emoji) {
+            const cnt = Number(rCounts[emoji] || 0);
+            const active = Boolean(rMine[emoji]);
+            const safeEmoji = emoji.replace(/'/g, "\\'");
+            return (
+                '<button type="button" class="reaction-btn' + (active ? ' active' : '') + '" onclick="przelaczReakcjeOgloszenia(' + Number(item.id) + ', \'' + safeEmoji + '\')" aria-label="Reakcja ' + emoji + '">' +
+                    '<span>' + emoji + '</span>' +
+                    '<span>' + cnt + '</span>' +
+                '</button>'
+            );
+        }).join("");
 
         return (
             '<article class="announcement-card' + (isPinned ? ' pinned' : '') + '">' +
@@ -1700,9 +1892,44 @@ async function pobierzOgloszenia() {
                 '<h3 class="announcement-title">' + title + '</h3>' +
                 imageHtml +
                 '<p class="announcement-body">' + content + '</p>' +
+                '<div class="ann-reactions-bar">' + reactionsHtml + '</div>' +
             '</article>'
         );
     }).join("");
+}
+
+async function pobierzOgloszenia() {
+    const listEl = document.getElementById("announcementsList");
+    if (!sb) {
+        listEl.innerHTML = '<div class="board-notice">Brak połączenia z bazą ogłoszeń.</div>';
+        return;
+    }
+    listEl.innerHTML = '<div class="board-notice">Ładowanie ogłoszeń...</div>';
+
+    const [annRes, pubRes] = await Promise.all([
+        sb.from("announcements").select("*").order("created_at", { ascending: false }),
+        sb.from("announcement_publishers").select("user_id")
+    ]);
+
+    if (annRes.error) {
+        listEl.innerHTML = '<div class="board-notice">Nie udało się pobrać ogłoszeń: ' + escapeHtml(annRes.error.message) + '</div>';
+        return;
+    }
+
+    wszystkieOgloszenia = (annRes.data || []).slice().sort(function(a, b) {
+        const pa = a.is_pinned ? 1 : 0;
+        const pb = b.is_pinned ? 1 : 0;
+        if (pb !== pa) return pb - pa;
+        return new Date(b.created_at) - new Date(a.created_at);
+    });
+
+    window._verifiedPublisherIds = (!pubRes.error && Array.isArray(pubRes.data))
+        ? pubRes.data.map(function(p) { return p.user_id; })
+        : [];
+
+    renderujTagiOgloszen();
+    await pobierzReakcjeOgloszen(wszystkieOgloszenia.map(function(a) { return a.id; }));
+    renderujListeOgloszen();
 }
 
 async function przelaczPrzypiecie(id, nowyStan) {
