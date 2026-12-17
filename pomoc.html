@@ -14,8 +14,10 @@ header{background:#0d0d12;padding:10px 2.5%;display:flex;align-items:center;just
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;flex-shrink:0}
 .logo img{height:38px;width:auto;display:block}
 .logo-text{color:#fff;font-size:22px;font-weight:900;letter-spacing:2.5px}
-nav{display:flex;align-items:center;flex-wrap:nowrap;gap:14px;min-width:0}
+nav{display:flex;flex-direction:column;gap:5px;min-width:0}
+.nav-row{display:flex;align-items:center;flex-wrap:wrap;gap:14px}
 nav a{color:#9e9eb3;text-decoration:none;font-weight:800;font-size:12px;letter-spacing:.8px;white-space:nowrap;cursor:pointer}
+.nav-subrow a{font-size:11px;color:#b8b8d0}
 nav a.active,nav a:hover{color:#fa1e4e}
 nav a.nav-star{color:#1b1829;font-weight:700;letter-spacing:1.2px;transition:.2s}
 nav a.nav-star:hover{color:#5a4358}
@@ -71,12 +73,22 @@ a.steam-btn:hover{background:#ff3864}
 <div class="nav-left">
 <a href="index.html" class="logo"><img src="STEM.png" alt="STEM"><span class="logo-text">STEM</span></a>
 <nav>
+<div class="nav-row">
 <a href="index.html">SKLEP</a>
 <a href="index.html#ogloszenia">OGŁOSZENIA</a>
 <a href="spolecznosc.html">SPOŁECZNOŚĆ</a>
 <a href="informacje.html">INFORMACJE</a>
 <a href="pomoc.html" class="active">POMOC</a>
 <a href="index.html#star" class="nav-star">STAR</a>
+</div>
+<div class="nav-row nav-subrow">
+<a href="darmowe.html">DARMOWE</a>
+<a href="promocje.html">PROMOCJE</a>
+<a href="ranking.html">RANKING</a>
+<a href="porownaj.html">PORÓWNYWARKA</a>
+<a href="premiery.html">PREMIERY</a>
+<a href="narzedzia.html">NARZĘDZIA</a>
+</div>
 </nav>
 </div>
 <div class="header-right">
