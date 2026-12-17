@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" type="image/png" href="STEM.png">
 <link rel="shortcut icon" type="image/png" href="STEM.png">
-<title>STEM - Społeczność</title>
+<title>Społeczność - STEM - GX Edition</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:"Segoe UI",Arial,sans-serif}
 body{background:radial-gradient(circle at top center,#1b1024 0%,#09090d 75%);color:#e4e4eb;min-height:100vh}
@@ -14,51 +14,47 @@ header{background:#0d0d12;padding:10px 2.5%;display:flex;align-items:center;just
 .logo{display:flex;align-items:center;gap:10px;text-decoration:none;flex-shrink:0}
 .logo img{height:38px;width:auto;display:block}
 .logo-text{color:#fff;font-size:22px;font-weight:900;letter-spacing:2.5px}
-nav{display:flex;align-items:center;flex-wrap:nowrap;gap:14px;min-width:0}
+nav{display:flex;flex-direction:column;gap:5px;min-width:0}
+.nav-row{display:flex;align-items:center;flex-wrap:wrap;gap:14px}
 nav a{color:#9e9eb3;text-decoration:none;font-weight:800;font-size:12px;letter-spacing:.8px;white-space:nowrap;cursor:pointer}
+.nav-subrow a{font-size:11px;color:#b8b8d0}
 nav a.active,nav a:hover{color:#fa1e4e}
+nav a.nav-star{color:#1b1829;font-weight:700;letter-spacing:1.2px;transition:.2s}
+nav a.nav-star:hover{color:#5a4358}
 .header-right{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin-left:auto;flex-shrink:0}
-a.install-btn{background:#fa1e4e;color:#fff;text-decoration:none;padding:8px 12px;font-size:11px;font-weight:800;text-transform:uppercase;white-space:nowrap;flex-shrink:0}
-.login-btn{background:transparent;color:#fff;border:1px solid #fa1e4e;padding:8px 12px;font-size:11px;font-weight:800;text-transform:uppercase;cursor:pointer;white-space:nowrap;flex-shrink:0}
-.login-btn:hover{background:rgba(250,30,78,.2)}
-.user-badge{display:none;align-items:center;gap:8px;background:#14141d;border:1px solid #2b2b3d;border-left:3px solid #fa1e4e;padding:4px 10px;font-size:12px;white-space:nowrap;flex-shrink:0}
-.user-avatar{width:26px;height:26px;border-radius:50%;object-fit:cover;border:1px solid #fa1e4e;cursor:pointer;background:#09090d}
-.user-badge a,.user-badge span.user-nick{color:#fff;font-weight:bold;text-decoration:none;cursor:pointer}
-.user-email-hint{display:none}
-.logout-btn{background:transparent;border:none;color:#9e9eb3;font-size:11px;text-transform:uppercase;cursor:pointer;font-weight:bold;flex-shrink:0}
-.logout-btn:hover{color:#fff}
-main{max-width:1100px;margin:35px auto;padding:0 20px}
-h2{font-size:14px;letter-spacing:2px;margin-bottom:18px;color:#fff;text-transform:uppercase;border-left:3px solid #fa1e4e;padding-left:10px}
-.discord-card{background:#12121a;border:1px solid #262636;border-left:4px solid #5865F2;padding:24px;display:flex;align-items:center;gap:24px;flex-wrap:wrap;transition:.2s;margin-bottom:20px}
-.discord-card:hover{border-color:#fa1e4e;box-shadow:0 6px 24px rgba(250,30,78,.28)}
-.discord-banner{width:220px;max-width:100%;height:auto;border:1px solid #2b2b3d;display:block;object-fit:cover}
-.discord-info{flex:1;min-width:240px}
-.discord-info h3{color:#fff;font-size:20px;margin-bottom:8px}
-.discord-info p{color:#c4c4d4;font-size:14px;line-height:1.6;margin-bottom:16px}
-.discord-btn{display:inline-block;background:#5865F2;color:#fff;text-decoration:none;padding:11px 20px;font-weight:800;text-transform:uppercase;font-size:12px;letter-spacing:1px;transition:.2s}
-.discord-btn:hover{background:#4752C4}
-.socials-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px}
-.social-box{background:#12121a;border:1px solid #262636;padding:20px;transition:.2s}
-.social-box:hover{border-color:#fa1e4e}
-.social-box h3{color:#fff;font-size:18px;margin-bottom:8px}
-.social-box p{color:#c4c4d4;font-size:14px;line-height:1.6;margin-bottom:14px}
-.social-link-btn{display:inline-block;background:transparent;color:#fff;border:1px solid #fa1e4e;text-decoration:none;padding:9px 16px;font-weight:800;text-transform:uppercase;font-size:12px}
-.social-link-btn:hover{background:rgba(250,30,78,.2)}
-button.steam-btn{background:#fa1e4e;color:#fff;text-decoration:none;border:none;padding:9px 16px;font-weight:bold;text-transform:uppercase;font-size:12px;cursor:pointer}
-button.steam-btn:hover{background:#ff3864}
-.modal{display:none;position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(5,5,10,.88);z-index:999;justify-content:center;align-items:center;padding:20px}
-.modal-box{background:#12121a;border:1px solid #fa1e4e;max-width:430px;width:100%;box-shadow:0 0 35px rgba(250,30,78,.5);position:relative;overflow:hidden}
-.close-btn{position:absolute;top:12px;right:12px;background:#0d0d12;color:#fff;border:1px solid #fa1e4e;width:34px;height:34px;font-size:18px;font-weight:bold;cursor:pointer;z-index:10}
-.modal-body{padding:24px}
-.modal-body h3{color:#fff;font-size:21px;margin-bottom:12px}
-.auth-tabs{display:flex;gap:8px;margin-bottom:16px}
-.auth-tab{flex:1;background:#09090d;color:#9e9eb3;border:1px solid #2b2b3d;padding:8px;font-size:12px;font-weight:800;text-transform:uppercase;cursor:pointer}
-.auth-tab.active{background:rgba(250,30,78,.18);color:#fff;border-color:#fa1e4e}
-.login-input{width:100%;background:#09090d;border:1px solid #2b2b3d;color:#fff;padding:11px 14px;margin-bottom:12px;font-size:14px;outline:none}
-.login-input:focus{border-color:#fa1e4e}
-.file-label{display:block;color:#9e9eb3;font-size:12px;margin-bottom:6px}
-.avatar-preview-box{display:flex;align-items:center;gap:14px;margin-bottom:14px;background:#09090d;padding:12px;border:1px solid #2b2b3d}
-.avatar-preview-box img{width:64px;height:64px;border-radius:50%;object-fit:cover;border:2px solid #fa1e4e}
+a.install-btn,button.steam-btn{background:#fa1e4e;color:#fff;text-decoration:none;border:none;padding:8px 13px;font-size:11px;font-weight:800;text-transform:uppercase;white-space:nowrap;cursor:pointer;flex-shrink:0;display:inline-flex;align-items:center;gap:6px}
+a.install-btn:hover,button.steam-btn:hover{background:#ff3864}
+.clear-btn{background:transparent;color:#9e9eb3;border:1px solid #2b2b3d;padding:7px 14px;font-weight:800;font-size:11px;text-transform:uppercase;cursor:pointer;white-space:nowrap;transition:.15s}
+.clear-btn:hover{color:#fff;border-color:#fa1e4e}
+main{max-width:1040px;margin:35px auto 55px;padding:0 20px}
+.page-header{margin-bottom:22px;display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap}
+h1{font-size:24px;color:#fff;letter-spacing:1.5px;text-transform:uppercase;border-left:4px solid #fa1e4e;padding-left:14px;margin-bottom:6px}
+.page-sub{color:#9e9eb3;font-size:14px}
+.lfg-form-card{background:#12121a;border:1px solid #262636;border-left:4px solid #fa1e4e;padding:20px;margin-bottom:22px}
+.lfg-form-card h2{color:#fff;font-size:14px;letter-spacing:1.6px;text-transform:uppercase;margin-bottom:14px}
+.lfg-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-bottom:12px}
+.lfg-input,.lfg-select,.lfg-textarea{width:100%;background:#09090d;border:1px solid #2b2b3d;color:#fff;padding:10px 12px;font-size:13px;outline:none}
+.lfg-textarea{min-height:76px;resize:vertical;margin-bottom:12px}
+.lfg-input:focus,.lfg-select:focus,.lfg-textarea:focus{border-color:#fa1e4e}
+.toolbar{background:#12121a;border:1px solid #262636;padding:14px;margin-bottom:20px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.chips{display:flex;gap:7px;flex-wrap:wrap}
+.chip-btn{background:#09090d;color:#9e9eb3;border:1px solid #2b2b3d;padding:5px 11px;font-size:11px;font-weight:800;text-transform:uppercase;cursor:pointer;transition:.15s}
+.chip-btn:hover{color:#fff;border-color:#fa1e4e}
+.chip-btn.active{background:rgba(250,30,78,.22);color:#fff;border-color:#fa1e4e}
+.lfg-list{display:flex;flex-direction:column;gap:14px}
+.lfg-card{background:#12121a;border:1px solid #262636;padding:18px;transition:.18s}
+.lfg-card:hover{border-color:#fa1e4e}
+.lfg-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.lfg-badges{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.game-badge{background:#fa1e4e;color:#fff;font-size:11px;font-weight:900;padding:4px 9px;text-transform:uppercase;letter-spacing:.5px}
+.mode-badge{background:rgba(250,30,78,.16);border:1px solid rgba(250,30,78,.45);color:#ff85a1;font-size:10px;font-weight:800;padding:4px 8px;text-transform:uppercase}
+.slots-badge{background:#09090d;border:1px solid #2b2b3d;color:#86efac;font-size:11px;font-weight:800;padding:4px 9px}
+.lfg-author{color:#fff;font-size:14px;font-weight:800;margin-bottom:6px}
+.lfg-note{color:#c4c4d4;font-size:13px;line-height:1.55;margin-bottom:14px;white-space:pre-line}
+.lfg-bottom{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding-top:12px;border-top:1px solid #222230}
+.contact-code{background:#09090d;border:1px solid #2b2b3d;color:#ff85a1;padding:6px 10px;font-size:12px;font-weight:700}
+.hint-msg{color:#86efac;font-size:12px;font-weight:700;margin-left:8px}
+.notice{background:#12121a;border:1px solid #262636;border-left:3px solid #fa1e4e;padding:18px;color:#c4c4d4;font-size:13px}
 </style>
 </head>
 <body>
@@ -66,277 +62,274 @@ button.steam-btn:hover{background:#ff3864}
 <div class="nav-left">
 <a href="index.html" class="logo"><img src="STEM.png" alt="STEM"><span class="logo-text">STEM</span></a>
 <nav>
+<div class="nav-row">
 <a href="index.html">SKLEP</a>
 <a href="index.html#ogloszenia">OGŁOSZENIA</a>
 <a href="spolecznosc.html" class="active">SPOŁECZNOŚĆ</a>
 <a href="informacje.html">INFORMACJE</a>
 <a href="pomoc.html">POMOC</a>
+<a href="index.html#star" class="nav-star">STAR</a>
+</div>
+<div class="nav-row nav-subrow">
+<a href="darmowe.html">DARMOWE</a>
+<a href="promocje.html">PROMOCJE</a>
+<a href="ranking.html">RANKING</a>
+<a href="porownaj.html">PORÓWNYWARKA</a>
+<a href="premiery.html">PREMIERY</a>
+<a href="narzedzia.html">NARZĘDZIA</a>
+</div>
 </nav>
 </div>
 <div class="header-right">
-<button id="btnOpenLogin" class="login-btn" onclick="otworzLogin()">Zaloguj</button>
-<div id="userBadge" class="user-badge">
-<img id="userAvatarImg" class="user-avatar" src="STEM.png" alt="Avatar" onclick="otworzProfil()" title="Kliknij, aby zmienić avatar">
-<span id="userNickText" class="user-nick" style="display:none" onclick="otworzProfil()"></span>
-<a id="userNickLink" href="https://steamcommunity.com" target="_blank"></a>
-<span id="userEmailHint" class="user-email-hint"></span>
-<button class="logout-btn" onclick="otworzProfil()" title="Ustawienia profilu">[Profil]</button>
-<button class="logout-btn" onclick="wyloguj()">[Wyloguj]</button>
-</div>
 <a href="https://store.steampowered.com/about/" target="_blank" class="install-btn">⬇ Pobierz Steam</a>
 </div>
 </header>
 
 <main>
-<h2>Społeczność STEM</h2>
-<div class="discord-card">
-<a href="https://discord.gg/HKhbabC4Q7" target="_blank" rel="noopener noreferrer">
-<img src="DISCORD.png" alt="Discord STEM" class="discord-banner">
-</a>
-<div class="discord-info">
-<h3>Oficjalny serwer Discord STEM</h3>
-<p>Dołącz do naszej społeczności graczy! Rozmawiaj, szukaj ekipy do wspólnej gry i bądź na bieżąco z nowościami na naszym serwerze Discord.</p>
-<a href="https://discord.gg/HKhbabC4Q7" target="_blank" rel="noopener noreferrer" class="discord-btn">Dołącz na Discord</a>
+<div class="page-header">
+<div>
+<h1>Społeczność i szukanie ekipy (LFG)</h1>
+<p class="page-sub">Znajdź osoby do wspólnej gry, wystaw ogłoszenie z trybem i liczbą wolnych miejsc oraz skopiuj kontakt jednym kliknięciem.</p>
 </div>
+<input type="text" id="lfgSearch" class="lfg-input" style="max-width:250px" oninput="renderujLfg()" placeholder="Szukaj po grze, nicku lub opisie...">
 </div>
 
-<div class="socials-grid">
-<div class="social-box">
-<h3>TikTok STEM</h3>
-<p>Krótkie klipy, zajawki gier z katalogu oraz materiały ze świata STEM.</p>
-<a href="https://www.tiktok.com/@st_stem?is_from_webapp=1&sender_device=pc" target="_blank" rel="noopener noreferrer" class="social-link-btn">Otwórz TikToka</a>
+<section class="lfg-form-card" aria-label="Dodaj ogłoszenie LFG">
+<h2>Dodaj ogłoszenie „Szukam ekipy”</h2>
+<div class="lfg-grid">
+<input type="text" id="lfgNick" class="lfg-input" placeholder="Twój nick..." maxlength="40">
+<input type="text" id="lfgGame" list="gamesDatalist" class="lfg-input" placeholder="Gra (np. Counter-Strike 2)..." maxlength="80">
+<select id="lfgMode" class="lfg-select">
+<option value="CO-OP">CO-OP</option>
+<option value="RANKED">RANKED</option>
+<option value="LUŹNE">LUŹNE</option>
+<option value="EVENT">EVENT</option>
+</select>
+<select id="lfgSlots" class="lfg-select">
+<option value="Brakuje 1 gracza">Brakuje 1 gracza</option>
+<option value="Brakuje 2 graczy">Brakuje 2 graczy</option>
+<option value="Brakuje 3 graczy">Brakuje 3 graczy</option>
+<option value="Pełny skład / Wymiana">Pełny skład / Wymiana</option>
+</select>
 </div>
-<div class="social-box">
-<h3>YouTube STEM</h3>
-<p>Filmy, przeglądy, ogłoszenia i materiały wideo przygotowane dla społeczności.</p>
-<a href="https://www.youtube.com/@STEM-PL" target="_blank" rel="noopener noreferrer" class="social-link-btn">Otwórz YouTube</a>
+<input type="text" id="lfgContact" class="lfg-input" style="margin-bottom:12px" placeholder="Kontakt (nick Steam, kod znajomego lub Discord)..." maxlength="80">
+<textarea id="lfgNote" class="lfg-textarea" placeholder="Krótki opis: ranga, mikrofon, wiek, godzina startu..." maxlength="350"></textarea>
+<div style="display:flex;align-items:center;flex-wrap:wrap;gap:10px">
+<button type="button" class="steam-btn" onclick="dodajWpisLfg()">+ Opublikuj ogłoszenie</button>
+<span id="lfgStatusMsg" class="hint-msg"></span>
 </div>
+<datalist id="gamesDatalist"></datalist>
+</section>
+
+<div class="toolbar">
+<div class="chips" id="lfgModeChips">
+<button type="button" class="chip-btn active" data-mode="ALL" onclick="wybierzTrybLfg('ALL')">Wszystkie</button>
+<button type="button" class="chip-btn" data-mode="CO-OP" onclick="wybierzTrybLfg('CO-OP')">CO-OP</button>
+<button type="button" class="chip-btn" data-mode="RANKED" onclick="wybierzTrybLfg('RANKED')">RANKED</button>
+<button type="button" class="chip-btn" data-mode="LUŹNE" onclick="wybierzTrybLfg('LUŹNE')">LUŹNE</button>
+<button type="button" class="chip-btn" data-mode="EVENT" onclick="wybierzTrybLfg('EVENT')">EVENT</button>
 </div>
+<span id="lfgCountLabel" style="color:#9e9eb3;font-size:12px;font-weight:700"></span>
+</div>
+
+<div id="lfgList" class="lfg-list"></div>
+<div id="lfgEmpty" class="notice" style="display:none">Brak ogłoszeń LFG pasujących do wybranych filtrów.</div>
 </main>
 
-<div id="loginModal" class="modal" onclick="zamknijTlo(event)">
-<div class="modal-box">
-<button class="close-btn" onclick="zamknijLogin()">✕</button>
-<div class="modal-body">
-<h3 id="authTitle" style="margin-bottom:8px">Zaloguj do STEM</h3>
-<p style="color:#9e9eb3;font-size:13px;margin-bottom:16px;line-height:1.4">Konto chronione hasłem przez Supabase.</p>
-<div class="auth-tabs">
-<button type="button" id="tabLogin" class="auth-tab active" onclick="przelaczTryb('login')">Zaloguj się</button>
-<button type="button" id="tabRegister" class="auth-tab" onclick="przelaczTryb('register')">Załóż konto</button>
-</div>
-<div id="registerFields" style="display:none">
-<input type="text" id="inNick" class="login-input" placeholder="Twój nick (opcjonalnie)">
-<input type="text" id="inSteam" class="login-input" placeholder="Opcjonalnie: SteamID64 lub link https://steamcommunity.com...">
-<label for="inAvatarReg" class="file-label">Zdjęcie profilowe (opcjonalnie, max 2 MB):</label>
-<input type="file" id="inAvatarReg" class="login-input" accept="image/*">
-</div>
-<input type="email" id="inEmail" class="login-input" placeholder="Twój adres e-mail">
-<input type="password" id="inPass" class="login-input" placeholder="Hasło (min. 6 znaków)">
-<button id="btnAuthSubmit" class="steam-btn" style="width:100%;padding:12px" onclick="wyslijAuth()">Zaloguj się</button>
-</div>
-</div>
-</div>
-
-<div id="profileModal" class="modal" onclick="zamknijTlo(event)">
-<div class="modal-box">
-<button class="close-btn" onclick="zamknijProfil()">✕</button>
-<div class="modal-body">
-<h3>Twój profil STEM</h3>
-<div class="avatar-preview-box">
-<img id="profilePreviewImg" src="STEM.png" alt="Podgląd avatara">
-<div>
-<div id="profileNickDisplay" style="color:#fff;font-weight:800;font-size:16px"></div>
-<div id="profileEmailDisplay" style="color:#9e9eb3;font-size:12px"></div>
-</div>
-</div>
-<label for="inAvatarUpdate" class="file-label">Wybierz nowe zdjęcie profilowe (max 2 MB):</label>
-<input type="file" id="inAvatarUpdate" class="login-input" accept="image/*" onchange="podgladNowegoAvatara(event)">
-<button id="btnSaveAvatar" class="steam-btn" style="width:100%;padding:12px" onclick="zapiszNowyAvatar()">Zapisz zdjęcie profilowe</button>
-</div>
-</div>
-</div>
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
+<script src="gry.js"></script>
 <script>
-const SUPABASE_URL = "https://sfgfcthtrvftygmcltai.supabase.co";
-const SUPABASE_ANON_KEY = "sb_publishable_G0SGNyIzi2mBmPpzlW35bQ_rFVEMp1q";
-let sb = null;
-try {
-    if (window.supabase && typeof window.supabase.createClient === "function") {
-        sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+const LFG_STORAGE_KEY = "stem_gx_lfg_posts_v1";
+const STARTER_LFG = [
+    {
+        id: "starter-1",
+        nick: "Komet_PL",
+        game: "Counter-Strike 2",
+        mode: "RANKED",
+        slots: "Brakuje 2 graczy",
+        contact: "steam:// / Komet_PL#1042",
+        note: "Szukamy dwóch osób z mikrofonem na wieczorne mecze turniejowe. Mile widziana komunikacja i spokój.",
+        createdAt: Date.now() - 3600000,
+        custom: false
+    },
+    {
+        id: "starter-2",
+        nick: "NovaGX",
+        game: "Lethal Company",
+        mode: "LUŹNE",
+        slots: "Brakuje 3 graczy",
+        contact: "Discord: novagx",
+        note: "Luźny wieczorny run na księżycach — bez spiny, liczy się dobra zabawa i śmiech.",
+        createdAt: Date.now() - 7200000,
+        custom: false
     }
-} catch (err) {
-    console.error("Błąd inicjalizacji Supabase:", err);
+];
+
+let aktywnyTrybLfg = "ALL";
+
+function escapeHtml(str) {
+    return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
 }
 
-let trybAuth = "login";
-let aktualnyUser = null;
-
-function przelaczTryb(nowyTryb) {
-    trybAuth = nowyTryb;
-    const isReg = nowyTryb === "register";
-    document.getElementById("tabLogin").classList.toggle("active", !isReg);
-    document.getElementById("tabRegister").classList.toggle("active", isReg);
-    document.getElementById("registerFields").style.display = isReg ? "block" : "none";
-    document.getElementById("authTitle").innerText = isReg ? "Załóż konto STEM" : "Zaloguj do STEM";
-    document.getElementById("btnAuthSubmit").innerText = isReg ? "Utwórz konto" : "Zaloguj się";
+function wypelnijPodpowiedziGier() {
+    const dl = document.getElementById("gamesDatalist");
+    if (!dl || typeof gry === "undefined" || !Array.isArray(gry)) return;
+    dl.innerHTML = gry.map(function(g) {
+        return '<option value="' + escapeHtml(g.n || "") + '"></option>';
+    }).join("");
 }
 
-function zbudujUrlSteam(s) {
-    if (!s) return "";
-    if (s.indexOf("http") === 0) return s;
-    if (s.length === 17 && !isNaN(s)) return "https://steamcommunity.com/profiles/" + s;
-    return "https://steamcommunity.com/id/" + encodeURIComponent(s);
+function wczytajWlasneLfg() {
+    try {
+        const raw = localStorage.getItem(LFG_STORAGE_KEY);
+        const arr = raw ? JSON.parse(raw) : [];
+        return Array.isArray(arr) ? arr : [];
+    } catch (e) {
+        return [];
+    }
 }
 
-async function przeslijAvatarDoStorage(file, userId) {
-    if (!file) return null;
-    if (!file.type.startsWith("image/")) throw new Error("Wybierz poprawny plik graficzny.");
-    if (file.size > 2 * 1024 * 1024) throw new Error("Avatar może mieć maksymalnie 2 MB.");
-    const parts = file.name.split(".");
-    const ext = (parts.length > 1 ? parts.pop() : "png").toLowerCase().replace(/[^a-z0-9]/g, "") || "png";
-    const filePath = userId + "/avatar." + ext;
-
-    const { error: uploadError } = await sb.storage
-        .from("avatars")
-        .upload(filePath, file, { upsert: true, contentType: file.type });
-
-    if (uploadError) throw new Error("Nie udało się przesłać zdjęcia: " + uploadError.message);
-    const { data } = sb.storage.from("avatars").getPublicUrl(filePath);
-    return data.publicUrl + "?t=" + Date.now();
+function zapiszWlasneLfg(arr) {
+    try {
+        localStorage.setItem(LFG_STORAGE_KEY, JSON.stringify(arr));
+    } catch (e) {}
 }
 
-async function wyslijAuth() {
-    if (!sb) return alert("Brak połączenia z Supabase.");
-    const em = document.getElementById("inEmail").value.trim();
-    const pw = document.getElementById("inPass").value;
-    if (!em || !pw || pw.length < 6) return alert("Podaj poprawny e-mail i hasło (min. 6 znaków).");
+function wybierzTrybLfg(mode) {
+    aktywnyTrybLfg = mode || "ALL";
+    document.querySelectorAll("#lfgModeChips .chip-btn").forEach(function(b) {
+        b.classList.toggle("active", b.getAttribute("data-mode") === aktywnyTrybLfg);
+    });
+    renderujLfg();
+}
 
-    if (trybAuth === "register") {
-        const nick = document.getElementById("inNick").value.trim();
-        const steamUrl = zbudujUrlSteam(document.getElementById("inSteam").value.trim());
-        const avatarFile = document.getElementById("inAvatarReg").files[0];
+function dodajWpisLfg() {
+    const nick = document.getElementById("lfgNick").value.trim() || "Gracz STEM";
+    const game = document.getElementById("lfgGame").value.trim();
+    const mode = document.getElementById("lfgMode").value;
+    const slots = document.getElementById("lfgSlots").value;
+    const contact = document.getElementById("lfgContact").value.trim();
+    const note = document.getElementById("lfgNote").value.trim();
+    const statusMsg = document.getElementById("lfgStatusMsg");
 
-        const { data, error } = await sb.auth.signUp({
-            email: em,
-            password: pw,
-            options: { data: { nick: nick, steam_url: steamUrl, avatar_url: "" } }
-        });
-        if (error) return alert("Błąd rejestracji: " + error.message);
+    if (!game || !contact) {
+        return alert("Wpisz nazwę gry oraz kontakt (nick Steam lub Discord)!");
+    }
 
-        if (avatarFile && data && data.user && data.session) {
-            try {
-                const avatarUrl = await przeslijAvatarDoStorage(avatarFile, data.user.id);
-                if (avatarUrl) await sb.auth.updateUser({ data: { avatar_url: avatarUrl } });
-            } catch (avErr) {
-                alert("Konto utworzono, ale avatar nie został wysłany: " + avErr.message);
-            }
-        }
-        zamknijLogin();
-        await sprawdzSesje();
+    const customList = wczytajWlasneLfg();
+    customList.unshift({
+        id: "lfg-" + Date.now(),
+        nick: nick,
+        game: game,
+        mode: mode,
+        slots: slots,
+        contact: contact,
+        note: note || "Szukam ekipy do wspólnej gry.",
+        createdAt: Date.now(),
+        custom: true
+    });
+    zapiszWlasneLfg(customList);
+
+    document.getElementById("lfgGame").value = "";
+    document.getElementById("lfgContact").value = "";
+    document.getElementById("lfgNote").value = "";
+    if (statusMsg) {
+        statusMsg.innerText = "Ogłoszenie dodane!";
+        setTimeout(function() { statusMsg.innerText = ""; }, 2500);
+    }
+    renderujLfg();
+}
+
+function usunWpisLfg(id) {
+    const updated = wczytajWlasneLfg().filter(function(item) { return item.id !== id; });
+    zapiszWlasneLfg(updated);
+    renderujLfg();
+}
+
+function kopiujKontakt(contactText, btnEl) {
+    const prev = btnEl ? btnEl.innerText : "Kopiuj kontakt";
+    const done = function() {
+        if (!btnEl) return;
+        btnEl.innerText = "Skopiowano ✓";
+        setTimeout(function() { btnEl.innerText = prev; }, 1600);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(contactText).then(done).catch(done);
     } else {
-        const { error } = await sb.auth.signInWithPassword({ email: em, password: pw });
-        if (error) return alert("Nieprawidłowy e-mail lub hasło.");
-        zamknijLogin();
-        await sprawdzSesje();
+        done();
     }
 }
 
-function otworzProfil() {
-    if (!aktualnyUser) return;
-    const meta = aktualnyUser.user_metadata || {};
-    document.getElementById("profilePreviewImg").src = meta.avatar_url || "STEM.png";
-    document.getElementById("profileNickDisplay").innerText = meta.nick || aktualnyUser.email;
-    document.getElementById("profileEmailDisplay").innerText = aktualnyUser.email;
-    document.getElementById("inAvatarUpdate").value = "";
-    document.getElementById("profileModal").style.display = "flex";
-}
+function renderujLfg() {
+    const listEl = document.getElementById("lfgList");
+    const emptyEl = document.getElementById("lfgEmpty");
+    const cntEl = document.getElementById("lfgCountLabel");
+    const q = (document.getElementById("lfgSearch").value || "").toLowerCase().trim();
 
-function zamknijProfil() { document.getElementById("profileModal").style.display = "none"; }
+    const all = wczytajWlasneLfg().concat(STARTER_LFG).sort(function(a, b) {
+        return Number(b.createdAt || 0) - Number(a.createdAt || 0);
+    });
 
-function podgladNowegoAvatara(e) {
-    const file = e.target.files[0];
-    if (!file) return;
-    const reader = new FileReader();
-    reader.onload = function(ev) { document.getElementById("profilePreviewImg").src = ev.target.result; };
-    reader.readAsDataURL(file);
-}
+    const filtered = all.filter(function(item) {
+        if (aktywnyTrybLfg !== "ALL" && item.mode !== aktywnyTrybLfg) return false;
+        if (!q) return true;
+        const hay = (
+            String(item.nick || "") + " " +
+            String(item.game || "") + " " +
+            String(item.mode || "") + " " +
+            String(item.slots || "") + " " +
+            String(item.contact || "") + " " +
+            String(item.note || "")
+        ).toLowerCase();
+        return hay.indexOf(q) > -1;
+    });
 
-async function zapiszNowyAvatar() {
-    if (!sb || !aktualnyUser) return;
-    const file = document.getElementById("inAvatarUpdate").files[0];
-    if (!file) return alert("Wybierz plik ze zdjęciem!");
-    const btn = document.getElementById("btnSaveAvatar");
-    btn.disabled = true;
-    btn.innerText = "Przesyłanie...";
-    try {
-        const avatarUrl = await przeslijAvatarDoStorage(file, aktualnyUser.id);
-        const { error } = await sb.auth.updateUser({ data: { avatar_url: avatarUrl } });
-        if (error) throw new Error(error.message);
-        await sprawdzSesje();
-        zamknijProfil();
-    } catch (err) {
-        alert(err.message);
-    } finally {
-        btn.disabled = false;
-        btn.innerText = "Zapisz zdjęcie profilowe";
+    if (cntEl) cntEl.innerText = "Ogłoszeń LFG: " + filtered.length;
+
+    if (filtered.length === 0) {
+        listEl.innerHTML = "";
+        emptyEl.style.display = "block";
+        return;
     }
+
+    emptyEl.style.display = "none";
+    listEl.innerHTML = filtered.map(function(item) {
+        const timeStr = new Date(Number(item.createdAt || Date.now())).toLocaleString("pl-PL");
+        const safeContactAttr = escapeHtml(item.contact || "").replace(/'/g, "\\'");
+        const delBtn = item.custom
+            ? '<button type="button" class="clear-btn" onclick="usunWpisLfg(\'' + escapeHtml(item.id).replace(/'/g, "\\'") + '\')">Usuń</button>'
+            : "";
+
+        return (
+            '<article class="lfg-card">' +
+                '<div class="lfg-top">' +
+                    '<div class="lfg-badges">' +
+                        '<span class="game-badge">' + escapeHtml(item.game) + '</span>' +
+                        '<span class="mode-badge">' + escapeHtml(item.mode) + '</span>' +
+                        '<span class="slots-badge">' + escapeHtml(item.slots) + '</span>' +
+                    '</div>' +
+                    '<span style="color:#9e9eb3;font-size:12px">' + escapeHtml(timeStr) + '</span>' +
+                '</div>' +
+                '<div class="lfg-author">Autor: ' + escapeHtml(item.nick) + '</div>' +
+                '<p class="lfg-note">' + escapeHtml(item.note) + '</p>' +
+                '<div class="lfg-bottom">' +
+                    '<span class="contact-code">' + escapeHtml(item.contact) + '</span>' +
+                    '<div style="display:flex;gap:8px;flex-wrap:wrap">' +
+                        '<button type="button" class="clear-btn" onclick="kopiujKontakt(\'' + safeContactAttr + '\', this)">Kopiuj kontakt</button>' +
+                        delBtn +
+                    '</div>' +
+                '</div>' +
+            '</article>'
+        );
+    }).join("");
 }
 
-async function wyloguj() {
-    if (sb) await sb.auth.signOut();
-    aktualnyUser = null;
-    await sprawdzSesje();
-}
-
-async function sprawdzSesje() {
-    if (!sb) return;
-    try {
-        const { data: { user } } = await sb.auth.getUser();
-        aktualnyUser = user || null;
-        if (user) {
-            const meta = user.user_metadata || {};
-            const nick = meta.nick || user.email;
-            const steamUrl = meta.steam_url || "";
-            const avatarUrl = meta.avatar_url || "STEM.png";
-            document.getElementById("btnOpenLogin").style.display = "none";
-            document.getElementById("userBadge").style.display = "flex";
-            document.getElementById("userAvatarImg").src = avatarUrl;
-            const linkEl = document.getElementById("userNickLink");
-            const textEl = document.getElementById("userNickText");
-            if (steamUrl) {
-                linkEl.style.display = "inline";
-                textEl.style.display = "none";
-                linkEl.innerText = nick;
-                linkEl.href = steamUrl;
-            } else {
-                linkEl.style.display = "none";
-                textEl.style.display = "inline";
-                textEl.innerText = nick;
-            }
-        } else {
-            document.getElementById("btnOpenLogin").style.display = "inline-block";
-            document.getElementById("userBadge").style.display = "none";
-        }
-    } catch (err) {
-        console.error("Błąd sprawdzania sesji:", err);
-    }
-}
-
-function otworzLogin() { document.getElementById("loginModal").style.display = "flex"; }
-function zamknijLogin() { document.getElementById("loginModal").style.display = "none"; }
-function zamknijTlo(e) {
-    if (e.target.id === "loginModal") zamknijLogin();
-    if (e.target.id === "profileModal") zamknijProfil();
-}
-document.addEventListener("keydown", function(e) {
-    if (e.key === "Escape") { zamknijLogin(); zamknijProfil(); }
-});
-
-if (sb) {
-    sb.auth.onAuthStateChange(function() { sprawdzSesje(); });
-}
-sprawdzSesje();
+wypelnijPodpowiedziGier();
+renderujLfg();
 </script>
 </body>
 </html>
