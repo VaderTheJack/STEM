@@ -26,13 +26,26 @@ a.install-btn:hover,a.steam-btn:hover{background:#ff3864}
 main{max-width:1040px;margin:35px auto 55px;padding:0 20px}
 .page-header{margin-bottom:24px}
 h1{font-size:24px;color:#fff;letter-spacing:1.5px;text-transform:uppercase;border-left:4px solid #fa1e4e;padding-left:14px;margin-bottom:8px}
-h2{font-size:14px;letter-spacing:1.8px;color:#fff;text-transform:uppercase;border-left:3px solid #5865F2;padding-left:10px;margin-bottom:6px}
+h2{font-size:14px;letter-spacing:1.8px;color:#fff;text-transform:uppercase;border-left:3px solid #fa1e4e;padding-left:10px;margin-bottom:6px}
 .page-sub{color:#9e9eb3;font-size:14px;line-height:1.55}
-.dc-card{background:#12121a;border:1px solid #262636;border-left:4px solid #5865F2;padding:20px}
-.dc-top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
-.dc-desc{color:#9e9eb3;font-size:13px;line-height:1.55;max-width:650px}
+.socials-list{display:flex;flex-direction:column;gap:16px}
+.social-card{background:#12121a;border:1px solid #262636;border-left:4px solid #fa1e4e;padding:20px}
+.social-card.dc-card{border-left-color:#5865F2}
+.social-card.dc-card h2{border-left-color:#5865F2}
+.social-card.yt-card{border-left-color:#FF0000}
+.social-card.yt-card h2{border-left-color:#FF0000}
+.social-card.tt-card{border-left-color:#25F4EE}
+.social-card.tt-card h2{border-left-color:#25F4EE}
+.social-top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.social-left{display:flex;align-items:center;gap:14px;min-width:0;flex:1 1 280px}
+.social-icon{width:40px;height:40px;object-fit:contain;flex-shrink:0;display:block}
+.social-desc{color:#9e9eb3;font-size:13px;line-height:1.55;max-width:620px}
 .dc-btn{background:#5865F2 !important}
 .dc-btn:hover{background:#4752C4 !important}
+.yt-btn{background:#FF0000 !important}
+.yt-btn:hover{background:#CC0000 !important}
+.tt-btn{background:#161823 !important;border:1px solid #25F4EE !important}
+.tt-btn:hover{background:#25F4EE !important;color:#09090d !important}
 </style>
 </head>
 <body>
@@ -58,18 +71,49 @@ h2{font-size:14px;letter-spacing:1.8px;color:#fff;text-transform:uppercase;borde
 <main>
 <div class="page-header">
 <h1>Społeczność STEM</h1>
-<p class="page-sub">Dołącz na nasz serwer Discord, aby rozmawiać z innymi graczami.</p>
+<p class="page-sub">Dołącz na nasz serwer Discord oraz obserwuj kanały YouTube i TikTok.</p>
 </div>
 
-<section class="dc-card" aria-label="Serwer Discord STEM">
-<div class="dc-top">
+<div class="socials-list">
+<section class="social-card dc-card" aria-label="Serwer Discord STEM">
+<div class="social-top">
+<div class="social-left">
+<img src="DISCORD.png" alt="Discord" class="social-icon">
 <div>
 <h2>STEM-official discord server</h2>
-<p class="dc-desc">Rozmawiaj z innymi graczami, szukaj ekipy do wspólnej gry i zgłaszaj pomysły na rozwój STEM - GX Edition.</p>
+<p class="social-desc">Rozmawiaj z innymi graczami, szukaj ekipy do wspólnej gry i zgłaszaj pomysły na rozwój STEM - GX Edition.</p>
 </div>
-<a href="https://discord.gg/HKhbabC4Q7" target="_blank" rel="noopener noreferrer" class="steam-btn dc-btn">Dołącz na Discord</a>
+</div>
+<a href="https://discord.gg" target="_blank" rel="noopener noreferrer" class="steam-btn dc-btn">Dołącz na Discord</a>
 </div>
 </section>
+
+<section class="social-card yt-card" aria-label="Kanał YouTube STEM">
+<div class="social-top">
+<div class="social-left">
+<img src="yt.png" alt="YouTube" class="social-icon">
+<div>
+<h2>YouTube — @STEM-PL</h2>
+<p class="social-desc">Sprawdzaj materiały wideo, zapowiedzi i aktualizacje związane ze stroną STEM.</p>
+</div>
+</div>
+<a href="https://www.youtube.com/@STEM-PL" target="_blank" rel="noopener noreferrer" class="steam-btn yt-btn">Otwórz YouTube</a>
+</div>
+</section>
+
+<section class="social-card tt-card" aria-label="Profil TikTok STEM">
+<div class="social-top">
+<div class="social-left">
+<img src="tiktok.png" alt="TikTok" class="social-icon">
+<div>
+<h2>TikTok — @st_stem</h2>
+<p class="social-desc">Obserwuj profil STEM (@st_stem) na TikToku, aby nie przegapić krótkich klipów i nowości [0.1.13].</p>
+</div>
+</div>
+<a href="https://www.tiktok.com/@st_stem" target="_blank" rel="noopener noreferrer" class="steam-btn tt-btn">Otwórz TikTok</a>
+</div>
+</section>
+</div>
 </main>
 </body>
 </html>
