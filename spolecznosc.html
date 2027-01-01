@@ -112,7 +112,16 @@ textarea.login-input{min-height:96px;resize:vertical}
 </div>
 <a href="https://discord.gg" target="_blank" rel="noopener noreferrer" class="steam-btn dc-btn">Dołącz na Discord</a>
 </div>
-<div id="dcWidgetContainer" class="dc-widget-wrap"></div>
+<div class="dc-widget-wrap">
+<iframe
+  class="dc-widget"
+  src="https://discord.com"
+  allowtransparency="true"
+  frameborder="0"
+  sandbox="allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts"
+  title="Podgląd serwera Discord STEM"
+></iframe>
+</div>
 </section>
 
 <section class="social-card yt-card" aria-label="Kanał YouTube STEM">
@@ -181,7 +190,6 @@ STEM - GX Edition to niezależny projekt społecznościowy i nie jest powiązany
 </div>
 
 <script>
-const DISCORD_SERVER_ID = "1574830229896298670";
 const REVIEWS_STORAGE_KEY = "stem_site_reviews_v1";
 
 let wybranaOcena = 5;
@@ -193,20 +201,6 @@ function escapeHtml(str) {
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;")
         .replace(/'/g, "&#39;");
-}
-
-function renderujWidzetDiscorda() {
-    const wrap = document.getElementById("dcWidgetContainer");
-    const cleanId = String(DISCORD_SERVER_ID || "").replace(/\D/g, "");
-    if (!cleanId) {
-        wrap.innerHTML = "";
-        return;
-    }
-    wrap.innerHTML =
-        '<iframe class="dc-widget" src="https://discord.com' + encodeURIComponent(cleanId) + '&theme=dark" ' +
-        'allowtransparency="true" frameborder="0" ' +
-        'sandbox="allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts" ' +
-        'title="Podgląd serwera Discord STEM"></iframe>';
 }
 
 function gwiazdkiTekst(n) {
@@ -299,7 +293,6 @@ function zapiszOpinie() {
     renderujOpinie();
 }
 
-renderujWidzetDiscorda();
 renderujOpinie();
 </script>
 </body>
