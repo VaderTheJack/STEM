@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <link rel="icon" type="image/png" href="STEM.png">
 <link rel="shortcut icon" type="image/png" href="STEM.png">
-<title>Informacje - STEM - GX Edition</title>
+<title>Społeczność - STEM - GX Edition</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:"Segoe UI",Arial,sans-serif}
 body{background:radial-gradient(circle at top center,#1b1024 0%,#09090d 75%);color:#e4e4eb;min-height:100vh}
@@ -21,64 +21,57 @@ nav a.active,nav a:hover{color:#fa1e4e}
 nav a.nav-star{color:#1b1829;font-weight:700;letter-spacing:1.2px;transition:.2s}
 nav a.nav-star:hover{color:#5a4358}
 .header-right{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin-left:auto;flex-shrink:0}
-a.install-btn,button.steam-btn{background:#fa1e4e;color:#fff;text-decoration:none;border:none;padding:8px 13px;font-size:11px;font-weight:800;text-transform:uppercase;white-space:nowrap;cursor:pointer;flex-shrink:0;display:inline-flex;align-items:center;gap:6px}
-a.install-btn:hover,button.steam-btn:hover{background:#ff3864}
-.clear-btn{background:transparent;color:#9e9eb3;border:1px solid #2b2b3d;padding:7px 14px;font-weight:800;font-size:11px;text-transform:uppercase;cursor:pointer;white-space:nowrap;transition:.15s;text-decoration:none;display:inline-flex;align-items:center}
-.clear-btn:hover{color:#fff;border-color:#fa1e4e}
-main{max-width:1040px;margin:35px auto 55px;padding:0 20px}
-.page-header{margin-bottom:20px}
+a.install-btn,a.steam-btn,button.steam-btn{background:#fa1e4e;color:#fff;text-decoration:none;border:none;padding:9px 15px;font-size:11px;font-weight:800;text-transform:uppercase;white-space:nowrap;cursor:pointer;flex-shrink:0;display:inline-flex;align-items:center;gap:6px}
+a.install-btn:hover,a.steam-btn:hover,button.steam-btn:hover{background:#ff3864}
+main{max-width:1040px;margin:35px auto 32px;padding:0 20px}
+.page-header{margin-bottom:24px}
 h1{font-size:24px;color:#fff;letter-spacing:1.5px;text-transform:uppercase;border-left:4px solid #fa1e4e;padding-left:14px;margin-bottom:8px}
-h2{font-size:14px;letter-spacing:1.8px;color:#fff;text-transform:uppercase;border-left:3px solid #fa1e4e;padding-left:10px;margin-bottom:14px}
+h2{font-size:14px;letter-spacing:1.8px;color:#fff;text-transform:uppercase;border-left:3px solid #fa1e4e;padding-left:10px;margin-bottom:6px}
 .page-sub{color:#9e9eb3;font-size:14px;line-height:1.55}
-.fan-notice{background:#12121a;border:1px solid #262636;border-left:4px solid #fbbf24;padding:15px 18px;margin-bottom:24px;color:#d2d2e0;font-size:13px;line-height:1.6}
-.fan-notice strong{color:#fff}
-.status-card{background:#12121a;border:1px solid #262636;border-left:4px solid #fa1e4e;padding:18px;margin-bottom:24px}
-.status-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
-.status-top h2{margin-bottom:0;border-left:none;padding-left:0}
-.status-meta{color:#9e9eb3;font-size:12px}
-.status-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
-.service-box{background:#09090d;border:1px solid #262636;padding:14px;display:flex;flex-direction:column;gap:8px}
-.service-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.service-name{color:#fff;font-size:13px;font-weight:800;text-transform:uppercase;letter-spacing:.5px}
-.service-state{display:inline-flex;align-items:center;gap:6px;font-size:11px;font-weight:800;text-transform:uppercase}
-.dot{width:9px;height:9px;border-radius:50%;display:inline-block;flex-shrink:0}
-.dot.ok{background:#4ade80;box-shadow:0 0 8px rgba(74,222,128,.7)}
-.dot.warn{background:#fbbf24;box-shadow:0 0 8px rgba(251,191,36,.65)}
-.dot.err{background:#fa1e4e;box-shadow:0 0 8px rgba(250,30,78,.7)}
-.dot.load{background:#9e9eb3}
-.service-state.ok{color:#86efac}
-.service-state.warn{color:#fde047}
-.service-state.err{color:#ff85a1}
-.service-state.load{color:#b8b8cc}
-.service-detail{color:#9e9eb3;font-size:12px;line-height:1.45}
-.service-latency{color:#d2d2e0;font-size:11px;font-weight:700}
-.overview-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;margin-bottom:28px}
-.info-tile{background:#12121a;border:1px solid #262636;padding:16px;transition:.2s}
-.info-tile:hover{border-color:#fa1e4e;transform:translateY(-2px)}
-.info-tile-title{color:#fa1e4e;font-size:11px;font-weight:900;text-transform:uppercase;letter-spacing:.8px;margin-bottom:6px}
-.info-tile-val{color:#fff;font-size:16px;font-weight:800;margin-bottom:6px}
-.info-tile-desc{color:#9e9eb3;font-size:12px;line-height:1.5}
-.changelog-section{background:#12121a;border:1px solid #262636;padding:20px}
-.changelog-controls{display:flex;flex-direction:column;gap:12px;margin-bottom:20px;padding-bottom:16px;border-bottom:1px solid #222230}
-.search-row{display:flex;gap:10px;flex-wrap:wrap}
-.search-row input{flex:1 1 240px;background:#09090d;border:1px solid #2b2b3d;color:#fff;padding:9px 12px;font-size:13px;outline:none}
-.search-row input:focus{border-color:#fa1e4e}
-.filter-chips{display:flex;align-items:center;gap:7px;flex-wrap:wrap}
-.chip-btn{background:#09090d;color:#9e9eb3;border:1px solid #2b2b3d;padding:5px 11px;font-size:11px;font-weight:700;text-transform:uppercase;cursor:pointer;transition:.15s}
-.chip-btn:hover{color:#fff;border-color:#fa1e4e}
-.chip-btn.active{background:rgba(250,30,78,.2);color:#fff;border-color:#fa1e4e}
-.timeline{display:flex;flex-direction:column;gap:14px}
-.log-item{background:#09090d;border:1px solid #262636;border-left:3px solid #fa1e4e;padding:15px 16px}
-.log-head{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
-.log-ver-wrap{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.ver-badge{background:#fa1e4e;color:#fff;font-size:11px;font-weight:900;padding:3px 8px;letter-spacing:.5px}
-.cat-badge{background:rgba(250,30,78,.15);border:1px solid rgba(250,30,78,.45);color:#ff85a1;font-size:10px;font-weight:800;padding:3px 8px;text-transform:uppercase}
-.log-date{color:#9e9eb3;font-size:12px;font-weight:700}
-.log-title{color:#fff;font-size:16px;font-weight:800;margin-bottom:8px}
-.log-list{margin-left:18px;color:#c4c4d4;font-size:13px;line-height:1.6}
-.log-list li{margin-bottom:4px}
-.empty-log{display:none;text-align:center;color:#9e9eb3;padding:24px;font-size:13px}
-.quick-links{margin-top:24px;display:flex;gap:10px;flex-wrap:wrap}
+.socials-list{display:flex;flex-direction:column;gap:16px;margin-bottom:28px}
+.social-card{background:#12121a;border:1px solid #262636;border-left:4px solid #fa1e4e;padding:20px}
+.social-card.dc-card{border-left-color:#5865F2}
+.social-card.dc-card h2{border-left-color:#5865F2}
+.social-card.yt-card{border-left-color:#FF0000}
+.social-card.yt-card h2{border-left-color:#FF0000}
+.social-card.tt-card{border-left-color:#25F4EE}
+.social-card.tt-card h2{border-left-color:#25F4EE}
+.social-top{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.social-left{display:flex;align-items:center;gap:14px;min-width:0;flex:1 1 280px}
+.social-icon{width:40px;height:40px;object-fit:contain;flex-shrink:0;display:block}
+.social-desc{color:#9e9eb3;font-size:13px;line-height:1.55;max-width:620px}
+.dc-btn{background:#5865F2 !important}
+.dc-btn:hover{background:#4752C4 !important}
+.yt-btn{background:#FF0000 !important}
+.yt-btn:hover{background:#CC0000 !important}
+.tt-btn{background:#161823 !important;border:1px solid #25F4EE !important}
+.tt-btn:hover{background:#25F4EE !important;color:#09090d !important}
+.dc-widget-wrap{margin-top:16px}
+.dc-widget{width:100%;height:340px;border:1px solid #262636;background:#09090d;display:block}
+.reviews-card-box{background:#12121a;border:1px solid #262636;padding:22px}
+.reviews-header{display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:18px}
+.rating-summary{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:10px}
+.rating-score{color:#fff;font-size:24px;font-weight:900}
+.rating-stars-display{color:#fbbf24;font-size:18px;letter-spacing:2px}
+.rating-count-text{color:#9e9eb3;font-size:12px}
+.reviews-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+.review-item{background:#09090d;border:1px solid #262636;padding:14px;display:flex;flex-direction:column;gap:8px}
+.review-item-top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.review-author{color:#fff;font-size:13px;font-weight:800}
+.review-stars{color:#fbbf24;font-size:13px;letter-spacing:1px;flex-shrink:0}
+.review-text{color:#c4c4d4;font-size:13px;line-height:1.5;white-space:pre-line}
+.review-date{color:#7a7a94;font-size:11px}
+.empty-box{background:#09090d;border:1px solid #262636;padding:16px;color:#9e9eb3;font-size:13px;grid-column:1/-1}
+.modal{display:none;position:fixed;inset:0;background:rgba(5,5,10,.88);z-index:999;justify-content:center;align-items:center;padding:20px}
+.modal-box{background:#12121a;border:1px solid #fa1e4e;max-width:450px;width:100%;padding:24px;position:relative;box-shadow:0 0 35px rgba(250,30,78,.5)}
+.close-btn{position:absolute;top:12px;right:12px;background:#0d0d12;color:#fff;border:1px solid #fa1e4e;width:34px;height:34px;font-size:18px;font-weight:bold;cursor:pointer}
+.star-picker{display:flex;gap:8px;margin:12px 0 14px}
+.star-choice-btn{background:#09090d;border:1px solid #2b2b3d;color:#6c6c85;font-size:26px;line-height:1;padding:8px 12px;cursor:pointer}
+.star-choice-btn.active,.star-choice-btn:hover{border-color:#fbbf24;color:#fbbf24;background:rgba(251,191,36,.12)}
+.login-input{width:100%;background:#09090d;border:1px solid #2b2b3d;color:#fff;padding:10px 12px;margin-bottom:12px;font-size:14px;outline:none}
+.login-input:focus{border-color:#fa1e4e}
+textarea.login-input{min-height:96px;resize:vertical}
+.site-footer{max-width:1040px;margin:12px auto 32px;padding:16px 20px 0;border-top:1px solid #262636;color:#8c8ca6;font-size:12px;line-height:1.55;text-align:center}
 </style>
 </head>
 <body>
@@ -89,8 +82,8 @@ h2{font-size:14px;letter-spacing:1.8px;color:#fff;text-transform:uppercase;borde
 <div class="nav-row">
 <a href="index.html">SKLEP</a>
 <a href="index.html#ogloszenia">OGŁOSZENIA</a>
-<a href="spolecznosc.html">SPOŁECZNOŚĆ</a>
-<a href="informacje.html" class="active">INFORMACJE</a>
+<a href="spolecznosc.html" class="active">SPOŁECZNOŚĆ</a>
+<a href="informacje.html">INFORMACJE</a>
 <a href="pomoc.html">POMOC</a>
 <a href="index.html#star" class="nav-star">STAR</a>
 </div>
@@ -103,154 +96,103 @@ h2{font-size:14px;letter-spacing:1.8px;color:#fff;text-transform:uppercase;borde
 
 <main>
 <div class="page-header">
-<h1>Informacje o platformie STEM</h1>
-<p class="page-sub">Sprawdź aktualny status usług na żywo, najważniejsze funkcje oraz historię aktualizacji STEM - GX Edition.</p>
+<h1>Społeczność STEM</h1>
+<p class="page-sub">Dołącz na nasz serwer Discord, obserwuj kanały YouTube i TikTok oraz sprawdź opinie o stronie.</p>
 </div>
 
-<section class="fan-notice" aria-label="Informacja o projekcie fanowskim">
-<strong>Projekt fanowski:</strong> STEM - GX Edition to niezależny projekt społecznościowy i nie jest powiązany z Valve ani Steam. Wszystkie zakupy i pobieranie gier odbywają się bezpośrednio w oficjalnym sklepie i aplikacji Steam.
-</section>
-
-<section class="status-card" aria-label="Status usług na żywo">
-<div class="status-top">
+<div class="socials-list">
+<section class="social-card dc-card" aria-label="Serwer Discord STEM">
+<div class="social-top">
+<div class="social-left">
+<img src="DISCORD.png" alt="Discord" class="social-icon">
 <div>
-<h2>Status usług na żywo</h2>
-<div id="statusLastChecked" class="status-meta">Trwa sprawdzanie połączeń...</div>
+<h2>STEM-official discord server</h2>
+<p class="social-desc">Rozmawiaj z innymi graczami, szukaj ekipy do wspólnej gry i zgłaszaj pomysły na rozwój STEM - GX Edition.</p>
 </div>
-<button type="button" class="steam-btn" onclick="sprawdzStatusUslug()">↻ Odśwież status</button>
 </div>
-<div class="status-grid">
-<div class="service-box">
-<div class="service-head">
-<span class="service-name">Baza Supabase</span>
-<span id="stateSupabase" class="service-state load"><span class="dot load"></span>Sprawdzanie...</span>
+<a href="https://discord.gg" target="_blank" rel="noopener noreferrer" class="steam-btn dc-btn">Dołącz na Discord</a>
 </div>
-<div id="detailSupabase" class="service-detail">Logowanie, ogłoszenia, opinie i reakcje.</div>
-<div id="latSupabase" class="service-latency">Czas odpowiedzi: —</div>
-</div>
-
-<div class="service-box">
-<div class="service-head">
-<span class="service-name">Ceny Steam (PL)</span>
-<span id="stateSteamPrices" class="service-state load"><span class="dot load"></span>Sprawdzanie...</span>
-</div>
-<div id="detailSteamPrices" class="service-detail">Pobieranie aktualnych cen i promocji przez proxy.</div>
-<div id="latSteamPrices" class="service-latency">Czas odpowiedzi: —</div>
-</div>
-
-<div class="service-box">
-<div class="service-head">
-<span class="service-name">Statystyki graczy</span>
-<span id="stateSteamPlayers" class="service-state load"><span class="dot load"></span>Sprawdzanie...</span>
-</div>
-<div id="detailSteamPlayers" class="service-detail">Liczba osób aktualnie grających na Steam.</div>
-<div id="latSteamPlayers" class="service-latency">Czas odpowiedzi: —</div>
-</div>
+<div class="dc-widget-wrap">
+<iframe
+  class="dc-widget"
+  src="https://discord.com"
+  allowtransparency="true"
+  frameborder="0"
+  sandbox="allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts"
+  title="Podgląd serwera Discord STEM"
+></iframe>
 </div>
 </section>
 
-<section class="overview-grid" aria-label="Podsumowanie funkcji">
-<div class="info-tile">
-<div class="info-tile-title">Sklep i filtry</div>
-<div class="info-tile-val">Dopasowanie PC</div>
-<div class="info-tile-desc">Zwijane panele wydajności, pamięci RAM, wolnego miejsca na dysku, tagów, ulubionych i sortowania.</div>
+<section class="social-card yt-card" aria-label="Kanał YouTube STEM">
+<div class="social-top">
+<div class="social-left">
+<img src="yt.png" alt="YouTube" class="social-icon">
+<div>
+<h2>YouTube — @STEM-PL</h2>
+<p class="social-desc">Sprawdzaj materiały wideo, zapowiedzi i aktualizacje związane ze stroną STEM.</p>
 </div>
-<div class="info-tile">
-<div class="info-tile-title">Ogłoszenia</div>
-<div class="info-tile-val">Reakcje i tagi</div>
-<div class="info-tile-desc">Przypięte wpisy, odznaki NOWOŚĆ, wyszukiwarka ogłoszeń oraz reakcje 🔥, 👍, ❤️.</div>
 </div>
-<div class="info-tile">
-<div class="info-tile-title">Konto użytkownika</div>
-<div class="info-tile-val">Supabase Auth</div>
-<div class="info-tile-desc">Bezpieczne logowanie, własny avatar, profil z zakładką Ulubione oraz oceny strony.</div>
-</div>
-<div class="info-tile">
-<div class="info-tile-title">Wsparcie</div>
-<div class="info-tile-val">Centrum FAQ</div>
-<div class="info-tile-desc">Rozwijany akordeon z wyszukiwarką problemów i instrukcjami dla Steam oraz PC.</div>
+<a href="https://youtube.com" target="_blank" rel="noopener noreferrer" class="steam-btn yt-btn">Otwórz YouTube</a>
 </div>
 </section>
 
-<section class="changelog-section" aria-label="Dziennik zmian">
-<h2>Changelog / Historia aktualizacji</h2>
-<div class="changelog-controls">
-<div class="search-row">
-<input type="text" id="logSearchInput" oninput="renderujChangelog()" placeholder="Szukaj w historii zmian (np. reakcje, faq, dysk, supabase)...">
-<button type="button" class="clear-btn" onclick="wyczyscChangelog()">Reset</button>
+<section class="social-card tt-card" aria-label="Profil TikTok STEM">
+<div class="social-top">
+<div class="social-left">
+<img src="tiktok.png" alt="TikTok" class="social-icon">
+<div>
+<h2>TikTok — @st_stem</h2>
+<p class="social-desc">Obserwuj profil STEM (@st_stem) na TikToku, aby nie przegapić krótkich klipów i nowości.</p>
 </div>
-<div id="logCategoryChips" class="filter-chips">
-<button type="button" class="chip-btn active" data-cat="ALL" onclick="wybierzKategorieLog('ALL')">Wszystkie</button>
-<button type="button" class="chip-btn" data-cat="SKLEP" onclick="wybierzKategorieLog('SKLEP')">Sklep i PC</button>
-<button type="button" class="chip-btn" data-cat="OGŁOSZENIA" onclick="wybierzKategorieLog('OGŁOSZENIA')">Ogłoszenia</button>
-<button type="button" class="chip-btn" data-cat="POMOC" onclick="wybierzKategorieLog('POMOC')">Pomoc i Info</button>
-<button type="button" class="chip-btn" data-cat="KONTO" onclick="wybierzKategorieLog('KONTO')">Konto i UI</button>
 </div>
+<a href="https://tiktok.com" target="_blank" rel="noopener noreferrer" class="steam-btn tt-btn">Otwórz TikTok</a>
+</div>
+</section>
 </div>
 
-<div id="changelogList" class="timeline"></div>
-<div id="changelogEmpty" class="empty-log">Brak wpisów w historii zmian pasujących do wyszukiwania.</div>
-
-<div class="quick-links">
-<a href="index.html" class="clear-btn">← Wróć do sklepu</a>
-<a href="index.html#ogloszenia" class="clear-btn">Portal ogłoszeń</a>
-<a href="pomoc.html" class="clear-btn">Centrum FAQ</a>
+<section id="reviewsSection" class="reviews-card-box" aria-label="Opinie o stronie STEM">
+<div class="reviews-header">
+<div>
+<h2>Opinie o stronie STEM</h2>
+<div class="rating-summary">
+<span id="avgRatingScore" class="rating-score">0.0 / 5</span>
+<span id="avgRatingStars" class="rating-stars-display">☆☆☆☆☆</span>
+<span id="ratingCountLabel" class="rating-count-text">(0 opinii)</span>
 </div>
+</div>
+<button type="button" id="btnOpenReviewModal" class="steam-btn" onclick="otworzModalOpinii()">Dodaj opinię</button>
+</div>
+<div id="reviewsList" class="reviews-list"></div>
 </section>
 </main>
 
+<footer class="site-footer">
+STEM - GX Edition to niezależny projekt społecznościowy i nie jest powiązany z Valve ani Steam.
+</footer>
+
+<div id="reviewModal" class="modal" onclick="zamknijTlo(event)">
+<div class="modal-box">
+<button type="button" class="close-btn" onclick="zamknijModalOpinii()">✕</button>
+<h3 style="color:#fff;margin-bottom:6px">Oceń stronę STEM</h3>
+<p style="color:#9e9eb3;font-size:13px">Wybierz od 1 do 5 gwiazdek i napisz krótką opinię o stronie.</p>
+<div class="star-picker" id="starPicker">
+<button type="button" class="star-choice-btn" data-val="1" onclick="wybierzGwiazdki(1)" aria-label="1 gwiazdka">★</button>
+<button type="button" class="star-choice-btn" data-val="2" onclick="wybierzGwiazdki(2)" aria-label="2 gwiazdki">★</button>
+<button type="button" class="star-choice-btn" data-val="3" onclick="wybierzGwiazdki(3)" aria-label="3 gwiazdki">★</button>
+<button type="button" class="star-choice-btn" data-val="4" onclick="wybierzGwiazdki(4)" aria-label="4 gwiazdki">★</button>
+<button type="button" class="star-choice-btn" data-val="5" onclick="wybierzGwiazdki(5)" aria-label="5 gwiazdek">★</button>
+</div>
+<input type="text" id="reviewAuthorInput" class="login-input" placeholder="Twój nick">
+<textarea id="reviewTextInput" class="login-input" placeholder="Napisz swoją opinię o stronie..."></textarea>
+<button type="button" class="steam-btn" onclick="zapiszOpinie()">Zapisz opinię</button>
+</div>
+</div>
+
 <script>
-const SUPABASE_URL = "https://supabase.co";
-const SUPABASE_ANON_KEY = "sb_publishable_G0SGNyIzi2mBmPpzlW35bQ_rFVEMp1q";
+const REVIEWS_STORAGE_KEY = "stem_site_reviews_v1";
 
-const CHANGELOG = [
-    {
-        ver: "v2.4",
-        date: "Grudzień 2026",
-        cat: "POMOC",
-        title: "Status usług na żywo i interaktywny Changelog",
-        items: [
-            "Dodano monitorowanie połączenia z bazą Supabase oraz API cen i graczy Steam z pomiarem czasu odpowiedzi.",
-            "Wprowadzono przeszukiwalną oś czasu zmian z filtrami kategorii w zakładce Informacje.",
-            "Dodano rozwijane FAQ (akordeon) z wyszukiwarką problemów w zakładce Pomoc."
-        ]
-    },
-    {
-        ver: "v2.3",
-        date: "Grudzień 2026",
-        cat: "OGŁOSZENIA",
-        title: "Reakcje pod ogłoszeniami, wyszukiwarka i tagi",
-        items: [
-            "Pod każdym ogłoszeniem pojawiły się reakcje 🔥, 👍 i ❤️ z obsługą Supabase oraz lokalnym zapisem zapasowym.",
-            "Dodano wyszukiwarkę ogłoszeń (po tytule, treści i autorze) oraz dynamiczne filtry po tagach.",
-            "Utrzymano wyróżnienie przypiętych wpisów oraz plakietki NOWOŚĆ."
-        ]
-    },
-    {
-        ver: "v2.2",
-        date: "Grudzień 2026",
-        cat: "SKLEP",
-        title: "Zwijane paski dopasowania PC i filtrów sklepu",
-        items: [
-            "Pasek dopasowania pod komputer, RAM i wolne miejsce na dysku można zwinąć i rozwinąć jednym kliknięciem.",
-            "Pasek kategorii, przycisku „Tylko ulubione” i sortowania również otrzymał tryb kompaktowy z podsumowaniem.",
-            "Stan zwinięcia zapisuje się w pamięci przeglądarki (localStorage)."
-        ]
-    },
-    {
-        ver: "v2.1",
-        date: "Listopad 2026",
-        cat: "KONTO",
-        title: "Ulubione gry w profilu i opinie o stronie",
-        items: [
-            "Dodano zakładkę Ulubione w oknie profilu użytkownika oraz serduszka na kartach gier.",
-            "Wprowadzono system ocen w gwiazdkach i komentarzy o stronie zapisywanych w Supabase.",
-            "Usprawniono podgląd i aktualizację zdjęcia profilowego (avatar do 2 MB)."
-        ]
-    }
-];
-
-let aktywnaKategoriaLog = "ALL";
+let wybranaOcena = 5;
 
 function escapeHtml(str) {
     return String(str || "")
@@ -258,154 +200,100 @@ function escapeHtml(str) {
         .replace(/</g, "&lt;")
         .replace(/>/g, "&gt;")
         .replace(/"/g, "&quot;")
-        .replace(/'/g, "'");
+        .replace(/'/g, "&#39;");
 }
 
-function ustawStatusKarty(prefix, stan, tekst, szczegoly, ms) {
-    const stateEl = document.getElementById("state" + prefix);
-    const detailEl = document.getElementById("detail" + prefix);
-    const latEl = document.getElementById("lat" + prefix);
-    if (stateEl) {
-        stateEl.className = "service-state " + stan;
-        stateEl.innerHTML = '<span class="dot ' + stan + '"></span>' + escapeHtml(tekst);
-    }
-    if (detailEl && szczegoly) detailEl.innerText = szczegoly;
-    if (latEl) {
-        latEl.innerText = typeof ms === "number" ? "Czas odpowiedzi: " + ms + " ms" : "Czas odpowiedzi: —";
-    }
+function gwiazdkiTekst(n) {
+    const ile = Math.max(0, Math.min(5, Math.round(Number(n) || 0)));
+    return "★".repeat(ile) + "☆".repeat(5 - ile);
 }
 
-async function testujEndpoint(url, options, timeoutMs) {
-    const controller = new AbortController();
-    const timer = setTimeout(function() { controller.abort(); }, timeoutMs || 6500);
-    const start = performance.now();
+function pobierzOpinieLokalne() {
     try {
-        const resp = await fetch(url, Object.assign({}, options || {}, { signal: controller.signal }));
-        const ms = Math.round(performance.now() - start);
-        return { ok: resp.ok, status: resp.status, ms: ms };
-    } catch (err) {
-        const ms = Math.round(performance.now() - start);
-        return { ok: false, status: 0, ms: ms, error: err };
-    } finally {
-        clearTimeout(timer);
+        const raw = localStorage.getItem(REVIEWS_STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+    } catch (e) {
+        return [];
     }
 }
 
-async function sprawdzStatusUslug() {
-    const lastEl = document.getElementById("statusLastChecked");
-    if (lastEl) lastEl.innerText = "Sprawdzanie połączeń...";
+function renderujOpinie() {
+    const listEl = document.getElementById("reviewsList");
+    const scoreEl = document.getElementById("avgRatingScore");
+    const starsEl = document.getElementById("avgRatingStars");
+    const countEl = document.getElementById("ratingCountLabel");
+    const reviews = pobierzOpinieLokalne();
 
-    ustawStatusKarty("Supabase", "load", "Sprawdzanie...", "Logowanie, ogłoszenia, opinie i reakcje.");
-    ustawStatusKarty("SteamPrices", "load", "Sprawdzanie...", "Pobieranie aktualnych cen i promocji przez proxy.");
-    ustawStatusKarty("SteamPlayers", "load", "Sprawdzanie...", "Liczba osób aktualnie grających na Steam.");
-
-    const [supaRes, priceRes, playersRes] = await Promise.all([
-        testujEndpoint(
-            SUPABASE_URL + "/rest/v1/site_stats?select=key&limit=1",
-            { headers: { apikey: SUPABASE_ANON_KEY } },
-            6000
-        ),
-        testujEndpoint(
-            "https://cors.dev" + "https://steampowered.com",
-            {},
-            7000
-        ),
-        testujEndpoint(
-            "https://cors.dev" + "https://steampowered.com",
-            {},
-            7000
-        )
-    ]);
-
-    if (supaRes.ok) {
-        ustawStatusKarty("Supabase", "ok", "Online", "Połączono z bazą Supabase.", supaRes.ms);
-    } else if (supaRes.status > 0) {
-        ustawStatusKarty("Supabase", "warn", "HTTP " + supaRes.status, "Serwer odpowiada, ale zwrócił nietypowy status.", supaRes.ms);
-    } else {
-        ustawStatusKarty("Supabase", "err", "Offline", "Brak odpowiedzi lub blokada sieci/VPN.", supaRes.ms);
-    }
-
-    if (priceRes.ok) {
-        ustawStatusKarty("SteamPrices", "ok", "Online", "Proxy cen Steam odpowiada poprawnie.", priceRes.ms);
-    } else if (priceRes.status > 0) {
-        ustawStatusKarty("SteamPrices", "warn", "Ograniczone", "Proxy zwróciło HTTP " + priceRes.status + " — działają ceny zapasowe.", priceRes.ms);
-    } else {
-        ustawStatusKarty("SteamPrices", "err", "Niedostępne", "Chwilowy brak połączenia — działają ceny z katalogu.", priceRes.ms);
-    }
-
-    if (playersRes.ok) {
-        ustawStatusKarty("SteamPlayers", "ok", "Online", "Licznik graczy na żywo działa poprawnie.", playersRes.ms);
-    } else if (playersRes.status > 0) {
-        ustawStatusKarty("SteamPlayers", "warn", "Ograniczone", "API graczy zwróciło HTTP " + playersRes.status + ".", playersRes.ms);
-    } else {
-        ustawStatusKarty("SteamPlayers", "err", "Niedostępne", "Brak odpowiedzi z endpointu liczby graczy.", playersRes.ms);
-    }
-
-    if (lastEl) {
-        lastEl.innerText = "Ostatnie sprawdzenie: " + new Date().toLocaleTimeString("pl-PL");
-    }
-}
-
-function wybierzKategorieLog(cat) {
-    aktywnaKategoriaLog = cat || "ALL";
-    document.querySelectorAll("#logCategoryChips .chip-btn").forEach(function(btn) {
-        btn.classList.toggle("active", btn.getAttribute("data-cat") === aktywnaKategoriaLog);
-    });
-    renderujChangelog();
-}
-
-function wyczyscChangelog() {
-    document.getElementById("logSearchInput").value = "";
-    aktywnaKategoriaLog = "ALL";
-    document.querySelectorAll("#logCategoryChips .chip-btn").forEach(function(btn) {
-        btn.classList.toggle("active", btn.getAttribute("data-cat") === "ALL");
-    });
-    renderujChangelog();
-}
-
-function renderujChangelog() {
-    const listEl = document.getElementById("changelogList");
-    const emptyEl = document.getElementById("changelogEmpty");
-    const q = (document.getElementById("logSearchInput").value || "").toLowerCase().trim();
-
-    const filtered = CHANGELOG.filter(function(entry) {
-        if (aktywnaKategoriaLog !== "ALL" && entry.cat !== aktywnaKategoriaLog) {
-            return false;
-        }
-        if (!q) return true;
-        const hay = (entry.ver + " " + entry.date + " " + entry.cat + " " + entry.title + " " + entry.items.join(" ")).toLowerCase();
-        return hay.indexOf(q) > -1;
-    });
-
-    if (filtered.length === 0) {
-        listEl.innerHTML = "";
-        emptyEl.style.display = "block";
+    if (reviews.length === 0) {
+        scoreEl.innerText = "0.0 / 5";
+        starsEl.innerText = "☆☆☆☆☆";
+        countEl.innerText = "(0 opinii)";
+        listEl.innerHTML = '<div class="empty-box">Brak opinii o stronie. Bądź pierwszą osobą, która wystawi gwiazdki!</div>';
         return;
     }
 
-    emptyEl.style.display = "none";
-    listEl.innerHTML = filtered.map(function(entry) {
-        const itemsHtml = entry.items.map(function(i) {
-            return "<li>" + escapeHtml(i) + "</li>";
-        }).join("");
+    const suma = reviews.reduce(function (acc, r) { return acc + (Number(r.rating) || 0); }, 0);
+    const srednia = suma / reviews.length;
+    scoreEl.innerText = srednia.toFixed(1) + " / 5";
+    starsEl.innerText = gwiazdkiTekst(srednia);
+    countEl.innerText = "(" + reviews.length + " opinii)";
+
+    listEl.innerHTML = reviews.map(function (r) {
         return (
-            '<article class="log-item">' +
-                '<div class="log-head">' +
-                    '<div class="log-ver-wrap">' +
-                        '<span class="ver-badge">' + escapeHtml(entry.ver) + '</span>' +
-                        '<span class="cat-badge">' + escapeHtml(entry.cat) + '</span>' +
-                    '</div>' +
-                    '<span class="log-date">' + escapeHtml(entry.date) + '</span>' +
+            '<article class="review-item">' +
+                '<div class="review-item-top">' +
+                    '<span class="review-author">' + escapeHtml(r.author || "Gracz") + '</span>' +
+                    '<span class="review-stars">' + gwiazdkiTekst(r.rating) + '</span>' +
                 '</div>' +
-                '<div class="log-title">' + escapeHtml(entry.title) + '</div>' +
-                '<ul class="log-list">' + itemsHtml + '</ul>' +
+                '<div class="review-text">' + escapeHtml(r.text || "") + '</div>' +
+                '<div class="review-date">' + escapeHtml(r.date || "") + '</div>' +
             '</article>'
         );
     }).join("");
 }
 
-renderujChangelog();
-sprawdzStatusUslug();
+function wybierzGwiazdki(val) {
+    wybranaOcena = val;
+    document.querySelectorAll("#starPicker .star-choice-btn").forEach(function (btn) {
+        btn.classList.toggle("active", Number(btn.getAttribute("data-val")) <= val);
+    });
+}
+
+function otworzModalOpinii() {
+    wybierzGwiazdki(wybranaOcena);
+    document.getElementById("reviewModal").style.display = "flex";
+}
+
+function zamknijModalOpinii() {
+    document.getElementById("reviewModal").style.display = "none";
+}
+
+function zamknijTlo(e) {
+    if (e.target && e.target.id === "reviewModal") {
+        zamknijModalOpinii();
+    }
+}
+
+function zapiszOpinie() {
+    const author = (document.getElementById("reviewAuthorInput").value || "").trim() || "Gracz";
+    const text = (document.getElementById("reviewTextInput").value || "").trim();
+    if (!text) return;
+
+    const reviews = pobierzOpinieLokalne();
+    reviews.unshift({
+        author: author,
+        rating: wybranaOcena,
+        text: text,
+        date: new Date().toLocaleDateString("pl-PL")
+    });
+    localStorage.setItem(REVIEWS_STORAGE_KEY, JSON.stringify(reviews));
+    document.getElementById("reviewTextInput").value = "";
+    zamknijModalOpinii();
+    renderujOpinie();
+}
+
+renderujOpinie();
 </script>
 </body>
 </html>
