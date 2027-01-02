@@ -2282,6 +2282,37 @@ sprawdzSesje();
 
   window.addEventListener("hashchange", otworzWpisZHasha);
 })();
+<script>
+(function () {
+  function otworzZakladkeZHasha() {
+    var hash = (window.location.hash || "").toLowerCase();
+    if (hash === "#ogloszenia" || hash.indexOf("#ogloszenia-") === 0) {
+      if (typeof przelaczSekcje === "function") {
+        przelaczSekcje("announcements");
+      } else {
+        var store = document.getElementById("storeSection");
+        var ann = document.getElementById("announcementsSection");
+        var star = document.getElementById("starSection");
+        if (store) store.style.display = "none";
+        if (star) star.style.display = "none";
+        if (ann) ann.style.display = "block";
+        document.querySelectorAll("nav a").forEach(function (a) {
+          a.classList.remove("active");
+        });
+        var navAnn = document.getElementById("navAnnouncements");
+        if (navAnn) navAnn.classList.add("active");
+      }
+    } else if (hash === "#star") {
+      if (typeof przelaczSekcje === "function") {
+        przelaczSekcje("star");
+      }
+    }
+  }
+
+  document.addEventListener("DOMContentLoaded", otworzZakladkeZHasha);
+  window.addEventListener("load", otworzZakladkeZHasha);
+  window.addEventListener("hashchange", otworzZakladkeZHasha);
+})();
 </script>
 </body>
 </html>
