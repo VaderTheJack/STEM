@@ -26,10 +26,12 @@ a.install-btn:hover,button.steam-btn:hover{background:#ff3864}
 .clear-btn{background:transparent;color:#9e9eb3;border:1px solid #2b2b3d;padding:7px 14px;font-weight:800;font-size:11px;text-transform:uppercase;cursor:pointer;white-space:nowrap;transition:.15s;text-decoration:none;display:inline-flex;align-items:center}
 .clear-btn:hover{color:#fff;border-color:#fa1e4e}
 main{max-width:1040px;margin:35px auto 55px;padding:0 20px}
-.page-header{margin-bottom:24px}
+.page-header{margin-bottom:20px}
 h1{font-size:24px;color:#fff;letter-spacing:1.5px;text-transform:uppercase;border-left:4px solid #fa1e4e;padding-left:14px;margin-bottom:8px}
 h2{font-size:14px;letter-spacing:1.8px;color:#fff;text-transform:uppercase;border-left:3px solid #fa1e4e;padding-left:10px;margin-bottom:14px}
 .page-sub{color:#9e9eb3;font-size:14px;line-height:1.55}
+.fan-notice{background:#12121a;border:1px solid #262636;border-left:4px solid #fbbf24;padding:15px 18px;margin-bottom:24px;color:#d2d2e0;font-size:13px;line-height:1.6}
+.fan-notice strong{color:#fff}
 .status-card{background:#12121a;border:1px solid #262636;border-left:4px solid #fa1e4e;padding:18px;margin-bottom:24px}
 .status-top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px}
 .status-top h2{margin-bottom:0;border-left:none;padding-left:0}
@@ -95,7 +97,7 @@ h2{font-size:14px;letter-spacing:1.8px;color:#fff;text-transform:uppercase;borde
 </nav>
 </div>
 <div class="header-right">
-<a href="https://steampowered.com" target="_blank" class="install-btn">⬇ Pobierz Steam</a>
+<a href="https://steampowered.com" target="_blank" rel="noopener noreferrer" class="install-btn">⬇ Pobierz Steam</a>
 </div>
 </header>
 
@@ -104,6 +106,10 @@ h2{font-size:14px;letter-spacing:1.8px;color:#fff;text-transform:uppercase;borde
 <h1>Informacje o platformie STEM</h1>
 <p class="page-sub">Sprawdź aktualny status usług na żywo, najważniejsze funkcje oraz historię aktualizacji STEM - GX Edition.</p>
 </div>
+
+<section class="fan-notice" aria-label="Informacja o projekcie fanowskim">
+<strong>Projekt fanowski:</strong> STEM - GX Edition to niezależny projekt społecznościowy i nie jest powiązany z Valve ani Steam. Wszystkie zakupy i pobieranie gier odbywają się bezpośrednio w oficjalnym sklepie i aplikacji Steam.
+</section>
 
 <section class="status-card" aria-label="Status usług na żywo">
 <div class="status-top">
